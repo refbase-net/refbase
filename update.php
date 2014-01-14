@@ -16,7 +16,7 @@
 	//             $Author$
 	//             $Revision$
 
-	// This file will update any refbase MySQL database installation from v0.8.0 or greater to v0.9.5.
+	// This file will update any refbase MySQL database installation from v0.8.0 or greater to v0.9.6.
 	// (Note that this script currently doesn't offer any conversion from 'latin1' to 'utf8')
 	// CAUTION: YOU MUST REMOVE THIS SCRIPT FROM YOUR WEB DIRECTORY AFTER THE UPDATE!!
 
@@ -537,6 +537,12 @@
 		$values = "(NULL, 'cn', 'true', '5')";
 		$resultArray["Table 'languages': inserted Chinese language option"] = insertIfNotExists(array("language_name" => "cn"), $tableLanguages, $values);
 
+		$values = "(NULL, 'ru', 'true', '6')";
+		$resultArray["Table 'languages': inserted Russian language option"] = insertIfNotExists(array("language_name" => "ru"), $tableLanguages, $values);
+
+		$values = "(NULL, 'ja', 'true', '7')";
+		$resultArray["Table 'languages': inserted Japanese language option"] = insertIfNotExists(array("language_name" => "ja"), $tableLanguages, $values);
+
 		// Enable disabled localizations
 		$query = "UPDATE " . $tableLanguages . " SET language_enabled = 'true' WHERE language_name = 'de'";
 		$result = queryMySQLDatabase($query);
@@ -926,7 +932,7 @@
 ?>
 
 	<tr>
-		<td colspan="2"><h3>Welcome to refbase v0.9.5!</h3></td>
+		<td colspan="2"><h3>Welcome to refbase v0.9.6!</h3></td>
 	</tr><?php
 
 		}
