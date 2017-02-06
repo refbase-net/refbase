@@ -3893,7 +3893,7 @@ EOF;
 		// CONSTRUCT SQL QUERY:
 		// Find all unique query entries in the 'queries' table belonging to the current user:
 		// (query names should be unique anyhow, so the DISTINCT parameter wouldn't be really necessary)
-		$query = "SELECT DISTINCT query_name FROM $tableQueries WHERE user_id = " . quote_smart($userID) . " ORDER BY last_execution DESC";
+		$query = "SELECT DISTINCT(query_name),last_execution FROM $tableQueries WHERE user_id = " . quote_smart($userID) . " ORDER BY last_execution DESC";
 		// Note: we sort (in descending order) by the 'last_execution' field to get the last used query entries first;
 		//       by that, the last used query will be always at the top of the popup menu within the 'Recall My Query' form
 

@@ -72,7 +72,7 @@ class RefbaseCitationCreator {
 
 		case RefbaseCitationType::CT_RB:
 			$url = $this->refbaseURL . "show.php?" .
-			       "record=" . $entry['serial'] .
+			       "record=" . "27711"//$entry['serial'] .
 			       "&submit=Cite&exportType=text&citeType=ASCII";
 			if ( !empty( $this->citationStyle ) ) {
 				$url .= "&citeStyle=" . $this->citationStyle;
