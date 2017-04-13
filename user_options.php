@@ -8,13 +8,13 @@
 	//             License for more details.
 	//
 	// File:       ./user_options.php
-	// Repository: $HeadURL: svn+ssh://karnesky@svn.code.sf.net/p/refbase/code/branches/bleeding-edge/user_options.php $
+	// Repository: $HeadURL$
 	// Author(s):  Matthias Steffens <mailto:refbase@extracts.de>
 	//
 	// Created:    24-Oct-04, 19:31
-	// Modified:   $Date: 2013-04-16 03:37:01 -0700 (Tue, 16 Apr 2013) $
-	//             $Author: msteffens $
-	//             $Revision: 1371 $
+	// Modified:   $Date$
+	//             $Author$
+	//             $Revision$
 
 	// This script provides options which are individual for each user.
 	// 
@@ -170,7 +170,7 @@
 	$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
 	// (3b) EXTRACT results:
-	$row = mysql_fetch_array($result); // fetch the current row into the array $row
+	$row = mysqli_fetch_array($result); // fetch the current row into the array $row
 
 	// If the admin is logged in AND the displayed user data are NOT his own, we overwrite the default header message:
 	// (Since the admin is allowed to view and edit account data from other users, we have to provide a dynamic header message in that case)

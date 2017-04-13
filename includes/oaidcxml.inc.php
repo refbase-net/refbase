@@ -69,7 +69,7 @@
 		$citeKeysArray = array(); // array of cite keys (used to ensure uniqueness of cite keys among all exported records)
 
 		// Generate the export for each record and push them onto an array:
-		while ($row = @ mysql_fetch_array($result))
+		while ($row = @ mysqli_fetch_array($result))
 		{
 			// Export the current record as OAI_DC XML:
 			$record = oaidcRecord($row, "oai_dc");

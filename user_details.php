@@ -8,13 +8,13 @@
 	//             License for more details.
 	//
 	// File:       ./user_details.php
-	// Repository: $HeadURL: svn+ssh://karnesky@svn.code.sf.net/p/refbase/code/branches/bleeding-edge/user_details.php $
+	// Repository: $HeadURL$
 	// Author(s):  Matthias Steffens <mailto:refbase@extracts.de>
 	//
 	// Created:    16-Apr-02, 10:55
-	// Modified:   $Date: 2012-02-28 16:55:06 -0800 (Tue, 28 Feb 2012) $
-	//             $Author: msteffens $
-	//             $Revision: 1361 $
+	// Modified:   $Date$
+	//             $Author$
+	//             $Revision$
 
 	// This script shows the user a user <form>. It can be used both for INSERTing a new user and for UPDATE-ing an existing user.
 	// If the user is logged in, then it is an UPDATE; otherwise, an INSERT. The script also shows error messages above widgets that
@@ -170,7 +170,7 @@
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
 		// (3b) EXTRACT results:
-		$row = mysql_fetch_array($result); //fetch the current row into the array $row
+		$row = mysqli_fetch_array($result); //fetch the current row into the array $row
 
 		// If the admin is logged in AND the displayed user data are NOT his own, we overwrite the default header message:
 		// (Since the admin is allowed to view and edit account data from other users, we have to provide a dynamic header message in that case)

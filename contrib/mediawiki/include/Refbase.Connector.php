@@ -106,26 +106,19 @@ class RefbaseConnector {
 
 			} elseif ( strtolower( $this->dbAccessMethod ) === 'mysql' ) {
 
-				$link = mysql_connect( $this->dbHost, $this->dbUser,
-				                       $this->dbPass ) or die("db error");
+				$link = mysqli_connect( $this->dbHost, $this->dbUser, $this->dbPass, $this->dbName ) or die("db error");
 				if ( !$link ) {
 					$outputEntry = wfMessage( 'refbase-error-mysqlconn' )->text();
 					return false;
 				}
 
-				if ( !mysql_select_db( $this->dbName, $link ) ) {
-					$outputEntry = wfMessage( 'refbase-error-mysqldb' )->text() .
-						mysql_error();
-					return false;
-				}
-
-				$result = mysql_query( $queryStr );
+				$result = mysqli_query($link, $queryStr );
 				if ( !$result ) {
 					$outputEntry = wfMessage( 'refbase-error-dbquery' )->text() .
-						mysql_error();
+						mysqli_error($link);
 					return false;
 				}
-				$outputEntry = mysql_fetch_array($result);
+				$outputEntry = mysqli_fetch_array($result);
 
 			}
 			if ( !empty( $outputEntry ) ) {

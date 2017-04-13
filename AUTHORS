@@ -41,6 +41,9 @@ Thanks to:
 - Nicholaus Lance Hepler <nhelper@gmail.com>:
   Patch to retrieve information from PubMed before CrossRef
 
+- Denis Potapov <potapov@exemail.com.au>:
+  PHP7 compatibility patching
+
 - Yibiao Bai <mountangellib@gmail.com> and Yong Fan, Shanxi Agricultural
   University Library, China:
   Chinese localization.

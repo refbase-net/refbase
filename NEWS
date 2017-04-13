@@ -28,6 +28,8 @@ Security:
 
 General:
 
+- PHP7 compatibility
+
 - Revise SQL files to meet new requirements of MySQL
 
 - Allow logged-in users to search locations

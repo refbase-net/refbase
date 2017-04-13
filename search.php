@@ -579,7 +579,7 @@
 	if (($displayType == "Export"))
 	{
 		// Find out how many rows are available:
-		$rowsFound = @ mysql_num_rows($result); // for all other display types, the '$rowsFound' variable is set within function 'seekInMySQLResultsToOffset()' (see below)
+		$rowsFound = @ mysqli_num_rows($result); // for all other display types, the '$rowsFound' variable is set within function 'seekInMySQLResultsToOffset()' (see below)
 		if ($rowsFound > 0) // If there were rows found ...
 		{
 			generateExport($result, $rowOffset, $showRows, $exportFormat, $exportType, $exportStylesheet, $displayType, $viewType, $userID); // export records using the export format specified in '$exportFormat'
@@ -612,7 +612,7 @@
 	$queryURL = rawurlencode($query); // URL encode SQL query
 
 	if (!preg_match("/^SELECT/i", $query)) // for queries other than SELECT queries (e.g. UPDATE, DELETE or INSERT queries that were executed by the admin via use of 'sql_search.php')
-		$affectedRows = ($result ? mysql_affected_rows ($connection) : 0); // get the number of rows that were modified (or return 0 if an error occurred)
+		$affectedRows = ($result ? mysqli_affected_rows ($connection) : 0); // get the number of rows that were modified (or return 0 if an error occurred)
 
 	// If the previous query (which is stored in the 'oldQuery' session variable) is different
 	// from the current query, we append it to the 'queryHistory' session variable:
@@ -900,7 +900,7 @@
 					$CounterMax = 0; // Otherwise don't hide any columns
 
 				// count the number of fields
-				$fieldsFound = mysql_num_fields($result);
+				$fieldsFound = mysqli_num_fields($result);
 				if ($displayType != "Browse")
 				{
 					// hide those last columns that were added by the script and not by the user
@@ -1066,7 +1066,7 @@
 				// BEGIN RESULTS DATA COLUMNS --------------
 				// Fetch one page of results (or less if on the last page)
 				// (i.e., upto the limit specified in $showRows) fetch a row into the $row array and ...
-				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 				{
 					if (is_integer($rowCounter / 2)) // if we currently are at an even number of rows
 						$rowClass = "even";
@@ -1283,7 +1283,7 @@
 					$CounterMax = ($CounterMax + 1); // ...we'll also need to hide the 'related' column (which isn't displayed in Details view but is only used to generate a link to related records)
 
 				// count the number of fields
-				$fieldsFound = mysql_num_fields($result);
+				$fieldsFound = mysqli_num_fields($result);
 				// hide those last columns that were added by the script and not by the user
 				$fieldsToDisplay = $fieldsFound-(2+$CounterMax+$addCounterMax); // (2+$CounterMax) -> $CounterMax is increased by 2 in order to hide the 'orig_record' & 'serial' columns (which were added to make checkboxes & dup warning work)
 																				// $addCounterMax is set to 1 when the field given in '$fileVisibilityException[0]' (defined in 'ini.inc.php') was added to the query, otherwise '$addCounterMax = 0'
@@ -1443,7 +1443,7 @@
 				// BEGIN RESULTS DATA COLUMNS --------------
 				// Fetch one page of results (or less if on the last page)
 				// (i.e., upto the limit specified in $showRows) fetch a row into the $row array and ...
-				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 				{
 					// ... print out each of the attributes
 					// in that row as a separate TR (Table Row)
@@ -2366,16 +2366,16 @@
 		$recordSerialsArray = array();
 		$duplicateRecordSerialsArray = array();
 
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_num_rows($result);
 
 		// Identify any records with matching field data:
 		if ($rowsFound > 0) // if there were rows found ...
 		{
 			// Count the number of fields:
-			$fieldsFound = mysql_num_fields($result);
+			$fieldsFound = mysqli_num_fields($result);
 
 			// Loop over each row in the result set:
-			for ($rowCounter=0; $row = @ mysql_fetch_array($result); $rowCounter++)
+			for ($rowCounter=0; $row = @ mysqli_fetch_array($result); $rowCounter++)
 			{
 				$recordIdentifier = ""; // make sure our buffer variable is empty
 
@@ -5155,10 +5155,10 @@
 		// Check whether the extracted serial numbers and cite keys exist in the database:
 		$result = queryMySQLDatabase($query); // RUN the query on the database through the connection (function 'queryMySQLDatabase()' is defined in 'include.inc.php')
 
-		if (@ mysql_num_rows($result) > 0) // if there were rows found ...
+		if (@ mysqli_num_rows($result) > 0) // if there were rows found ...
 		{
 			// Loop over each row in the result set:
-			for ($rowCounter=0; $row = @ mysql_fetch_array($result); $rowCounter++)
+			for ($rowCounter=0; $row = @ mysqli_fetch_array($result); $rowCounter++)
 			{
 				if (!in_array($row["serial"], $foundRecordSerialsKeysArray) OR (!empty($row["cite_key"]) AND !in_array($row["cite_key"], $foundRecordSerialsKeysArray))) // if this record identifier hasn't been seen yet
 				{

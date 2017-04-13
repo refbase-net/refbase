@@ -8,13 +8,13 @@
 	//             License for more details.
 	//
 	// File:       ./record.php
-	// Repository: $HeadURL: svn+ssh://karnesky@svn.code.sf.net/p/refbase/code/branches/bleeding-edge/record.php $
+	// Repository: $HeadURL$
 	// Author(s):  Matthias Steffens <mailto:refbase@extracts.de>
 	//
 	// Created:    29-Jul-02, 16:39
-	// Modified:   $Date: 2013-11-19 10:28:06 -0800 (Tue, 19 Nov 2013) $
-	//             $Author: pnault $
-	//             $Revision: 1384 $
+	// Modified:   $Date$
+	//             $Author$
+	//             $Revision$
 
 	// Form that offers to add
 	// records or edit/delete
@@ -305,10 +305,10 @@
 			// (3a) RUN the query on the database through the connection:
 			$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-			if (@ mysql_num_rows($result) == 1) // this condition is added here to avoid the case that clicking on a search result item which got deleted in the meantime invokes a seemingly correct but empty 'edit record' search form
+			if (@ mysqli_num_rows($result) == 1) // this condition is added here to avoid the case that clicking on a search result item which got deleted in the meantime invokes a seemingly correct but empty 'edit record' search form
 			{
 				// (3b) EXTRACT results:
-				$row = mysql_fetch_array($result); //fetch the current row into the array $row (it'll be always *one* row, but anyhow)
+				$row = mysqli_fetch_array($result); //fetch the current row into the array $row (it'll be always *one* row, but anyhow)
 				
 				// fetch attributes of the current record into variables:
 				$authorName = encodeHTML($row['author']);

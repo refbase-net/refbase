@@ -73,10 +73,10 @@
 
 		$result = queryMySQLDatabase($query); // RUN the query on the database through the connection (function 'queryMySQLDatabase()' is defined in 'include.inc.php')
 
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_num_rows($result);
 		if ($rowsFound == 1) // if there was exactly one row found (normally, this should be the case) ...
 		{
-			$row = mysql_fetch_array($result);
+			$row = mysqli_fetch_array($result);
 
 			// redirect the browser to 'query_manager.php':
 			if (encodeHTML($submitAction) == $loc["ButtonTitle_Edit"]) // note that we need to HTML encode '$submitAction' for comparison with the HTML encoded locales (function 'encodeHTML()' is defined in 'include.inc.php')

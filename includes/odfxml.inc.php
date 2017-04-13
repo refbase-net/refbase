@@ -155,7 +155,7 @@
 		list($universalSearchReplaceActionsArray, $fieldSpecificSearchReplaceActionsArray, $odfIndexesToRefbaseFieldsArray, $referenceTypesToRefbaseTypesArray) = initializeArrays();
 
 		// Generate the export for each record and push them onto an array:
-		while ($row = @ mysql_fetch_array($result))
+		while ($row = @ mysqli_fetch_array($result))
 		{
 			// Parse the current record into an array of field data that shall be exported to ODF:
 			$recordExportArray = parseRecord($row, $odfIndexesToRefbaseFieldsArray, $referenceTypesToRefbaseTypesArray, $universalSearchReplaceActionsArray, $fieldSpecificSearchReplaceActionsArray);

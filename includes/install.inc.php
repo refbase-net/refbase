@@ -65,14 +65,10 @@
 
 		// Establish a *new* connection that has admin permissions
 		// (1) OPEN the database connection:
-		if (!($connection = @ mysql_connect($hostName, $adminUserName, $adminPassword)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
+		if (!($connection = @ mysqli_connect($hostName, $adminUserName, $adminPassword, $databaseName)))
+			if (mysqli_errno($connection) != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
 				showErrorMsg("The following error occurred while trying to connect to the host:", "");
 
-		// (2) SELECT the database:
-		if (!(mysql_select_db($databaseName, $connection)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
-				showErrorMsg("The following error occurred while trying to connect to the database:", "");
 	}
 
 	// --------------------------------------------------------------------
@@ -104,7 +100,7 @@
 
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 	
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_num_rows($result);
 		if ($rowsFound == 0)
 		{
 			$query = "INSERT INTO " . $table . " VALUES " . $values;
@@ -133,7 +129,7 @@
 		$queryFields = "SHOW FIELDS FROM " . $table;
 		$result = queryMySQLDatabase($queryFields); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-		while ($row = @ mysql_fetch_array($result)) // for all fields found, check if any of their names matches the field name that we want to add
+		while ($row = @ mysqli_fetch_array($result)) // for all fields found, check if any of their names matches the field name that we want to add
 			if ($row["Field"] == $column)
 				$present = true;
 
@@ -165,7 +161,7 @@
 		$queryFields = "SHOW TABLES";
 		$result = queryMySQLDatabase($queryFields); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-		while ($row = @ mysql_fetch_array($result)) // for all tables found, check if any of their names matches the table name that we want to add
+		while ($row = @ mysqli_fetch_array($result)) // for all tables found, check if any of their names matches the table name that we want to add
 			if ($row[0] == $table)
 				$present = true;
 

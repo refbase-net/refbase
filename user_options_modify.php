@@ -405,7 +405,7 @@
 		// RUN the query on the database through the connection:
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-		if (mysql_num_rows($result) == 1) // if there's already an existing user_data entry, we perform an UPDATE action:
+		if (mysqli_num_rows($result) == 1) // if there's already an existing user_data entry, we perform an UPDATE action:
 			$queryArray[] = "UPDATE $tableUserOptions SET "
 			              . "export_cite_keys = " . quote_smart($formVars["export_cite_keys"])
 			              . ", autogenerate_cite_keys = " . quote_smart($formVars["autogenerate_cite_keys"])
