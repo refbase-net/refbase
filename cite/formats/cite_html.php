@@ -113,7 +113,7 @@
 		// LOOP OVER EACH RECORD:
 		// Fetch one page of results (or less if on the last page)
 		// (i.e., upto the limit specified in $showRows) fetch a row into the $row array and ...
-		for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+		for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 		{
 			$encodedRowData = $row; // we keep '$row' in its original (unencoded) form since unencoded data will be required by function 'linkifyFieldItems()' below
 

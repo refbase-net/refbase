@@ -66,7 +66,7 @@
 	// (3) RUN the query on the database through the connection:
 	$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-	while ($row = mysql_fetch_array($result, MYSQL_ASSOC)) {
+	while ($row = mysqli_fetch_array($result, MYSQL_ASSOC)) {
 		echo "  <url>\n";
 		echo "    <loc>".$databaseBaseURL."show.php?record=".$row['serial']."</loc>\n";
 		if (!empty($row['modified_date'])) {

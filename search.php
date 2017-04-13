@@ -414,6 +414,9 @@
 		if ((!isset($loginEmail)) OR ((isset($loginEmail)) AND ($loginEmail != $adminLoginEmail))) // if the user isn't logged in -OR- any normal user is logged in...
 		{
 				$all_fields = "author|author_count|online_citation|doi|online_publication|title|type|year|publication|abbrev_journal|volume|issue|pages|keywords|abstract|address|corporate_author|thesis|publisher|place|editor|language|summary_language|orig_title|series_editor|series_title|abbrev_series_title|series_volume|series_issue|edition|issn|isbn|medium|area|expedition|conference|notes|approved|contribution_id|online_publication|online_citation|created_date|created_time|created_by|modified_date|modified_time|modified_by|serial|call_number|marked|copy|selected|user_keys|user_notes|user_file|user_groups|cite_key|related";
+				if (isset($loginEmail))
+					$all_fields .= "|location";  
+
 			$tablesArray = array($tableAuth, $tableDeleted, $tableDepends, $tableFormats, $tableLanguages, $tableQueries, $tableRefs, $tableStyles, $tableTypes, $tableUserData, $tableUserFormats, $tableUserOptions, $tableUserPermissions, $tableUserStyles, $tableUserTypes, $tableUsers);
 			$forbiddenSQLCommandsArray = array("DROP DATABASE", "DROP TABLE"); // the refbase MySQL user shouldn't have permissions for these commands anyhow, but by listing & checking for them here, we can return a more appropriate error message
 
@@ -576,7 +579,7 @@
 	if (($displayType == "Export"))
 	{
 		// Find out how many rows are available:
-		$rowsFound = @ mysql_num_rows($result); // for all other display types, the '$rowsFound' variable is set within function 'seekInMySQLResultsToOffset()' (see below)
+		$rowsFound = @ mysqli_num_rows($result); // for all other display types, the '$rowsFound' variable is set within function 'seekInMySQLResultsToOffset()' (see below)
 		if ($rowsFound > 0) // If there were rows found ...
 		{
 			generateExport($result, $rowOffset, $showRows, $exportFormat, $exportType, $exportStylesheet, $displayType, $viewType, $userID); // export records using the export format specified in '$exportFormat'
@@ -609,7 +612,7 @@
 	$queryURL = rawurlencode($query); // URL encode SQL query
 
 	if (!preg_match("/^SELECT/i", $query)) // for queries other than SELECT queries (e.g. UPDATE, DELETE or INSERT queries that were executed by the admin via use of 'sql_search.php')
-		$affectedRows = ($result ? mysql_affected_rows ($connection) : 0); // get the number of rows that were modified (or return 0 if an error occurred)
+		$affectedRows = ($result ? mysqli_affected_rows ($connection) : 0); // get the number of rows that were modified (or return 0 if an error occurred)
 
 	// If the previous query (which is stored in the 'oldQuery' session variable) is different
 	// from the current query, we append it to the 'queryHistory' session variable:
@@ -722,6 +725,7 @@
 
 				$HeaderStringPart .= "found matching ";
 
+/* Removed 2016-Nov-5 to sanitizie HeaderString
 				if (isset($_SESSION['user_permissions']) AND preg_match("/allow_sql_search/", $_SESSION['user_permissions'])) // if the 'user_permissions' session variable contains 'allow_sql_search'...
 					// ...generate a link to 'sql_search.php' with a custom SQL query that matches the current result set & display options:
 					$HeaderString = $HeaderStringPart
@@ -734,9 +738,11 @@
 					              . "&amp;citeStyle=" . rawurlencode($citeStyle)
 					              . "&amp;citeOrder=" . $citeOrder
 					              . "\"" . addAccessKey("attribute", "sql_query") . " title=\"modify your current query" . addAccessKey("title", "sql_query") . "\">your query</a>"; // function 'addAccessKey()' is defined in 'include.inc.php'
-				else // use of 'sql_search.php' isn't allowed for this user
+				else // use of 'sql_search.php' isn't allowed for this user */
+				
 					$HeaderString = $HeaderStringPart . "your query"; // so we omit the link
 
+/* Removed 2016-Nov-5 to sanitizie HeaderString
 				// add query links:
 				$queryLinksArray = array();
 
@@ -786,11 +792,12 @@
 
 				if ($showQuery == "1")
 					$HeaderString .= ":\n<br>\n<br>\n<code>" . encodeHTML($query) . "</code>"; // function 'encodeHTML()' is defined in 'include.inc.php'
-				else // $showQuery == "0" or wasn't specified
+				else // $showQuery == "0" or wasn't specified */
+
 					$HeaderString .= ":";
 
 				if ($rowsFound > 0)
-					$HeaderString = ($rowOffset + 1) . "&#8211;" . $showMaxRow . " of " . $rowsFound . $HeaderString;
+					$HeaderString = ($rowOffset + 1) . "-" . $showMaxRow . " of " . $rowsFound . $HeaderString;
 				elseif ($rowsFound == 0)
 					$HeaderString = $rowsFound . $HeaderString;
 				else
@@ -893,7 +900,7 @@
 					$CounterMax = 0; // Otherwise don't hide any columns
 
 				// count the number of fields
-				$fieldsFound = mysql_num_fields($result);
+				$fieldsFound = mysqli_num_fields($result);
 				if ($displayType != "Browse")
 				{
 					// hide those last columns that were added by the script and not by the user
@@ -919,7 +926,7 @@
 				//  '$searchReplaceActionsArray'.)
 				$fieldSpecificSearchReplaceActionsArray = array(
 				                                                array(
-				                                                      'fields'  => array("thesis", "approved", "marked", "copy", "selected", "type"), // see also note for '$encodingExceptionsArray' below
+				                                                      'fields'  => array("thesis", "approved", "marked", "copy", "selected"), // see also note for '$encodingExceptionsArray' below
 				                                                      'actions' => array("/(.+)/e" => "\$loc['\\1']") // use localized field values (e.g., in case of german we display 'ja' instead of 'yes', etc)
 				                                                     ),
 																array(
@@ -1059,7 +1066,7 @@
 				// BEGIN RESULTS DATA COLUMNS --------------
 				// Fetch one page of results (or less if on the last page)
 				// (i.e., upto the limit specified in $showRows) fetch a row into the $row array and ...
-				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 				{
 					if (is_integer($rowCounter / 2)) // if we currently are at an even number of rows
 						$rowClass = "even";
@@ -1276,7 +1283,7 @@
 					$CounterMax = ($CounterMax + 1); // ...we'll also need to hide the 'related' column (which isn't displayed in Details view but is only used to generate a link to related records)
 
 				// count the number of fields
-				$fieldsFound = mysql_num_fields($result);
+				$fieldsFound = mysqli_num_fields($result);
 				// hide those last columns that were added by the script and not by the user
 				$fieldsToDisplay = $fieldsFound-(2+$CounterMax+$addCounterMax); // (2+$CounterMax) -> $CounterMax is increased by 2 in order to hide the 'orig_record' & 'serial' columns (which were added to make checkboxes & dup warning work)
 																				// $addCounterMax is set to 1 when the field given in '$fileVisibilityException[0]' (defined in 'ini.inc.php') was added to the query, otherwise '$addCounterMax = 0'
@@ -1436,7 +1443,7 @@
 				// BEGIN RESULTS DATA COLUMNS --------------
 				// Fetch one page of results (or less if on the last page)
 				// (i.e., upto the limit specified in $showRows) fetch a row into the $row array and ...
-				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+				for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 				{
 					// ... print out each of the attributes
 					// in that row as a separate TR (Table Row)
@@ -1573,9 +1580,9 @@
 															$URLprefix = $filesBaseURL; // use the base URL of the standard files directory as prefix ('$filesBaseURL' is defined in 'ini.inc.php')
 
 														if (preg_match("/\.pdf$/i", $row["file"])) // if the 'file' field contains a link to a PDF file
-															$linkArray[] = $prefix . "\n\t\t<a href=\"" . $URLprefix . $row["file"] . "\"><img src=\"" . $baseURL . "img/file_PDF.gif\" alt=\"" . $loc["pdf"] . "\" title=\"" . $loc["LinkTitle_DownloadPDFFile"] . "\" width=\"17\" height=\"17\" hspace=\"0\" border=\"0\"></a>"; // display a PDF file icon as download link
+															$linkArray[] = $prefix . "\n\t\t<a href=\"" . $URLprefix . encodeHTML($row["file"]) . "\"><img src=\"" . $baseURL . "img/file_PDF.gif\" alt=\"" . $loc["pdf"] . "\" title=\"" . $loc["LinkTitle_DownloadPDFFile"] . "\" width=\"17\" height=\"17\" hspace=\"0\" border=\"0\"></a>"; // display a PDF file icon as download link
 														else
-															$linkArray[] = $prefix . "\n\t\t<a href=\"" . $URLprefix . $row["file"] . "\"><img src=\"" . $baseURL . "img/file.gif\" alt=\"" . $loc["file"] . "\" title=\"" . $loc["LinkTitle_DownloadFile"] . "\" width=\"11\" height=\"15\" hspace=\"0\" border=\"0\"></a>"; // display a generic file icon as download link
+															$linkArray[] = $prefix . "\n\t\t<a href=\"" . $URLprefix . encodeHTML($row["file"]) . "\"><img src=\"" . $baseURL . "img/file.gif\" alt=\"" . $loc["file"] . "\" title=\"" . $loc["LinkTitle_DownloadFile"] . "\" width=\"11\" height=\"15\" hspace=\"0\" border=\"0\"></a>"; // display a generic file icon as download link
 													}
 												}
 
@@ -2359,16 +2366,16 @@
 		$recordSerialsArray = array();
 		$duplicateRecordSerialsArray = array();
 
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_num_rows($result);
 
 		// Identify any records with matching field data:
 		if ($rowsFound > 0) // if there were rows found ...
 		{
 			// Count the number of fields:
-			$fieldsFound = mysql_num_fields($result);
+			$fieldsFound = mysqli_num_fields($result);
 
 			// Loop over each row in the result set:
-			for ($rowCounter=0; $row = @ mysql_fetch_array($result); $rowCounter++)
+			for ($rowCounter=0; $row = @ mysqli_fetch_array($result); $rowCounter++)
 			{
 				$recordIdentifier = ""; // make sure our buffer variable is empty
 
@@ -5148,10 +5155,10 @@
 		// Check whether the extracted serial numbers and cite keys exist in the database:
 		$result = queryMySQLDatabase($query); // RUN the query on the database through the connection (function 'queryMySQLDatabase()' is defined in 'include.inc.php')
 
-		if (@ mysql_num_rows($result) > 0) // if there were rows found ...
+		if (@ mysqli_num_rows($result) > 0) // if there were rows found ...
 		{
 			// Loop over each row in the result set:
-			for ($rowCounter=0; $row = @ mysql_fetch_array($result); $rowCounter++)
+			for ($rowCounter=0; $row = @ mysqli_fetch_array($result); $rowCounter++)
 			{
 				if (!in_array($row["serial"], $foundRecordSerialsKeysArray) OR (!empty($row["cite_key"]) AND !in_array($row["cite_key"], $foundRecordSerialsKeysArray))) // if this record identifier hasn't been seen yet
 				{
@@ -5796,9 +5803,9 @@
 				}
 
 				if (preg_match("/\.pdf$/i", $row["file"])) // if the 'file' field contains a link to a PDF file
-					$links .= "\n\t\t<a href=\"" . $URLprefix . $row["file"] . "\"" . $target . "><img src=\"" . $baseURL . "img/file_PDF.gif\" alt=\"" . $loc["pdf"] . "\" title=\"" . $loc["LinkTitle_DownloadPDFFile"] . "\" width=\"17\" height=\"17\" hspace=\"0\" border=\"0\"></a>"; // display a PDF file icon as download link
+					$links .= "\n\t\t<a href=\"" . $URLprefix . encodeHTML($row["file"]) . "\"" . $target . "><img src=\"" . $baseURL . "img/file_PDF.gif\" alt=\"" . $loc["pdf"] . "\" title=\"" . $loc["LinkTitle_DownloadPDFFile"] . "\" width=\"17\" height=\"17\" hspace=\"0\" border=\"0\"></a>"; // display a PDF file icon as download link
 				else
-					$links .= "\n\t\t<a href=\"" . $URLprefix . $row["file"] . "\"" . $target . "><img src=\"" . $baseURL . "img/file.gif\" alt=\"" . $loc["file"] . "\" title=\"" . $loc["LinkTitle_DownloadFile"] . "\" width=\"11\" height=\"15\" hspace=\"0\" border=\"0\"></a>"; // display a generic file icon as download link
+					$links .= "\n\t\t<a href=\"" . $URLprefix . encodeHTML($row["file"]) . "\"" . $target . "><img src=\"" . $baseURL . "img/file.gif\" alt=\"" . $loc["file"] . "\" title=\"" . $loc["LinkTitle_DownloadFile"] . "\" width=\"11\" height=\"15\" hspace=\"0\" border=\"0\"></a>"; // display a generic file icon as download link
 			}
 		}
 

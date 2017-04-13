@@ -135,7 +135,7 @@
 			if (empty($errors)) // provide the default message:
 				$HeaderString = "To install the refbase package please fill out the form below and click the <em>Install</em> button:";
 			else // -> there were errors when validating the fields
-				$HeaderString = "<b><span class=\"warning\">There were validation errors regarding the details you entered. Please check the comments above the respective fields:</span></b>";
+				$HeaderString = "There were validation errors regarding the details you entered. Please check the comments above the respective fields:";
 		}
 		else
 		{
@@ -465,7 +465,7 @@
 			if (!empty($resultArray)) // if there were any execution errors
 				$HeaderString = "The following error occurred while trying to import the SQL data into the database:";
 			else // assume that the installation was successful
-				$HeaderString = "<b><span class=\"ok\">Installation of the Web Reference Database was successful!</span></b>";
+				$HeaderString = "Installation of the Web Reference Database was successful!";
 		}
 		else
 		{

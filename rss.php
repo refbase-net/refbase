@@ -123,7 +123,7 @@
 	$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
 	// find out how many rows are available:
-	$rowsFound = @ mysql_num_rows($result);
+	$rowsFound = @ mysqli_num_rows($result);
 
 	// construct a meaningful channel description based on the specified 'WHERE' clause:
 	$rssChannelDescription = "Displays all newly added records where " . explainSQLQuery($sanitizedWhereClause) . "."; // function 'explainSQLQuery()' is defined in 'include.inc.php'

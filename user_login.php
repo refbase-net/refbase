@@ -65,7 +65,7 @@
 //	if ((empty($_REQUEST["loginEmail"]) && !empty($_REQUEST["loginPassword"])) || (!empty($_REQUEST["loginEmail"]) && empty($_REQUEST["loginPassword"])))
 	{		 
 		// Save an error message:
-		$HeaderString = "<b><span class=\"warning\">" . $loc["InOrderToLoginYouMustSupplyBothEmailAddressAndPassword"] . "</span></b>";
+		$HeaderString = $loc["InOrderToLoginYouMustSupplyBothEmailAddressAndPassword"];
 
 		// Write back session variables:
 		saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'
@@ -121,10 +121,10 @@
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
 		// (4) EXTRACT results:
-		if (mysql_num_rows($result) == 1) // Interpret query result: Do we have exactly one row?
+		if (mysqli_num_rows($result) == 1) // Interpret query result: Do we have exactly one row?
 		{
 			$foundUser = true; // then we have found the user
-			$row = mysql_fetch_array($result); // fetch the one row into the array '$row'
+			$row = mysqli_fetch_array($result); // fetch the one row into the array '$row'
 		}
 		else
 			$foundUser = false;
@@ -146,7 +146,7 @@
 			// Now we need to get the user's first name and last name (e.g., in order to display them within the login welcome message)
 			$query = "SELECT user_id, first_name, last_name, abbrev_institution, language, last_login FROM $tableUsers WHERE user_id = " . quote_smart($userID); // CONSTRUCT SQL QUERY
 			$result = queryMySQLDatabase($query); // RUN the query on the database through the connection (function 'queryMySQLDatabase()' is defined in 'include.inc.php')
-			$row2 = mysql_fetch_array($result); // EXTRACT results: fetch the one row into the array '$row2'
+			$row2 = mysqli_fetch_array($result); // EXTRACT results: fetch the one row into the array '$row2'
 
 			// Save the fetched user details to the session file:
 
@@ -231,7 +231,7 @@
 				deleteSessionVariable("loginEmail"); // function 'deleteSessionVariable()' is defined in 'include.inc.php'
 
 			// Save an error message:
-			$HeaderString = "<b><span class=\"warning\">" . $loc["LoginFailedYouProvidedAnIncorrectEmailAddressOrPassword"] . "</span></b>";
+			$HeaderString = $loc["LoginFailedYouProvidedAnIncorrectEmailAddressOrPassword"];
 
 			// Write back session variables:
 			saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'

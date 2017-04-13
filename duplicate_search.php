@@ -92,7 +92,7 @@
 				$HeaderString = "Find duplicates:"; // Provide the default message
 		}
 		else // -> there were errors validating the data entered by the user
-			$HeaderString = "<b><span class=\"warning\">There were validation errors regarding the data you entered:</span></b>";
+			$HeaderString = "There were validation errors regarding the data you entered:";
 
 	}
 	else

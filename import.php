@@ -85,7 +85,7 @@
 				$HeaderString = "Import a record:"; // Provide the default message
 		}
 		else // -> there were errors validating the user's data input
-			$HeaderString = "<b><span class=\"warning\">There were validation errors regarding the data you entered:</span></b>";
+			$HeaderString = "There were validation errors regarding the data you entered:";
 	}
 	else // there is already a stored message available
 	{

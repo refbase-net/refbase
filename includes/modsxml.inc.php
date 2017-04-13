@@ -198,7 +198,7 @@
                                                       );
 
     // Generate the export for each record and push them onto an array:
-    while ($row = @ mysql_fetch_array($result)) {
+    while ($row = @ mysqli_fetch_array($result)) {
       // Export the current record as MODS XML
       $record = modsRecord($row);
 

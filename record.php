@@ -115,13 +115,13 @@
 			{
 				$HeaderString = $loc["AddRecordHeaderText"];
 				if (isset($_REQUEST['source'])) // when importing data, we display the original source data if the 'source' parameter is present:
-					$HeaderString .= ". Original source data:\n<br>\n<br>\n<code>" . encodeHTML($_REQUEST['source']) . "</code>"; // the 'source' parameter gets passed by 'import.php' or 'import_csa.php'
+					$HeaderString .= ". Original source data:\n" . encodeHTML($_REQUEST['source']); // the 'source' parameter gets passed by 'import.php' or 'import_csa.php'
 				else
 					$HeaderString .= ":";
 			}
 		}
 		else // -> there were errors validating the data entered by the user
-			$HeaderString = "<b><span class=\"warning\">". $loc["Warning_InputDataError"]."</span></b>";
+			$HeaderString = $loc["Warning_InputDataError"];
 	}
 	else // there is already a stored message available
 	{
@@ -305,10 +305,10 @@
 			// (3a) RUN the query on the database through the connection:
 			$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-			if (@ mysql_num_rows($result) == 1) // this condition is added here to avoid the case that clicking on a search result item which got deleted in the meantime invokes a seemingly correct but empty 'edit record' search form
+			if (@ mysqli_num_rows($result) == 1) // this condition is added here to avoid the case that clicking on a search result item which got deleted in the meantime invokes a seemingly correct but empty 'edit record' search form
 			{
 				// (3b) EXTRACT results:
-				$row = mysql_fetch_array($result); //fetch the current row into the array $row (it'll be always *one* row, but anyhow)
+				$row = mysqli_fetch_array($result); //fetch the current row into the array $row (it'll be always *one* row, but anyhow)
 				
 				// fetch attributes of the current record into variables:
 				$authorName = encodeHTML($row['author']);

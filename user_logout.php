@@ -100,7 +100,7 @@
 	else
 	{
 		// save an error message:
-		$HeaderString = "<b><span class=\"warning\">You cannot logout since you are not logged in anymore!</span></b>";
+		$HeaderString = "You cannot logout since you are not logged in anymore!";
 
 		// Write back session variables:
 		saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'

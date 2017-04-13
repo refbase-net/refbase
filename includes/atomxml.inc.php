@@ -295,7 +295,7 @@
 			$exportArray = array(); // array for individually exported records
 
 			// Generate the export for each record and push them onto an array:
-			for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+			for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 			{
 				// Export the current record as Atom XML entry:
 				$entry = atomEntry($row, $markupPatternsArray);

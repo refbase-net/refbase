@@ -55,7 +55,7 @@
 	// Note: 'user_validation.php' uses the non-existing user ID '-1' as trigger to show the email notification receipt page (instead of the standard receipt page)
 	{
 		// save an error message:
-		$HeaderString = "<b><span class=\"warning\">You must login to view your user account details and options!</span></b>";
+		$HeaderString = "You must login to view your user account details and options!";
 
 		// save the URL of the currently displayed page:
 		$referer = $_SERVER['HTTP_REFERER'];
@@ -72,7 +72,7 @@
 	if ($userID == "")
 	{
 		// save an error message:
-		$HeaderString = "<b><span class=\"warning\">Incorrect parameters to script 'user_receipt.php'!</span></b>";
+		$HeaderString = "Incorrect parameters to script 'user_receipt.php'!";
 
 		// Write back session variables:
 		saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'
@@ -86,7 +86,7 @@
 	if (isset($_SESSION['loginEmail']) AND preg_match("/^\d+$/", $userID) AND isset($_SESSION['user_permissions']) AND !preg_match("/allow_modify_options/", $_SESSION['user_permissions'])) // if a user is logged in but the 'user_permissions' session variable does NOT contain 'allow_modify_options'...
 	{
 		// save an error message:
-		$HeaderString = "<b><span class=\"warning\">You have no permission to modify your user account details and options!</span></b>";
+		$HeaderString = "You have no permission to modify your user account details and options!";
 
 		// Write back session variables:
 		saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'
@@ -109,7 +109,7 @@
 		if ($userID != getUserID($loginEmail))
 		{
 			// otherwise save an error message:
-			$HeaderString = "<b><span class=\"warning\">You can only view your own user receipt!<span></b>";
+			$HeaderString = "You can only view your own user receipt!";
 
 			// Write back session variables:
 			saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'
@@ -133,7 +133,7 @@
 			if ($userID == getUserID($loginEmail)) // if the admin userID was passed to the script
 			{
 				// save an error message:
-				$HeaderString = "<b><span class=\"warning\">You cannot delete your own user data!<span></b>";
+				$HeaderString = "You cannot delete your own user data!";
 
 				// Write back session variables:
 				saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'
@@ -238,16 +238,16 @@
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
 		// (4) EXTRACT results (since 'user_id' is the unique primary key for the 'users' table, there will be only one matching row)
-		$row = @ mysql_fetch_array($result);
+		$row = @ mysqli_fetch_array($result);
 
 		// Build the correct header message:
 		if (!isset($_SESSION['HeaderString'])) // if there's no saved message
 			if ($userAction == "Delete") // provide an appropriate header message:
-				$HeaderString = "<b><span class=\"warning\">Delete user</span> " . encodeHTML($row["first_name"]) . " " . encodeHTML($row["last_name"]) . " (" . $row["email"] . ")</b>:";
+				$HeaderString = "Delete user " . encodeHTML($row["first_name"]) . " " . encodeHTML($row["last_name"]) . " (" . $row["email"] . "):";
 			elseif (empty($userID))
 				$HeaderString = "Account details and options for anyone who isn't logged in:";
 			else // provide the default message:
-				$HeaderString = "Account details and options for <b>" . encodeHTML($row["first_name"]) . " " . encodeHTML($row["last_name"]) . " (" . $row["email"] . ")</b>:";
+				$HeaderString = "Account details and options for " . encodeHTML($row["first_name"]) . " " . encodeHTML($row["last_name"]) . " (" . $row["email"] . "):";
 		else
 		{
 			$HeaderString = $_SESSION['HeaderString']; // extract 'HeaderString' session variable (only necessary if register globals is OFF!)
@@ -294,7 +294,7 @@
 
 			echo "\n\t\t<tr>\n\t\t\t<td align=\"left\"><b>Account Details:</b></td>";
 
-			if (mysql_num_rows($result) == 1) // If there's a user associated with this user ID
+			if (mysqli_num_rows($result) == 1) // If there's a user associated with this user ID
 			{
 				// Add edit/delete button:
 				echo "\n\t\t\t<td align=\"left\">";
@@ -404,7 +404,7 @@
 				echo "\n\t\t<tr>\n\t\t\t<td align=\"left\"><b>Display Options:</b></td>"
 				   . "\n\t\t\t<td align=\"right\">";
 
-				if ((mysql_num_rows($result) == 1) OR ($userID == 0)) // If there's a user associated with this user ID (or if we're supposed to display options/permissions for anyone who isn't logged in)
+				if ((mysqli_num_rows($result) == 1) OR ($userID == 0)) // If there's a user associated with this user ID (or if we're supposed to display options/permissions for anyone who isn't logged in)
 					echo "<a href=\"user_options.php?userID=" . $userID . "\"><img src=\"img/options.gif\" alt=\"" . $loc["options"] . "\" title=\"" . $loc["LinkTitle_EditOptions"] . "\" width=\"11\" height=\"17\" hspace=\"0\" border=\"0\"></a>";
 
 				echo "</td>\n\t\t</tr>";
@@ -413,7 +413,7 @@
 				echo "\n\t\t<tr valign=\"top\">"
 				   . "\n\t\t\t<td>Use language:</td>";
 
-				if (mysql_num_rows($result) == 1) // If there's a user associated with this user ID
+				if (mysqli_num_rows($result) == 1) // If there's a user associated with this user ID
 					echo "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>" . $row["language"] . "</li>\n\t\t\t\t</ul>\n\t\t\t</td>";
 				else // no user exists with this user ID
 					echo "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>" . $defaultLanguage . "</li>\n\t\t\t\t</ul>\n\t\t\t</td>";
@@ -596,7 +596,7 @@
 					echo "\n\t\t<tr>\n\t\t\t<td align=\"left\"><b>User Permissions:</b></td>"
 					   . "\n\t\t\t<td align=\"right\">";
 
-					if ((mysql_num_rows($result) == 1) OR ($userID == 0)) // If there's a user associated with this user ID (or if we're supposed to display options/permissions for anyone who isn't logged in)
+					if ((mysqli_num_rows($result) == 1) OR ($userID == 0)) // If there's a user associated with this user ID (or if we're supposed to display options/permissions for anyone who isn't logged in)
 						echo "<a href=\"user_options.php?userID=" . $userID . "#permissions\"><img src=\"img/options.gif\" alt=\"" . $loc["permissions"] . "\" title=\"" . $loc["LinkTitle_EditPermissions"] . "\" width=\"11\" height=\"17\" hspace=\"0\" border=\"0\"></a>";
 
 					echo "</td>\n\t\t</tr>";

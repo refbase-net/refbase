@@ -380,9 +380,13 @@
 	else
 		$serialNo = "";
 
-	if (isset($formVars['typeName']))
-		$typeName = $formVars['typeName'];
-	else
+	if (isset($formVars['typeName'])) {
+    $types = array('Journal Article','Abstract','Book Chapter','Book Whole','Conference Article','Conference Volume','Journal','Magazine Article','Manual','Manuscript','Map','Miscellaneous','Newspaper Article','Patent','Report','Software');
+    if (in_array($formVars['typeName'],$types))
+      $typeName = $formVars['typeName'];
+    else
+		$typeName = "";
+  } else
 		$typeName = "";
 
 	if (isset($formVars['thesisName']))
@@ -448,7 +452,7 @@
 		$queryFile = "SELECT file FROM $tableRefs WHERE serial = " . quote_smart($serialNo);
 
 		$result = queryMySQLDatabase($queryFile); // RUN the query on the database through the connection
-		$row = @ mysql_fetch_array($result);
+		$row = @ mysqli_fetch_array($result);
 
 		$fileName = $row["file"];
 	}
@@ -947,7 +951,7 @@
 			// (3) RUN the query on the database through the connection:
 			$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
-			if (mysql_num_rows($result) == 1) // if there's already an existing user_data entry, we perform an UPDATE action:
+			if (mysqli_num_rows($result) == 1) // if there's already an existing user_data entry, we perform an UPDATE action:
 				$queryUserData = "UPDATE $tableUserData SET "
 				               . "marked = " . quote_smart($markedRadio) . ", "
 				               . "copy = " . quote_smart($copyName) . ", "
@@ -1134,7 +1138,7 @@
 		$result = queryMySQLDatabase($queryRefs); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 
 		// Get the record id that was created
-		$serialNo = @ mysql_insert_id($connection); // find out the unique ID number of the newly created record (Note: this function should be called immediately after the
+		$serialNo = @ mysqli_insert_id($connection); // find out the unique ID number of the newly created record (Note: this function should be called immediately after the
 													// SQL INSERT statement! After any subsequent query it won't be possible to retrieve the auto_increment identifier value for THIS record!)
 
 		$formVars['serialNo'] = $serialNo; // for '$recordAction = "add"' we update the original '$formVars' array element to ensure a correct serial number when generating the file name via the 'parsePlaceholderString()' function

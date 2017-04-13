@@ -181,7 +181,7 @@
 		// LOOP OVER EACH RECORD:
 		// Fetch one page of results (or less if on the last page)
 		// (i.e., upto the limit specified in $showMaxRows) fetch a row into the $row array and ...
-		for ($rowCounter=0; (($rowCounter < $showMaxRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+		for ($rowCounter=0; (($rowCounter < $showMaxRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 		{
 			foreach ($row as $rowFieldName => $rowFieldValue)
 				// Apply search & replace 'actions' to all fields that are listed in the 'fields' element of the arrays contained in '$pdfSearchReplaceActionsArray':

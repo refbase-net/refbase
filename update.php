@@ -97,9 +97,9 @@
 		if (!isset($_SESSION['HeaderString']))
 		{
 			if (empty($errors)) // provide the default message:
-				$HeaderString = "To update refbase v0.8.0 or greater please fill out the form below and click the <em>Update</em> button:";
+				$HeaderString = "To update refbase v0.8.0 or greater please fill out the form below and click the Update button:";
 			else // -> there were errors when validating the fields
-				$HeaderString = "<b><span class=\"warning\">There were validation errors regarding the details you entered. Please check the comments above the respective fields:</span></b>";
+				$HeaderString = "There were validation errors regarding the details you entered. Please check the comments above the respective fields:";
 		}
 		else
 		{
@@ -148,7 +148,7 @@
 		<td valign="top"><b>MySQL Admin User:</b></td>
 		<td valign="top"><?php echo fieldError("adminUserName", $errors); ?>
 
-			<input type="text" name="adminUserName" value="<?php echo $formVars["adminUserName"]; ?>" size="30">
+			<input type="text" name="adminUserName" value="<?php echo encodeHTML($formVars["adminUserName"]); ?>" size="30">
 		</td>
 		<td valign="top">Give the name of an administrative user that has full access to your MySQL database. Often, this is the <em>root</em> user.</td>
 	</tr>
@@ -881,7 +881,7 @@
 
 		if (empty($resultArray))
 		{
-			$HeaderString = "<b><span class=\"ok\">Nothing was changed! Your refbase installation is up-to-date.</span></b>";
+			$HeaderString = "Nothing was changed! Your refbase installation is up-to-date.";
 
 			// Write back session variables:
 			saveSessionVariable("HeaderString", $HeaderString);
@@ -897,7 +897,7 @@
 		// If there's no stored message available:
 		if (!isset($_SESSION['HeaderString'])) // provide a default message:
 		{
-			$HeaderString = "<b><span class=\"ok\">Update of the Web Reference Database was successful!</span></b>";
+			$HeaderString = "Update of the Web Reference Database was successful!";
 		}
 		else
 		{

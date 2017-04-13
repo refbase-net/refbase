@@ -186,7 +186,7 @@
 	$queryURL = rawurlencode($query); // URL encode SQL query
 
 	// First, find out how many rows are available:
-	$rowsFound = @ mysql_num_rows($result);
+	$rowsFound = @ mysqli_num_rows($result);
 	if ($rowsFound > 0) // If there were rows found ...
 		{
 			// ... setup variables in order to facilitate "previous" & "next" browsing:
@@ -218,7 +218,7 @@
 			$nextOffset = $rowOffset + $showRows;
 
 			// d) Seek to the current offset
-			mysql_data_seek($result, $rowOffset);
+			mysqli_data_seek($result, $rowOffset);
 		}
 	else // set variables to zero in order to prevent 'Undefined variable...' messages when nothing was found ('$rowsFound = 0'):
 		{
@@ -242,7 +242,7 @@
 			$HeaderString = " users found:";
 
 		if ($rowsFound > 0)
-			$HeaderString = ($rowOffset + 1) . "&#8211;" . $showMaxRow . " of " . $rowsFound . $HeaderString;
+			$HeaderString = ($rowOffset + 1) . "-" . $showMaxRow . " of " . $rowsFound . $HeaderString;
 		elseif ($rowsFound == 0)
 			$HeaderString = $rowsFound . $HeaderString;
 	}
@@ -296,7 +296,7 @@
 			$CounterMax = "0";
 
 			// count the number of fields
-			$fieldsFound = mysql_num_fields($result);
+			$fieldsFound = mysqli_num_fields($result);
 			// hide those last columns that were added by the script and not by the user
 			$fieldsToDisplay = $fieldsFound-(1+$CounterMax); // (1+$CounterMax) -> $CounterMax is increased by 1 in order to hide the user_id column (which was added to make the checkbox work)
 
@@ -432,7 +432,7 @@
         echo "</tr>";
 
 			// BEGIN RESULTS DATA COLUMNS --------------
-			for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysql_fetch_array($result))); $rowCounter++)
+			for ($rowCounter=0; (($rowCounter < $showRows) && ($row = @ mysqli_fetch_array($result))); $rowCounter++)
 			{
 				if (is_integer($rowCounter / 2)) // if we currently are at an even number of rows
 					$rowClass = "even";
@@ -712,9 +712,9 @@
 				$updateSucceeded = updateUserPermissions($recordSerialsArray, $userPermissionsArray); // function 'updateUserPermissions()' is defined in 'include.inc.php'
 
 				if ($updateSucceeded) // save an informative message:
-					$HeaderString = returnMsg("User permission <code>$userPermission</code> was updated successfully!", "", "", "HeaderString"); // function 'returnMsg()' is defined in 'include.inc.php'
+					$HeaderString = returnMsg("User permission $userPermission was updated successfully!", "", "", "HeaderString"); // function 'returnMsg()' is defined in 'include.inc.php'
 				else // return an appropriate error message:
-					$HeaderString = returnMsg("User permission <code>$userPermission</code> could not be updated!", "warning", "strong", "HeaderString");
+					$HeaderString = returnMsg("User permission $userPermission could not be updated!", "warning", "strong", "HeaderString");
 			}
 		}
 

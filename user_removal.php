@@ -42,7 +42,7 @@
 	if (!(isset($_SESSION['loginEmail']) && ($loginEmail == $adminLoginEmail))) // ('$adminLoginEmail' is specified in 'ini.inc.php')
 	{
 		// save an error message:
-		$HeaderString = "<b><span class=\"warning\">You must be logged in as admin to remove any users!</span></b>";
+		$HeaderString = "You must be logged in as admin to remove any users!";
 
 		// save the URL of the currently displayed page:
 		$referer = $_SERVER['HTTP_REFERER'];
@@ -59,7 +59,7 @@
 	if (empty($userID))
 	{
 		// save an error message:
-		$HeaderString = "<b><span class=\"warning\">Incorrect parameters to script 'user_removal.php'!</span></b>";
+		$HeaderString = "Incorrect parameters to script 'user_removal.php'!";
 
 		// Write back session variables:
 		saveSessionVariable("HeaderString", $HeaderString); // function 'saveSessionVariable()' is defined in 'include.inc.php'
