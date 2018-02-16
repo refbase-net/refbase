@@ -321,6 +321,14 @@
 		$fieldInfoArray["type"]         = $fieldInfo->type;         // the type of the column
 		$fieldInfoArray["def"]          = $fieldInfo->def;          // default value of the column
 		$fieldInfoArray["max_length"]   = $fieldInfo->max_length;   // maximum length of the column
+ 		$fieldInfoArray["max_length"]   = $fieldInfo->max_length;   // maximum length of the column
+		$fieldInfoArray["primary_key"]  = $fieldInfo->primary_key;  // 1 if the column is a primary key
+		$fieldInfoArray["unique_key"]   = $fieldInfo->unique_key;   // 1 if the column is a unique key
+		$fieldInfoArray["multiple_key"] = $fieldInfo->multiple_key; // 1 if the column is a non-unique key
+		$fieldInfoArray["numeric"]      = $fieldInfo->numeric;      // 1 if the column is numeric
+		$fieldInfoArray["blob"]         = $fieldInfo->blob;         // 1 if the column is a BLOB
+		$fieldInfoArray["unsigned"]     = $fieldInfo->unsigned;     // 1 if the column is unsigned
+		$fieldInfoArray["zerofill"]     = $fieldInfo->zerofill;     // 1 if the column is zero-filled
 
 
 		if (!empty($propertyName) AND isset($fieldInfoArray[$propertyName]))
