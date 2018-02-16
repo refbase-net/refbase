@@ -4300,7 +4300,7 @@ EOF;
 		if (empty($userID))
 			// Find all unique language entries in the 'languages' table that are enabled:
 			// (language names should be unique anyhow, so the DISTINCT parameter wouldn't be really necessary)
-			$query = "SELECT DISTINCT language_name FROM $tableLanguages WHERE language_enabled = 'true' ORDER BY order_by";
+			$query = "SELECT DISTINCT language_name FROM $tableLanguages WHERE language_enabled = 'true' ORDER BY $tableLanguages.language_name";
 		else
 			// Get the preferred language for the user with the user ID given in '$userID':
 			$query = "SELECT language AS language_name FROM $tableUsers WHERE user_id = " . quote_smart($userID);
