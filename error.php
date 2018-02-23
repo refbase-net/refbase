@@ -91,7 +91,7 @@
 	       . "\n\t\tChoose how to proceed:&nbsp;&nbsp;";
 
 	// - provide a 'go back' link (the following would only work with javascript: <a href=\"javascript:history.back()\">Go Back</a>")
-	$links .= "\n\t\t<a href=\"" . str_replace('&','&amp;',$referer) . "\">Go Back</a>"; // variable '$referer' is globally defined in function 'start_session()' in 'include.inc.php'
+	$links .= "\n\t\t<a href=\"" . encodeHTML($referer) . "\">Go Back</a>"; // variable '$referer' is globally defined in function 'start_session()' in 'include.inc.php'
 
 	// - provide a link to any previous search results:
 	if (!empty($oldQuery))
