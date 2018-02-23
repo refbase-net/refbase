@@ -46,13 +46,19 @@
 	// [ !! NOTE !!: for details see <http://www.php.net/release_4_2_1.php> & <http://www.php.net/manual/en/language.variables.predefined.php> ]
 
 	// Check if any error occurred while processing the database UPDATE/INSERT/DELETE
-	$errorNo = $_REQUEST['errorNo'];
-	$errorMsg = $_REQUEST['errorMsg'];
-	$errorMsg = stripSlashesIfMagicQuotes($errorMsg); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
-
-	// Extract the header message that was returned by originating script:
-	$HeaderString = $_REQUEST['headerMsg'];
-	$HeaderString = stripSlashesIfMagicQuotes($HeaderString);
+  // /referr
+  if(!preg_match("/error.php/", $referer) && (strtolower(parse_url($_SERVER['HTTP_REFERER'], PHP_URL_HOST)) == strtolower($_SERVER['HTTP_HOST']))){
+		$errorNo = $_REQUEST['errorNo'];
+		$errorMsg = $_REQUEST['errorMsg'];
+		$errorMsg = stripSlashesIfMagicQuotes($errorMsg); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
+		// Extract the header message that was returned by originating script:
+		$HeaderString = $_REQUEST['headerMsg'];
+		$HeaderString = stripSlashesIfMagicQuotes($HeaderString);
+  }
+  else{
+    $errorMsg = "Unexpected Error.";
+    $referer="/";
+  }
 
 	// Extract the view type requested by the user (either 'Mobile', 'Print', 'Web' or ''):
 	// ('' will produce the default 'Web' output style)
