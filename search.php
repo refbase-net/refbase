@@ -48,7 +48,7 @@
 	// this identifier is used to identify queries that originated from the refbase command line clients ("cli-refbase-1.1", "cli-refbase_import-1.0") or from a bookmarklet (e.g., "jsb-refbase-1.0")
 	// (note that 'client' parameter has to be extracted *before* the call to the 'start_session()' function, since it's value is required by this function)
 	if (isset($_REQUEST['client']))
-		$client = $_REQUEST['client'];
+		$client = stripTags($_REQUEST['client']);
 	else
 		$client = "";
 
@@ -84,7 +84,7 @@
 	// [ !! NOTE !!: for details see <http://www.php.net/release_4_2_1.php> & <http://www.php.net/manual/en/language.variables.predefined.php> ]
 
 	// Extract the form used for searching:
-	$formType = $_REQUEST['formType'];
+	$formType = stripTags($_REQUEST['formType']);
 
 	// Extract the type of display requested by the user. Normally, this will be one of the following:
 	//  - '' => if the 'submit' parameter is empty, this will produce the default view
@@ -98,14 +98,14 @@
 	//   - 'Search', 'Show' or 'Hide' => these values change/refine the search results or their appearance on screen (how many entries & which columns get displayed)
 	//   - 'Add', 'Remove' => these values will trigger actions that act on the selected records
 	if (isset($_REQUEST['submit']) AND !empty($_REQUEST['submit']))
-		$displayType = $_REQUEST['submit'];
+		$displayType = stripTags($_REQUEST['submit']);
 	else
 		$displayType = $_SESSION['userDefaultView']; // get the default view for the current user
 
 	// extract the original value of the '$displayType' variable:
 	// (which was included as a hidden form tag within the 'groupSearch' form of a search results page, the 'queryResults' form in Details view, and the 'duplicateSearch' form)
 	if (isset($_REQUEST['originalDisplayType']))
-		$originalDisplayType = $_REQUEST['originalDisplayType'];
+		$originalDisplayType = stripTags($_REQUEST['originalDisplayType']);
 	else
 		$originalDisplayType = "";
 
@@ -167,6 +167,7 @@
 			exit; // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> !EXIT! <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 		}
 	}
+  else {$displayType = "Show";}
 
 	if ($formType == "sqlSearch" AND preg_match("#/sql_search\.php#i", $referer))
 	{
@@ -211,7 +212,7 @@
 	// For a given display type, extract the view type requested by the user (either 'Mobile', 'Print', 'Web' or ''):
 	// ('' will produce the default 'Web' output style)
 	if (isset($_REQUEST['viewType']))
-		$viewType = ucfirst(strtolower($_REQUEST['viewType'])); // we normalize the case of passed values
+		$viewType = stripTags(ucfirst(strtolower($_REQUEST['viewType']))); // we normalize the case of passed values
 	else
 		$viewType = "";
 
