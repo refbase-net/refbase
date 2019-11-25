@@ -442,37 +442,17 @@
 	function returnMsg($message, $class = "", $flavour = "", $sessionVariable = "", $prefix = "", $suffix = "")
 	{
 		global $client;
-  // Because we now sanitize the header message, we no longer output it as 
-  // HTML
-  /*
 		if (preg_match("/^cli/i", $client)) // if the query originated from a command line client such as the "refbase" CLI client ("cli-refbase-1.0")
-    {
-   */
-			$fullMsg = $message . "\n\n"; // for CLI clients, we just echo the message text
+                {
+			$fullMsg = $message . "\n\n";
 			echo $fullMsg;
-  /*		}
-		else // return an HTML-formatted message:
+                        return $fullMsg;
+                }
+		else // return message with no additional newlines
 		{
-			$fullMsg = $prefix;
-
-			if (!empty($flavour))
-				$fullMsg .= '<' . $flavour . '>';
-
-			if (!empty($class))
-				$fullMsg .= '<span class="' . $class . '">' . $message . '</span>';
-			else
-				$fullMsg .= $message;
-
-			if (!empty($flavour))
-				$fullMsg .= '</' . $flavour . '>';
-
-			$fullMsg .= $suffix;
-
-			if (!empty($sessionVariable))
-				saveSessionVariable($sessionVariable, $fullMsg); // write message to session variable
-		}
-   */
-		return $fullMsg;
+                        $fullMsg = $message
+		        return $fullMsg;
+                }
 	}
 
 	// --------------------------------------------------------------------
