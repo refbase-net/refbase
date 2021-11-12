@@ -380,13 +380,9 @@
 		// If we made it here, then the data is considered valid!
 
 		// (1) Open the database connection and use the mysql database:
-		if (!($connection = @ mysql_connect($hostName,$adminUserName,$adminPassword)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
+		if (!($connection = @ mysqli_connect($hostName,$adminUserName,$adminPassword,$adminDatabaseName)))
+			if (mysqli_connect_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
 				showErrorMsg("The following error occurred while trying to connect to the host:", "");
-
-		if (!(mysql_select_db($adminDatabaseName, $connection)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
-				showErrorMsg("The following error occurred while trying to connect to the database:", "");
 
 
 		// First, check if we're a dealing with MySQL version 4.1.x or greater:
@@ -417,12 +413,12 @@
 			$queryUpdateDependsTable = "UPDATE " . $databaseName . "." . $tableDepends . " SET depends_enabled = \"false\" WHERE depends_external = \"bibutils\""; // disable Bibutils functionality
 
 		// (2) Run the INSTALL queries on the mysql database through the connection:
-		if (!($result = @ mysql_query ($queryGrantStatement, $connection)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
+		if (!($result = @ mysqli_query ($connection, $queryGrantStatement)))
+			if (mysqli_errno($connection) != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
 				showErrorMsg("The following error occurred while trying to query the database:", "");
 
-		if (!($result = @ mysql_query ($queryCreateDB, $connection)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
+		if (!($result = @ mysqli_query ($connection, $queryCreateDB)))
+			if (mysqli_errno($connection) != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
 				showErrorMsg("The following error occurred while trying to query the database:", "");
 
 		// IMPORT the literature database structure from file:
@@ -436,13 +432,13 @@
 		// stderr to stdout, which you can then easily print using something like print `shellcommand 2>&1`.
 
 		// run the UPDATE query on the depends table of the (just imported) literature database:
-		if (!($result = @ mysql_query ($queryUpdateDependsTable, $connection)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
+		if (!($result = @ mysqli_query ($connection, $queryUpdateDependsTable)))
+			if (mysqli_errno($connection) != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
 				showErrorMsg("The following error occurred while trying to query the database:", "");
 
 		// (5) Close the database connection:
-		if (!(mysql_close($connection)))
-			if (mysql_errno() != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
+		if (!(mysqli_close($connection)))
+			if (mysqli_errno($connection) != 0) // this works around a stupid(?) behaviour of the Roxen webserver that returns 'errno: 0' on success! ?:-(
 				showErrorMsg("The following error occurred while trying to disconnect from the database:", "");
 
 		$resultLines = ""; // initialize variable
