@@ -316,19 +316,39 @@
 		$fieldInfo = mysqli_fetch_field_direct($result, (int)$fieldOffset); // returns an object containing the field information
 
 		// Copy object properties to an array:
-		$fieldInfoArray["name"]         = $fieldInfo->name;         // column name
-		$fieldInfoArray["table"]        = $fieldInfo->table;        // name of the table the column belongs to
-		$fieldInfoArray["type"]         = $fieldInfo->type;         // the type of the column
-		$fieldInfoArray["def"]          = $fieldInfo->def;          // default value of the column
-		$fieldInfoArray["max_length"]   = $fieldInfo->max_length;   // maximum length of the column
-		$fieldInfoArray["not_null"]     = $fieldInfo->not_null;     // 1 if the column cannot be NULL
-		$fieldInfoArray["primary_key"]  = $fieldInfo->primary_key;  // 1 if the column is a primary key
-		$fieldInfoArray["unique_key"]   = $fieldInfo->unique_key;   // 1 if the column is a unique key
-		$fieldInfoArray["multiple_key"] = $fieldInfo->multiple_key; // 1 if the column is a non-unique key
-		$fieldInfoArray["numeric"]      = $fieldInfo->numeric;      // 1 if the column is numeric
-		$fieldInfoArray["blob"]         = $fieldInfo->blob;         // 1 if the column is a BLOB
-		$fieldInfoArray["unsigned"]     = $fieldInfo->unsigned;     // 1 if the column is unsigned
-		$fieldInfoArray["zerofill"]     = $fieldInfo->zerofill;     // 1 if the column is zero-filled
+		$fieldInfoArray["name"]              = $fieldInfo->name;         // column name
+		$fieldInfoArray["orgname"]           = $fieldInfo->orgname;      // initial non aliased column name
+		$fieldInfoArray["table"]             = $fieldInfo->table;        // name of the table the column belongs to
+		$fieldInfoArray["orgtable"]          = $fieldInfo->orgtable;     // Iinitial non aliased name of the table the column belongs to
+		$fieldInfoArray["type"]              = $fieldInfo->type;         // the type of the column
+		$fieldInfoArray["def"]               = $fieldInfo->def;          // default value of the column
+		$fieldInfoArray["max_length"]        = $fieldInfo->max_length;   // maximum length of the column
+		$fieldInfoArray["length"]            = $fieldInfo->length;       // length of the column as defined is MySQL
+		$fieldInfoArray["charsetnr"]         = $fieldInfo->charsetnr;    // charset number of the field
+		$fieldInfoArray["flags"]             = $fieldInfo->flags;        // an integer representing the bit-flags for the field
+		$fieldInfoArray["decimals"]          = $fieldInfo->decimals;     // number of decimals used (for numeric fields)
+		
+		// Booleans extracted from the flags bit-flags for conveniance
+		// cf. https://www.php.net/manual/en/mysqli.constants.php
+		// cf. https://github.com/MariaDB/server/blob/10.7/include/mysql_com.h
+		$fieldInfoArray["is_not_null"]       = ($fieldInfo->flags & MYSQLI_NOT_NULL_FLAG) != 0;       // the column cannot be NULL
+		$fieldInfoArray["is_primary_key"]    = ($fieldInfo->flags & MYSQLI_PRI_KEY_FLAG) != 0;        // the column is a primary key
+		$fieldInfoArray["is_unique_key"]     = ($fieldInfo->flags & MYSQLI_UNIQUE_KEY_FLAG) != 0;     // the column is a unique key
+		$fieldInfoArray["is_multiple_key"]   = ($fieldInfo->flags & MYSQLI_MULTIPLE_KEY_FLAG) != 0;   // the column is a non-unique key (part of an index)
+		$fieldInfoArray["is_blob"]           = ($fieldInfo->flags & MYSQLI_BLOB_FLAG) != 0;           // the column is a BLOB
+		$fieldInfoArray["is_unsigned"]       = ($fieldInfo->flags & MYSQLI_UNSIGNED_FLAG) != 0;       // the column is unsigned
+		$fieldInfoArray["is_zerofill"]       = ($fieldInfo->flags & MYSQLI_ZEROFILL_FLAG) != 0;       // the column is zero-filled
+		$fieldInfoArray["is_auto_increment"] = ($fieldInfo->flags & MYSQLI_AUTO_INCREMENT_FLAG) != 0; // the column is auto-incremented
+		$fieldInfoArray["is_timestamp"]      = ($fieldInfo->flags & MYSQLI_TIMESTAMP_FLAG) != 0;      // the column is a timestamp
+		$fieldInfoArray["is_set"]            = ($fieldInfo->flags & MYSQLI_SET_FLAG) != 0;            // the column is a set
+		$fieldInfoArray["is_numeric"]        = ($fieldInfo->flags & MYSQLI_NUM_FLAG) != 0;            // the column is numeric
+		$fieldInfoArray["is_part_key"]       = ($fieldInfo->flags & MYSQLI_PART_KEY_FLAG) != 0;       // the column is part of an multi-index
+		$fieldInfoArray["is_group"]          = ($fieldInfo->flags & MYSQLI_GROUP_FLAG) != 0;          // the column is part of a GROUP BY
+
+		
+		// MySQL migration (LkpPo, 2021-11-10): these booleans are provided by the "flags" bit-field and no code uses them,
+		// so they could be computed with a bit shift or added later.
+		//$fieldInfoArray["numeric"]      = $fieldInfo->numeric;      // 1 if the column is numeric
 
 
 		if (!empty($propertyName) AND isset($fieldInfoArray[$propertyName]))
@@ -660,7 +680,7 @@
 	//                 ['author']   =>  "Matthias Steffens" // optional; the name of the person who developed the script/importer and/or who can be contacted in case of problems
 	//                 ['contact']  =>  "refbase@extracts.de" // optional; the contact address of the person specified under 'author', use an email address if possible
 	//                 ['options']  =>  array( // optional; array with settings that control the behaviour of the 'addRecords()' function, currently there's only one option:
-	//                                         [prefix_call_number] => "true" // if "true", any 'call_number' string will be prefixed with the correct call number prefix of the currently logged-in user (e.g. 'IPÖ @ msteffens @ ')
+	//                                         [prefix_call_number] => "true" // if "true", any 'call_number' string will be prefixed with the correct call number prefix of the currently logged-in user (e.g. 'IPÖ @ msteffens @ ')
 	//                                       )
 	//               )
 	function addRecords($importDataArray)
@@ -869,10 +889,10 @@
 						// we only honour the 'call_number' string if some other record data were passed as well:
 						// 
 						// if the 'prefix_call_number' option is set to "true", any 'call_number' string will be prefixed with
-						// the correct call number prefix of the currently logged-in user (e.g. 'IPÖ @ msteffens @ '):
+						// the correct call number prefix of the currently logged-in user (e.g. 'IPÖ @ msteffens @ '):
 						if ((isset($_SESSION['loginEmail'])) AND (isset($importDataArray['options']['prefix_call_number'])) AND ($importDataArray['options']['prefix_call_number'] == "true"))
 						{
-							$callNumberPrefix = getCallNumberPrefix(); // build a correct call number prefix for the currently logged-in user (e.g. 'IPÖ @ msteffens')
+							$callNumberPrefix = getCallNumberPrefix(); // build a correct call number prefix for the currently logged-in user (e.g. 'IPÖ @ msteffens')
 
 							if (!empty($recordData['call_number']))
 								$queryRefs .= "call_number = " . quote_smart($callNumberPrefix . " @ " . $recordData['call_number']) . ", "; // add call number prefix to 'call_number' string
@@ -1353,7 +1373,7 @@
 		//       will (technically) work. However, every new query will limit the selection to a *different* list of records!! ?:-/
 		if (empty($newORDER)) // if there's no fixed ORDER BY string specified (as is the case for all fields but the 'Links' column)
 		{
-			if ($fieldInfoArray["numeric"] == "1") // Check if the field's data type is numeric (if so we'll append " DESC" to the ORDER clause)
+			if ($fieldInfoArray["is_numeric"]) // Check if the field's data type is numeric (if so we'll append " DESC" to the ORDER clause)
 				$newORDER = ("ORDER BY " . $orig_fieldname . " DESC"); // Build the appropriate ORDER BY clause (sort numeric fields in DESCENDING order)
 			else
 				$newORDER = ("ORDER BY " . $orig_fieldname); // Build the appropriate ORDER BY clause
@@ -4433,7 +4453,7 @@ EOF;
 
 	// --------------------------------------------------------------------
 
-	// Build a correct call number prefix for the currently logged-in user (e.g. 'IPÖ @ msteffens'):
+	// Build a correct call number prefix for the currently logged-in user (e.g. 'IPÖ @ msteffens'):
 	function getCallNumberPrefix()
 	{
 		global $loginEmail;
