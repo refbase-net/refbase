@@ -43,7 +43,7 @@ class HTTPServer extends Socket {
 	// protected properties
     var $defaultServer;
 
-	function HTTPServer () {
+	function __constructor () {
 		$this->defaultServer = "ActiveLink NET Object/0.1";
 	}
 

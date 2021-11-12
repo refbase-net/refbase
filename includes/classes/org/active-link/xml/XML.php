@@ -50,7 +50,7 @@ class XML extends Tree {
 	  *	@param		optional string argument
 	  *	@returns	none
 	  */
-	function XML($argument = "") {
+	function __constructor($argument = "") {
 		$success = false;
 		$this->Tree();
 		$this->pathSeparator = "/";

@@ -58,7 +58,7 @@ class HTTPClient extends Socket {
 	  *	@param		string host
 	  *	@param		optional int port
 	  */
-	function HTTPClient($host, $port = 80) {
+	function __constructor($host, $port = 80) {
 		$this->Socket($host, $port);
 		$this->defaultRequestMethod = "GET";
 		$this->defaultRequestURI = "/";

@@ -68,7 +68,7 @@ class Tag {
 	  *	@param		optional string content
 	  *	@returns	none
 	  */
-	function Tag($name = "", $content = "") {
+	function __constructor($name = "", $content = "") {
 		$this->tagStartOpen = "<";
 		$this->tagStartClose = ">";
 		$this->tagClose = "/>";

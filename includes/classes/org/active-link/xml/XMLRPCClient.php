@@ -53,7 +53,7 @@ class XMLRPCClient extends HTTPClient {
 	  *	@param		string host
 	  *	@param		optional int port
 	  */
-	function XMLRPCClient($host, $port = 80) {
+	function __constructor($host, $port = 80) {
 		$this->HTTPClient($host, $port);
 		$this->setRequestMethod("POST");
 		$this->addRequestHeaderRaw("Content-type: text/xml");

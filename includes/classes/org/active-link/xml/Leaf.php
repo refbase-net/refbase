@@ -42,7 +42,7 @@ class Leaf {
 	  *	@param		optional mixed value
 	  *	@returns	none
 	  */
-	function Leaf($value = "") {
+	function __constructor($value = "") {
 		$this->setValue($value);
 	}
 
