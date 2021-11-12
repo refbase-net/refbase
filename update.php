@@ -250,20 +250,20 @@
 		// TODO: create a new function 'changeColumn()' that only modifies the column spec if the new column spec is different from the old one
 		$query = "ALTER table " . $tableDeleted . " MODIFY edition varchar(50) default NULL";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'deleted': altered table specification. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0); // get the number of rows that were modified (or return 0 if an error occurred)
+		$resultArray["Table 'deleted': altered table specification. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0); // get the number of rows that were modified (or return 0 if an error occurred)
 
 		$query = "ALTER table " . $tableDeleted . " MODIFY thesis enum('Bachelor''s thesis','Honours thesis','Master''s thesis','Ph.D. thesis','Diploma thesis','Doctoral thesis','Habilitation thesis') default NULL";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'deleted': altered table specification. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'deleted': altered table specification. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Alter table specification for table 'refs'
 		$query = "ALTER table " . $tableRefs . " MODIFY edition varchar(50) default NULL";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': altered table specification. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': altered table specification. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "ALTER table " . $tableRefs . " MODIFY thesis enum('Bachelor''s thesis','Honours thesis','Master''s thesis','Ph.D. thesis','Diploma thesis','Doctoral thesis','Habilitation thesis') default NULL";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': altered table specification. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': altered table specification. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Add field 'version' to table 'deleted'
 		$properties = "MEDIUMINT(8) UNSIGNED DEFAULT 1 AFTER modified_by";
@@ -276,27 +276,27 @@
 		// Update table 'refs'
 		$query = "UPDATE " . $tableRefs . " SET thesis = NULL WHERE thesis = ''"; // this fix is required to ensure correct sorting when outputting citations with '$citeOrder="type"' or '$citeOrder="type-year"'
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': updated 'thesis' field (replaced empty string with NULL). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': updated 'thesis' field (replaced empty string with NULL). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableRefs . " SET type = 'Conference Article' WHERE type RLIKE '^(Unsupported: )?Conference Proceeding$'"; // this may not be perfect since some items of type "Conference Proceeding" may be actually a "Conference Volume"
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': updated 'type' field ('Conference Proceeding' => 'Conference Article'). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': updated 'type' field ('Conference Proceeding' => 'Conference Article'). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableRefs . " SET type = 'Miscellaneous' WHERE type RLIKE '^(Unsupported: )?Generic$'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': updated 'type' field ('Generic' => 'Miscellaneous'). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': updated 'type' field ('Generic' => 'Miscellaneous'). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableRefs . " SET type = 'Newspaper Article' WHERE type RLIKE '^(Unsupported: )?Newspaper$'"; // this may not be perfect since some items of type "Newspaper" may be actually a "Newspaper Volume"
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': updated 'type' field ('Newspaper' => 'Newspaper Article'). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': updated 'type' field ('Newspaper' => 'Newspaper Article'). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableRefs . " SET type = 'Software' WHERE type RLIKE '^(Unsupported: )?Computer Program$'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': updated 'type' field ('Computer Program' => 'Software'). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': updated 'type' field ('Computer Program' => 'Software'). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableRefs . " SET type = REPLACE(type,'Unsupported: ','') WHERE type RLIKE '^Unsupported: (Abstract|Conference (Article|Volume)|Magazine Article|Manual|Miscellaneous|Newspaper Article|Patent|Report|Software)$'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'refs': updated 'type' field (removed 'Unsupported' label for all newly supported types). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'refs': updated 'type' field (removed 'Unsupported' label for all newly supported types). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Add new utilities to table 'depends'
 		$values = "(NULL, 'pdftotext', 'true', NULL)";
@@ -329,10 +329,10 @@
 		// First, check how many users are contained in table 'users':
 		$query = "SELECT user_id, first_name, last_name FROM " . $tableUsers;
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_stmt_num_rows($result);
 		if ($rowsFound > 0) // If there were rows (= user IDs) found ...
 		{
-			while ($row = @ mysql_fetch_array($result))
+			while ($row = @ mysqli_fetch_array($result))
 			{
 				$values = "(NULL, " . $row['user_id'] . ", 'yes', 'yes', 'no', 'yes', '<:authors[2|+|++]:><:year:>', 'yes', 'transliterate', 'no', '<:authors[2| & | et al.]:>< :year:>< {:recordIdentifier:}>', NULL, 'author, title, publication, keywords, abstract')";
 				$resultArray["Table 'user_options': inserted default options for user " . $row['user_id'] . " (" . $row['first_name'] . " " . $row['last_name'] . ")"] = insertIfNotExists(array("user_id" => $row['user_id']), $tableUserOptions, $values);
@@ -362,17 +362,17 @@
 		// Disable the Browse view feature (which isn't done yet) for all users
 		$query= "UPDATE " . $tableUserPermissions . " SET allow_browse_view = 'no'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'user_permissions': disabled the Browse view feature (which isn't done yet). Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'user_permissions': disabled the Browse view feature (which isn't done yet). Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Enable the Export feature for anyone who's not logged in ('$userID = 0'):
 		$query= "UPDATE " . $tableUserPermissions . " SET allow_export = 'yes', allow_batch_export = 'yes' WHERE user_id = 0";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'user_permissions': enabled the export feature for anyone who's not logged in. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'user_permissions': enabled the export feature for anyone who's not logged in. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Update table 'styles'
 		$query = "UPDATE " . $tableStyles . " SET style_spec = REPLACE(style_spec,'cite_','styles/cite_') WHERE style_spec RLIKE '^cite_'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'style_spec' field. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'style_spec' field. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$values = "(NULL, 'Ann Glaciol', 'true', 'styles/cite_AnnGlaciol_JGlaciol.php', 'B010', '1')";
 		$resultArray["Table 'styles': inserted style 'Ann Glaciol'"] = insertIfNotExists(array("style_name" => "Ann Glaciol"), $tableStyles, $values);
@@ -406,96 +406,96 @@
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'B010' WHERE style_name = 'Ann Glaciol'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'Ann Glaciol' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'Ann Glaciol' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'B020' WHERE style_name = 'Deep Sea Res'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'Deep Sea Res' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'Deep Sea Res' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'B030' WHERE style_name = 'J Glaciol'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'J Glaciol' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'J Glaciol' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'B040' WHERE style_name = 'Mar Biol'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'Mar Biol' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'Mar Biol' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'B050' WHERE style_name = 'MEPS'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'MEPS' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'MEPS' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'B060' WHERE style_name = 'Polar Biol'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'Polar Biol' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'Polar Biol' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableStyles . " SET order_by = 'C010' WHERE style_name = 'Text Citation'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'styles': updated 'Text Citation' style. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'styles': updated 'Text Citation' style. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Update table 'types'
 		$query = "UPDATE " . $tableTypes . " SET order_by = '01' WHERE type_name = 'Journal Article'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Journal Article' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Journal Article' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '02' WHERE type_name = 'Abstract'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Abstract' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Abstract' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '03' WHERE type_name = 'Book Chapter'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Book Chapter' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Book Chapter' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '04' WHERE type_name = 'Book Whole'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Book Whole' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Book Whole' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '05' WHERE type_name = 'Conference Article'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Conference Article' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Conference Article' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '06' WHERE type_name = 'Conference Volume'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Conference Volume' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Conference Volume' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '07' WHERE type_name = 'Journal'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Journal' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Journal' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '08' WHERE type_name = 'Magazine Article'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Magazine Article' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Magazine Article' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '09' WHERE type_name = 'Manual'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Manual' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Manual' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '10' WHERE type_name = 'Manuscript'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Manuscript' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Manuscript' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '11' WHERE type_name = 'Map'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Map' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Map' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '12' WHERE type_name = 'Miscellaneous'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Miscellaneous' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Miscellaneous' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '13' WHERE type_name = 'Newspaper Article'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Newspaper Article' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Newspaper Article' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '14' WHERE type_name = 'Patent'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Patent' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Patent' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '15' WHERE type_name = 'Report'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Report' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Report' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableTypes . " SET order_by = '16' WHERE type_name = 'Software'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'types': updated 'Software' type. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'types': updated 'Software' type. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$values = "(NULL, 'Abstract', 'true', 2, '02')";
 		$resultArray["Table 'types': inserted type 'Abstract'"] = insertIfNotExists(array("type_name" => "Abstract"), $tableTypes, $values);
@@ -546,78 +546,78 @@
 		// Enable disabled localizations
 		$query = "UPDATE " . $tableLanguages . " SET language_enabled = 'true' WHERE language_name = 'de'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'languages': enabled German language option. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'languages': enabled German language option. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Alter table specification for table 'formats'
 		$query = "ALTER table " . $tableFormats . " MODIFY format_type enum('export','import','cite') NOT NULL default 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': altered table specification. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': altered table specification. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Update existing formats in table 'formats'
 		$query = "UPDATE " . $tableFormats . " SET format_name = 'BibTeX' WHERE format_name = 'Bibtex'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': renamed format name 'Bibtex' to 'BibTeX'. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': renamed format name 'Bibtex' to 'BibTeX'. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Update existing import formats in table 'formats'
 		$query = "UPDATE " . $tableFormats . " SET format_spec = 'bibutils/import_bib2refbase.php', order_by = 'A010' WHERE format_name = 'BibTeX' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'BibTeX' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'BibTeX' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A020' WHERE format_name = 'Copac' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Copac' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Copac' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A030' WHERE format_name = 'CSA' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'CSA' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'CSA' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_spec = 'bibutils/import_end2refbase.php', order_by = 'A040' WHERE format_name = 'Endnote' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Endnote' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Endnote' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A045' WHERE format_name = 'Endnote XML' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Endnote XML' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Endnote XML' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_name = 'ISI', format_spec = 'import_isi2refbase.php', order_by = 'A050', depends_id = 1 WHERE (format_name = 'RIS (ISI)' OR format_name = 'ISI') AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'ISI' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'ISI' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A060' WHERE format_name = 'Pubmed Medline' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Pubmed Medline' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Pubmed Medline' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_spec = 'bibutils/import_med2refbase.php', order_by = 'A065' WHERE format_name = 'Pubmed XML' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Pubmed XML' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Pubmed XML' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A070' WHERE format_name = 'RefWorks' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'RefWorks' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'RefWorks' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_spec = 'import_ris2refbase.php', order_by = 'A080', depends_id = 1 WHERE format_name = 'RIS' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'RIS' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'RIS' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A090' WHERE format_name = 'SciFinder' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'SciFinder' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'SciFinder' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A100' WHERE format_name = 'Text (Tab-Delimited)' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Text (Tab-Delimited)' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Text (Tab-Delimited)' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A150' WHERE format_name = 'CrossRef XML' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'CrossRef XML' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'CrossRef XML' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_spec = 'bibutils/import_modsxml2refbase.php', order_by = 'A160', depends_id = 2 WHERE format_name = 'MODS XML' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'MODS XML' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'MODS XML' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'A170' WHERE format_name = 'OAI_DC XML' AND format_type = 'import'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'OAI_DC XML' import format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'OAI_DC XML' import format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Add new import formats in table 'formats'
 		$values = "(NULL, 'Copac', 'import', 'true', 'bibutils/import_copac2refbase.php', 'A020', 2)";
@@ -650,47 +650,47 @@
 		// Update existing export formats in table 'formats'
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B010' WHERE format_name = 'BibTeX' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'BibTeX' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'BibTeX' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B040' WHERE format_name = 'Endnote' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Endnote' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Endnote' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B050' WHERE format_name = 'ISI' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'ISI' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'ISI' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B080' WHERE format_name = 'RIS' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'RIS' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'RIS' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B105' WHERE format_name = 'Text (CSV)' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Text (CSV)' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Text (CSV)' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_name = 'Atom XML', format_enabled = 'true', format_spec ='export_atomxml.php', order_by = 'B140' WHERE format_name = 'OpenSearch RSS' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'OpenSearch RSS' export format, and renamed it to 'Atom XML'. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'OpenSearch RSS' export format, and renamed it to 'Atom XML'. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B160' WHERE format_name = 'MODS XML' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'MODS XML' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'MODS XML' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B170' WHERE format_name = 'OAI_DC XML' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'OAI_DC XML' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'OAI_DC XML' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B180' WHERE format_name = 'ODF XML' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'ODF XML' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'ODF XML' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET format_name = 'SRW_MODS XML', order_by = 'B195' WHERE format_name = 'SRW XML' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'SRW XML' export format, and renamed it to 'SRW_MODS XML'. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'SRW XML' export format, and renamed it to 'SRW_MODS XML'. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'B200' WHERE format_name = 'Word XML' AND format_type = 'export'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Word XML' export format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Word XML' export format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Add new export formats in table 'formats'
 		$values = "(NULL, 'ADS', 'export', 'true', 'bibutils/export_xml2ads.php', 'B005', 2)";
@@ -720,31 +720,31 @@
 		// Update existing citation formats in table 'formats'
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C010' WHERE format_name = 'html' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'html' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'html' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C020' WHERE format_name = 'RTF' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'RTF' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'RTF' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C030' WHERE format_name = 'PDF' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'PDF' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'PDF' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C040' WHERE format_name = 'LaTeX' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'LaTeX' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'LaTeX' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C045' WHERE format_name = 'LaTeX .bbl' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'LaTeX .bbl' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'LaTeX .bbl' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C050' WHERE format_name = 'Markdown' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'Markdown' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'Markdown' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		$query = "UPDATE " . $tableFormats . " SET order_by = 'C060' WHERE format_name = 'ASCII' AND format_type = 'cite'";
 		$result = queryMySQLDatabase($query);
-		$resultArray["Table 'formats': updated 'ASCII' citation format. Affected rows"] = ($result ? mysql_affected_rows($connection) : 0);
+		$resultArray["Table 'formats': updated 'ASCII' citation format. Affected rows"] = ($result ? mysqli_affected_rows($connection) : 0);
 
 		// Add new citation formats in table 'formats'
 		$values = "(NULL, 'html', 'cite', 'true', 'formats/cite_html.php', 'C010', 1)";
@@ -773,10 +773,10 @@
 		$formatIDArray = array();
 		$query = "SELECT format_id, format_name FROM " . $tableFormats . " WHERE (format_name RLIKE '^(BibTeX|Endnote|RIS)$' AND format_type = 'export')";
 		$result = queryMySQLDatabase($query);
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_stmt_num_rows($result);
 		if ($rowsFound > 0)
 		{
-			while ($row = @ mysql_fetch_array($result))
+			while ($row = @ mysqli_fetch_array($result))
 				$formatIDArray[$row['format_id']] = $row['format_name'];
 		}
 
@@ -791,10 +791,10 @@
 		$formatIDArray = array();
 		$query = "SELECT format_id, format_name FROM " . $tableFormats . " WHERE (format_name RLIKE '^(ISI|ODF XML|Word XML)$' AND format_type = 'export') OR (format_name RLIKE '^(html|RTF|PDF|LaTeX)$' AND format_type = 'cite')";
 		$result = queryMySQLDatabase($query);
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_stmt_num_rows($result);
 		if ($rowsFound > 0)
 		{
-			while ($row = @ mysql_fetch_array($result))
+			while ($row = @ mysqli_fetch_array($result))
 				$formatIDArray[$row['format_id']] = $row['format_name'];
 		}
 
@@ -802,10 +802,10 @@
 		$styleIDArray = array();
 		$query = "SELECT style_id, style_name FROM " . $tableStyles . " WHERE style_name RLIKE '^(AMA|APA|Chicago|Harvard( [0-9]+)?|J Glaciol|MLA|Vancouver)$'";
 		$result = queryMySQLDatabase($query);
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_stmt_num_rows($result);
 		if ($rowsFound > 0)
 		{
-			while ($row = @ mysql_fetch_array($result))
+			while ($row = @ mysqli_fetch_array($result))
 				$styleIDArray[$row['style_id']] = $row['style_name'];
 		}
 
@@ -813,10 +813,10 @@
 		$typeIDArray = array();
 		$query = "SELECT type_id, type_name FROM " . $tableTypes . " WHERE type_name RLIKE '^(Abstract|Conference Article|Conference Volume|Magazine Article|Manual|Miscellaneous|Newspaper Article|Patent|Report|Software)$'";
 		$result = queryMySQLDatabase($query);
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_stmt_num_rows($result);
 		if ($rowsFound > 0)
 		{
-			while ($row = @ mysql_fetch_array($result))
+			while ($row = @ mysqli_fetch_array($result))
 				$typeIDArray[$row['type_id']] = $row['type_name'];
 		}
 
@@ -843,10 +843,10 @@
 		// First, check how many users are contained in table 'users':
 		$query = "SELECT user_id, first_name, last_name FROM " . $tableUsers;
 		$result = queryMySQLDatabase($query);
-		$rowsFound = @ mysql_num_rows($result);
+		$rowsFound = @ mysqli_stmt_num_rows($result);
 		if ($rowsFound > 0) // If there were rows (= user IDs) found ...
 		{
-			while ($row = @ mysql_fetch_array($result))
+			while ($row = @ mysqli_fetch_array($result))
 			{
 				foreach ($formatIDArray as $formatID => $formatName)
 				{
