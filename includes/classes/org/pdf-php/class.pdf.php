@@ -1236,7 +1236,7 @@ function output($debug=0){
   $pos=strlen($content);
   foreach($this->objects as $k=>$v){
     $tmp='o_'.$v['t'];
-    $cont=$this->$tmp($k,'out');
+    $cont=$this->{$tmp}($k,'out');
     $content.=$cont;
     $xref[]=$pos;
     $pos+=strlen($cont);
@@ -2058,14 +2058,14 @@ function PRVTcheckTextDirective1(&$text,$i,&$f,$final,&$x,&$y,$size=0,$angle=0,$
                   $info = array('x'=>$tmp[0],'y'=>$tmp[1],'angle'=>$angle,'status'=>'end','p'=>$parm,'nCallback'=>$this->nCallback);
                   $x=$tmp[0];
                   $y=$tmp[1];
-                  $ret = $this->$func($info);
+                  $ret = $this->{$func}($info);
                   if (is_array($ret)){
                     // then the return from the callback function could set the position, to start with, later will do font colour, and font
                     foreach($ret as $rk=>$rv){
                       switch($rk){
                         case 'x':
                         case 'y':
-                          $$rk=$rv;
+                          ${$rk}=$rv;
                           break;
                       }
                     }
@@ -2129,14 +2129,14 @@ function PRVTcheckTextDirective1(&$text,$i,&$f,$final,&$x,&$y,$size=0,$angle=0,$
                 $info['nCallback']=$this->nCallback;
                 $this->callback[$this->nCallback]=$info;
               }
-              $ret = $this->$func($info);
+              $ret = $this->{$func}($info);
               if (is_array($ret)){
                 // then the return from the callback function could set the position, to start with, later will do font colour, and font
                 foreach($ret as $rk=>$rv){
                   switch($rk){
                     case 'x':
                     case 'y':
-                      $$rk=$rv;
+                      ${$rk}=$rv;
                       break;
                   }
                 }
@@ -2162,7 +2162,7 @@ function addText($x,$y,$size,$text,$angle=0,$wordSpaceAdjust=0){
       // call each function
       $info = array('x'=>$x,'y'=>$y,'angle'=>$angle,'status'=>'sol','p'=>$this->callback[$i]['p'],'nCallback'=>$this->callback[$i]['nCallback'],'height'=>$this->callback[$i]['height'],'decender'=>$this->callback[$i]['decender']);
       $func = $this->callback[$i]['f'];
-      $this->$func($info);
+      $this->{$func}($info);
     }
   }
   if ($angle==0){
@@ -2235,7 +2235,7 @@ function addText($x,$y,$size,$text,$angle=0,$wordSpaceAdjust=0){
       $tmp = $this->PRVTgetTextPosition($x,$y,$angle,$size,$wordSpaceAdjust,$text);
       $info = array('x'=>$tmp[0],'y'=>$tmp[1],'angle'=>$angle,'status'=>'eol','p'=>$this->callback[$i]['p'],'nCallback'=>$this->callback[$i]['nCallback'],'height'=>$this->callback[$i]['height'],'decender'=>$this->callback[$i]['decender']);
       $func = $this->callback[$i]['f'];
-      $this->$func($info);
+      $this->{$func}($info);
     }
   }
 
@@ -3050,7 +3050,7 @@ function transaction($action){
         $tmp = $this->checkpoint;
         foreach ($tmp as $k=>$v){
           if ($k != 'checkpoint'){
-            $this->$k=$v;
+            $this->{$k}=$v;
           }
         }
         unset($tmp);
@@ -3061,7 +3061,7 @@ function transaction($action){
         // can only abort if were inside a checkpoint
         $tmp = $this->checkpoint;
         foreach ($tmp as $k=>$v){
-          $this->$k=$v;
+          $this->{$k}=$v;
         }
         unset($tmp);
       }

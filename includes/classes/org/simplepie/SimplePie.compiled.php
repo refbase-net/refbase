@@ -7466,7 +7466,7 @@ class SimplePie_HTTP_Parser
 		while ($this->state && $this->state !== 'emit' && $this->has_data())
 		{
 			$state = $this->state;
-			$this->$state();
+			$this->{$state}();
 		}
 		$this->data = '';
 		if ($this->state === 'emit' || $this->state === 'body')
@@ -7962,19 +7962,19 @@ class SimplePie_IRI
 		}
 		elseif (array_key_exists($name, $props))
 		{
-			$return = $this->$name;
+			$return = $this->{$name};
 		}
 		// host -> ihost
 		elseif (($prop = 'i' . $name) && array_key_exists($prop, $props))
 		{
 			$name = $prop;
-			$return = $this->$prop;
+			$return = $this->{$prop};
 		}
 		// ischeme -> scheme
 		elseif (($prop = substr($name, 1)) && array_key_exists($prop, $props))
 		{
 			$name = $prop;
-			$return = $this->$prop;
+			$return = $this->{$prop};
 		}
 		else
 		{
@@ -8000,7 +8000,7 @@ class SimplePie_IRI
 	 */
 	public function __isset($name)
 	{
-		if (method_exists($this, 'get_' . $name) || isset($this->$name))
+		if (method_exists($this, 'get_' . $name) || isset($this->{$name}))
 		{
 			return true;
 		}
@@ -17535,7 +17535,7 @@ class SimplePie_XML_Declaration_Parser
 		while ($this->state && $this->state !== 'emit' && $this->has_data())
 		{
 			$state = $this->state;
-			$this->$state();
+			$this->{$state}();
 		}
 		$this->data = '';
 		if ($this->state === 'emit')
