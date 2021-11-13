@@ -6660,5 +6660,27 @@ EOF;
 		return array($tableName, $fieldName);
 	}
 
+    /**
+     * Return the protocol requested by the HTTP client
+     *
+     * @return string http or https
+     */
+    function getRequestedHttpProtocol()
+    {
+        if (
+            (!empty($_SERVER['REQUEST_SCHEME']) && $_SERVER['REQUEST_SCHEME'] == 'https')
+            || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on')
+            || (!empty($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == '443'))
+        {
+            $protocole = 'https';
+        }
+        else
+        {
+            $protocole = 'http';
+        }
+
+        return $protocole;
+    }
+
 	// --------------------------------------------------------------------
 ?>
