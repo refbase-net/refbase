@@ -636,7 +636,7 @@
 				{
 					$authorName = "";
 					$authorLastName = "";
-					$authorAddressArray = "";
+					$authorAddressArray = [];
 
 					if (isset($author['child'][$atomNamespace]['name']) AND ($authorName = $author['child'][$atomNamespace]['name'][0]['data']))
 					{
