@@ -509,7 +509,6 @@ class XML extends Tree {
 				$this->tag->setAttribute($attributeName, $attributeValue);
 			else {
 				$nodeTagFound = false;
-				reset($this->nodes);
 				$arrKeys = array_keys($this->nodes);
 				for($index = 0; $index < count($arrKeys); $index ++) {
 					$node =& $this->nodes[$arrKeys[$index]];
@@ -549,7 +548,6 @@ class XML extends Tree {
 			}
 			else {
 				$nodeTagFound = false;
-				reset($this->nodes);
 				$arrKeys = array_keys($this->nodes);
 				for($index = 0; $index < count($arrKeys); $index ++) {
 					$node =& $this->nodes[$arrKeys[$index]];
