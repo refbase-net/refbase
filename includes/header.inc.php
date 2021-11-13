@@ -57,7 +57,7 @@
 	<meta http-equiv="content-type" content="text/html; charset=<?php echo $contentTypeCharset; ?>">
 	<meta http-equiv="Content-Style-Type" content="text/css">
 	
-	<link rel="shortcut icon" type="image/x-icon" href="<?php echo $faviconImageURL; ?>">
+	<link rel="shortcut icon" type="image/x-icon" href="<?php echo $databaseBaseURL . $faviconImageURL; ?>">
 	
 	<?php
 
@@ -65,19 +65,19 @@
 		{
 ?>
 
-	<link rel="stylesheet" href="<?php echo $printStyleSheet; ?>" type="text/css" title="CSS Definition"><?php
+	<link rel="stylesheet" href="<?php echo $databaseBaseURL . $printStyleSheet; ?>" type="text/css" title="CSS Definition"><?php
 		}
 		elseif (preg_match("/^Mobile$/i", $viewType))
 		{
 ?>
 
-	<link rel="stylesheet" href="<?php echo $mobileStyleSheet; ?>" type="text/css" title="CSS Definition"><?php
+	<link rel="stylesheet" href="<?php echo $databaseBaseURL . $mobileStyleSheet; ?>" type="text/css" title="CSS Definition"><?php
 		}
 		else
 		{
 ?>
 
-	<link rel="stylesheet" href="<?php echo $defaultStyleSheet; ?>" type="text/css" title="CSS Definition"><?php
+	<link rel="stylesheet" href="<?php echo $databaseBaseURL . $defaultStyleSheet; ?>" type="text/css" title="CSS Definition"><?php
 		}
 
 		if (!empty($rssURLArray) AND isset($_SESSION['user_permissions']) AND preg_match("/allow_rss_feeds/", $_SESSION['user_permissions'])) // if some RSS URLs were specified AND the 'user_permissions' session variable contains 'allow_rss_feeds'...
@@ -105,7 +105,7 @@
 			// ...include common refbase JavaScript functions:
 ?>
 
-	<script language="JavaScript" type="text/javascript" src="javascript/common.js"></script><?php
+	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL; ?>javascript/common.js"></script><?php
 		}
 
 		if ((isset($_SESSION['userAutoCompletions']) AND ($_SESSION['userAutoCompletions'] == "yes")) OR ($useVisualEffects == "yes"))
@@ -113,8 +113,8 @@
 			// ...include the Prototype & script.aculo.us JavaScript frameworks:
 ?>
 
-	<script language="JavaScript" type="text/javascript" src="javascript/prototype.js"></script>
-	<script language="JavaScript" type="text/javascript" src="javascript/scriptaculous.js?load=effects,controls"></script><?php
+	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL; ?>javascript/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL; ?>javascript/scriptaculous.js?load=effects,controls"></script><?php
 		}
 
 		if (!empty($includeJavaScriptFile))
@@ -122,7 +122,7 @@
 			// ...include additional JavaScript functions:
 ?>
 
-	<script language="JavaScript" type="text/javascript" src="<?php echo $includeJavaScriptFile; ?>"></script><?php
+	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL . $includeJavaScriptFile; ?>"></script><?php
 		}
 ?>
 
