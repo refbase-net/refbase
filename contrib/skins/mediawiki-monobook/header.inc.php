@@ -59,7 +59,11 @@
 	
 	<link rel="shortcut icon" type="image/x-icon" href="<?php echo $databaseBaseURL . $faviconImageURL; ?>">
 	
+	<!-- mobile-optimized display: render pixels according to the device scale on load -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<!-- With IE 8 and 9, use only edge engine rendering (more compliant with web standards) -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	
 	<?php
 
