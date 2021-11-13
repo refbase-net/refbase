@@ -59,6 +59,8 @@
 	
 	<link rel="shortcut icon" type="image/x-icon" href="<?php echo $databaseBaseURL . $faviconImageURL; ?>">
 	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
 	<?php
 
 		if (preg_match("/^Print$/i", $viewType))
