@@ -37,6 +37,7 @@
 		global $databaseBaseURL;
 		global $databaseKeywords;
 		global $defaultFeedFormat;
+		global $faviconImageURL;
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 		"http://www.w3.org/TR/html4/loose.dtd">
@@ -54,7 +55,11 @@
 
 	<meta http-equiv="content-language" content="<?php echo getUserLanguage(); ?>">
 	<meta http-equiv="content-type" content="text/html; charset=<?php echo $contentTypeCharset; ?>">
-	<meta http-equiv="Content-Style-Type" content="text/css"><?php
+	<meta http-equiv="Content-Style-Type" content="text/css">
+	
+	<link rel="shortcut icon" type="image/x-icon" href="<?php echo $faviconImageURL; ?>">
+	
+	<?php
 
 		if (preg_match("/^Print$/i", $viewType))
 		{

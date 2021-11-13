@@ -43,6 +43,7 @@ Miscellaneous:
   Bug fixes
 -----------
 
+- Add the favicon
 - Fixed localization of type field in list view
 
 
