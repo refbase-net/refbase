@@ -490,9 +490,9 @@
 	// This function converts records from arXiv.org's Atom XML Opensearch format into the standard "refbase"
 	// array format which can be then imported by the 'addRecords()' function in 'include.inc.php'.
 	// Info on the arXiv API (including sample code) is given at:
-	// <http://export.arxiv.org/api_help/>
-	// <http://export.arxiv.org/api_help/docs/user-manual.html>
-	// <http://export.arxiv.org/api_help/docs/examples/php_arXiv_parsing_example.txt>
+	// <https://export.arxiv.org/api_help/>
+	// <https://export.arxiv.org/api_help/docs/user-manual.html>
+	// <https://export.arxiv.org/api_help/docs/examples/php_arXiv_parsing_example.txt>
 	// 
 	// Requires the SimplePie library (by Ryan Parman and Geoffrey Sneddon), which is
 	// available under the BSD license from: <http://simplepie.org>
