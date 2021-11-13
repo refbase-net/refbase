@@ -51,8 +51,8 @@ Requirements
 ------------
   refbase requires:
   - a web server (like the Apache HTTP Server <http://httpd.apache.org/>)
-  - PHP <http://www.php.net/> (version 5.2.0 or greater) with enabled
-    session support & installed PHP MySQL module
+  - PHP <http://www.php.net/> (version 7.0.0 or greater) with enabled
+    session support & installed PHP MySQLi and PDO modules
   - MySQL <http://www.mysql.com/> (version 4.1.x or greater required for
     Unicode support)
   
