@@ -423,7 +423,7 @@
 
         // display default user
         echo "<tr class=\"odd\">";
-        echo "<td align=\"left\" valign=\"top\" width=\"10\"><input DISABLED type=\"checkbox\"</td>";
+        echo "<td align=\"left\" valign=\"top\" width=\"10\"><input DISABLED type=\"checkbox\"></td>";
         echo "<td valign=\"top\"colspan=2>Account options for anyone who isn't logged in</td>";
         echo "<td valign=\"top\">-</td><td valign=\"top\">-</td><td valign=\"top\">-</td><td valign=\"top\">-</td>";
         echo "<td><a href=\"user_options.php?userID=0". "\"><img src=\"img/options.gif\" alt=\""
