@@ -647,12 +647,10 @@ function ezTable(&$data,$cols='',$title='',$options=''){
   }
   
   if (!is_array($cols)){
-    // take the columns from the first row of the data set
-    reset($data);
-    
     // Bugfix(LkpPo, 2021-11-13): each() is deprecated by PHP 7.2.
     // Old code:
     // list($k,$v)=each($data);
+    // take the columns from the first row of the data set
     foreach ($data as $key => $value)
     {
         $k = $key;
