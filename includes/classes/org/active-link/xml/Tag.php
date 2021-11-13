@@ -95,7 +95,10 @@ class Tag {
 	  *	@returns	true if attribute exists, false otherwise
 	  */
 	function attributeExists($attrName) {
-		return array_key_exists($attrName, $this->tagAttributes);
+	    if (is_object($this->tagAttributes))
+		    return property_exists($attrName, $this->tagAttributes);
+		else
+		    return array_key_exists($attrName, $this->tagAttributes);
 	}
 
 	/**
