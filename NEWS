@@ -28,7 +28,7 @@ Security:
 
 General:
 
-- PHP7 compatibility (7.0, 7.1, 7.2 only)
+- PHP7 compatibility (7.0, 7.1, 7.2, 7.3 only)
 
 - Revise SQL files to meet new requirements of MySQL
 
