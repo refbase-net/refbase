@@ -368,7 +368,13 @@
 			{
 				// for places in the USA, format any two-letter postal code for the state (i.e. ensure upper case & wrap in parens, eg. "Boca Raton (FL)"):
 				if (preg_match("/(.+?)[$punct$space]+($uspsStateAbbreviations)[$punct$space]*$/i$patternModifiers", $row['place']))
-					$record .= " " . preg_replace("/(.+?)[$punct$space]+($uspsStateAbbreviations)[$punct$space]*$/ie$patternModifiers", "'\\1 ('.strtoupper('\\2').')'", $row['place']);
+					$record .= " " . preg_replace_callback(
+					    "/(.+?)[$punct$space]+($uspsStateAbbreviations)[$punct$space]*$/i$patternModifiers",
+					    function ($matches) use($dedupPrefix, $dedupSuffix, $i) {
+					        return "'" . $matches[0] . " ('" . strtoupper($matches[1]) . "')'";
+					    },
+					    $row['place']
+					);
 				else
 					$record .= " " . $row['place'];
 			}
@@ -605,7 +611,13 @@
 			{
 				// for places in the USA, format any two-letter postal code for the state (i.e. ensure upper case & wrap in parentheses, eg. "Boca Raton (FL)"):
 				if (preg_match("/(.+?)[$punct$space]+($uspsStateAbbreviations)[$punct$space]*$/i$patternModifiers", $row['place']))
-					$record .= " " . preg_replace("/(.+?)[$punct$space]+($uspsStateAbbreviations)[$punct$space]*$/ie$patternModifiers", "'\\1 ('.strtoupper('\\2').')'", $row['place']);
+					$record .= " " . preg_replace_callback(
+					    "/(.+?)[$punct$space]+($uspsStateAbbreviations)[$punct$space]*$/i$patternModifiers",
+					    function ($matches) use($dedupPrefix, $dedupSuffix, $i) {
+					        return "'" . $matches[0] . " ('" . strtoupper($matches[1]) . "')'";
+					    },
+					    $row['place']
+					);
 				else
 					$record .= " " . $row['place'];
 			}

@@ -246,9 +246,30 @@
 					}
 
 					// Append a letter to the year items of the current \bibitem entry:
-					$bibItemOptionShortString = preg_replace("/(" . $row['year'] . ")(" . $dedupPrefixQuoted . "[a-z]*" . $dedupSuffixQuoted . ")*/e", "'\\1$dedupPrefix'.chr(98 + $i).'$dedupSuffix'", $bibItemOptionShortString, 1); // the 'e' modifier allows to execute PHP code within the replacement pattern
-					$bibItemOptionString = preg_replace("/(" . $row['year'] . ")(" . $dedupPrefixQuoted . "[a-z]*" . $dedupSuffixQuoted . ")*/e", "'\\1$dedupPrefix'.chr(98 + $i).'$dedupSuffix'", $bibItemOptionString, 1);
-					$record = preg_replace("/(" . $row['year'] . ")(" . $dedupPrefixQuoted . "[a-z]*" . $dedupSuffixQuoted . ")*/e", "'\\1$dedupPrefix'.chr(98 + $i).'$dedupSuffix'", $record, 1);
+					$bibItemOptionShortString = preg_replace_callback(
+					    "/(" . $row['year'] . ")(" . $dedupPrefixQuoted . "[a-z]*" . $dedupSuffixQuoted . ")*/",
+					    function ($matches) use($dedupPrefix, $dedupSuffix, $i) {
+					        return "'" . $matches[0] . $dedupPrefix . "'" . chr(98 + $i) . "'" . $dedupSuffix . "'";
+					    },
+					    $bibItemOptionShortString,
+					    1
+					);
+					$bibItemOptionString = preg_replace_callback(
+					    "/(" . $row['year'] . ")(" . $dedupPrefixQuoted . "[a-z]*" . $dedupSuffixQuoted . ")*/",
+					    function ($matches) use($dedupPrefix, $dedupSuffix, $i) {
+					        return "'" . $matches[0] . $dedupPrefix . "'" . chr(98 + $i) . "'" . $dedupSuffix . "'";
+					    },
+					    $bibItemOptionString,
+					    1
+					);
+					$record = preg_replace_callback(
+					    "/(" . $row['year'] . ")(" . $dedupPrefixQuoted . "[a-z]*" . $dedupSuffixQuoted . ")*/",
+					    function ($matches) use($dedupPrefix, $dedupSuffix, $i) {
+					        return "'" . $matches[0] . $dedupPrefix . "'" . chr(98 + $i) . "'" . $dedupSuffix . "'";
+					    },
+					    $record,
+					    1
+					);
 				}
 
 
