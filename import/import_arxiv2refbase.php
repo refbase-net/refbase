@@ -18,7 +18,7 @@
 
 	// This is an import format file (which must reside within the 'import/' sub-directory of your refbase root directory). It contains a version of the
 	// 'importRecords()' function that imports records from arXiv.org's Atom XML OpenSearch format.
-	// More info on the arXiv API and its Atom-based response format is available at <http://export.arxiv.org/api_help/>.
+	// More info on the arXiv API and its Atom-based response format is available at <https://export.arxiv.org/api_help/>.
 
 	// --------------------------------------------------------------------
 
