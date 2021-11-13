@@ -69,7 +69,6 @@ class RSS {
 	  */
 	function getHTMLTitlesFormatted() {
 		$itemBranchesXML = new XML("ul");
-		reset($this->itemBranches);
 		foreach($this->itemBranches as $newsItem) {
 			$itemXML = new XMLBranch("li");
 			$itemLinkXML = new XMLBranch("a");
