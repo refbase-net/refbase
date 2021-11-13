@@ -3992,7 +3992,16 @@ EOF;
 		if (isset($citeKeysArray[$citeKey])) // if this cite key already exists
 		{
 			if (preg_match("/(?<=_)\d+$/", $citeKey)) // if this cite key already contains a suffix such as "_2" we assume it to be the old number of occurrence
-				$citeKey = preg_replace("/(?<=_)(\d+)$/e", "'\\1' + 1", $citeKey); // increment the old number of occurrence (that already exists in this cite key) by 1
+				$citeKey = preg_replace_callback("/(?<=_)(\d+)$/",
+                    function ($matches)
+                    {
+                        foreach ($matches as $match)
+                        {
+                            return $match + 1;
+                        }
+                    },
+    				$citeKey
+				); // increment the old number of occurrence (that already exists in this cite key) by 1
 			else
 				$citeKey = $citeKey . "_2"; // append a number of occurrence to this cite key
 
@@ -5283,10 +5292,14 @@ EOF;
 	// Perform search & replace actions on the given text input:
 	// ('$includesSearchPatternDelimiters' must be a boolean value that specifies whether the leading and trailing slashes
 	//  are included within the search pattern ['true'] or not ['false'])
+	//
+	// WARNING: A replacement pattern can be a closure or a string since PHP 7.0 deprecated the PCRE 'e' modifier,
+	// but the abstraction is leaking when the closure works with a use clause.
+	// This function need to have the args of the use clauses in its scope which make it context awear.
 	function searchReplaceText($searchReplaceActionsArray, $sourceString, $includesSearchPatternDelimiters)
 	{
-		// this allows to use '$loc' within the replacement pattern
-		// e.g. like this: array("/(.+)/e" => "\$loc['\\1']")
+		// this allows specific args of the use clause when the replacement pattern is a closure
+		// See /(.+)/ search patterns inside displayColumns() and displayDetails() in 'search.php'
 		global $loc; // '$loc' is made globally available in 'core.php'
 
 		// apply the search & replace actions defined in '$searchReplaceActionsArray' to the text passed in '$sourceString':
@@ -5294,9 +5307,22 @@ EOF;
 		{
 			if (!$includesSearchPatternDelimiters)
 				$searchString = "/" . $searchString . "/"; // add search pattern delimiters
-
-			if (preg_match($searchString, $sourceString))
-				$sourceString = preg_replace($searchString, $replaceString, $sourceString);
+			
+			// If the replacement pattern is a closure 
+		    if (getType($replaceString) === "object" && get_class($replaceString) === "Closure")
+		    {
+    			if (preg_match($searchString, $sourceString))
+    			{
+    				$sourceString = preg_replace_callback($searchString, $replaceString, $sourceString);
+    			}
+		    }
+		    else
+		    {
+    			if (preg_match($searchString, $sourceString))
+    			{
+    				$sourceString = preg_replace($searchString, $replaceString, $sourceString);
+    			}
+		    }
 		}
 
 		return $sourceString;
@@ -5324,10 +5350,24 @@ EOF;
 			$sourceString = strtoupper($sourceString);
 
 		elseif (preg_match("/title/i", $transformation)) // change source text to title case
-			$sourceString = preg_replace("/\b(\w)(\w+)/e", "strtoupper('\\1').strtolower('\\2')", $sourceString); // the 'e' modifier allows to execute PHP code within the replacement pattern
+			$sourceString = preg_replace_callback(
+    			"/\b(\w)(\w+)/",
+    			function($matches)
+    			{
+    			    return strtoupper($matches[0]) . strtolower($matches[1]);
+    			},
+    			$sourceString
+			);
 
 		elseif (preg_match("/heading/i", $transformation)) // change source text to heading case (opposed to 'title', we only touch words with more than 3 chars, and we only change the case of the first letter but not any subsequent ones)
-			$sourceString = preg_replace("/\b(\w)(\w{3,})/e", "strtoupper('\\1').'\\2'", $sourceString); // the 'e' modifier allows to execute PHP code within the replacement pattern
+			$sourceString = preg_replace_callback(
+    			"/\b(\w)(\w{3,})/",
+    			function($matches)
+    			{
+    			    return strtoupper($matches[0]) . $matches[1];
+    			},
+    			$sourceString
+			);
 
 		return $sourceString;
 	}
@@ -5707,8 +5747,28 @@ EOF;
 		// Assembled from user contributions at <http://www.php.net/html-entity-decode>
 
 		// - Replace numeric entities:
-		$convertedString = preg_replace('/&#x0*([0-9a-f]+);/ei', "charNumToCharString('$targetCharset', hexdec('\\1'))", $sourceString); // hex notation
-		$convertedString = preg_replace('/&#0*([0-9]+);/e', "charNumToCharString('$targetCharset', '\\1')", $convertedString); // decimal notation
+		$convertedString = preg_replace_callback(
+		    '/&#x0*([0-9a-f]+);/i',
+            function($matches) use ($targetCharset)
+            {
+                foreach($matches as $match)
+                {
+                    return charNumToCharString($targetCharset, hexdec($match));
+                }
+            },
+		    $sourceString
+		); // hex notation
+		$convertedString = preg_replace_callback(
+		    '/&#0*([0-9]+);/',
+            function($matches) use ($targetCharset)
+            {
+                foreach($matches as $match)
+                {
+                    return charNumToCharString($targetCharset, $match);
+                }
+            },
+		    $convertedString
+		); // decimal notation
 
 		// - Replace literal entities:
 		if (!isset($transtab_HTML))
