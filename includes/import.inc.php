@@ -3059,7 +3059,7 @@
 		//     (e.g. 'Matthias Steffens (refbase@extracts.de)')
 		//
 		//   - if the 'prefix_call_number' element of the 'options' array is set to "true", any 'call_number' string will be prefixed with
-		//     the correct call number prefix of the currently logged-in user (e.g. 'IPÖ @ msteffens @ ')
+		//     the correct call number prefix of the currently logged-in user (e.g. 'IPÖ @ msteffens @ ')
 		//
 		//   - the serial number(s) will be assigned automatically and returned by the 'addRecords()' function in form of an array
 
@@ -3197,8 +3197,8 @@
 	// given in '$itemArray':
 	// (for '$sourceFormat', only "arXiv XML", i.e. the arXiv.org Atom XML OpenSearch format,
 	//  is currently supported; more info on the arXiv API:
-	//  <http://export.arxiv.org/api_help/>
-	//  <http://export.arxiv.org/api_help/docs/user-manual.html>
+	//  <https://export.arxiv.org/api_help/>
+	//  <https://export.arxiv.org/api_help/docs/user-manual.html>
 	// 
 	// Requires the SimplePie library (by Ryan Parman and Geoffrey Sneddon), which is
 	// available under the BSD license from: <http://simplepie.org>
