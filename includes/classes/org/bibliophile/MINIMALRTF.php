@@ -68,7 +68,7 @@ class MINIMALRTF
 	/**
 	* Constructor method called by user.
 	*/
-	function __constructor()
+	function __construct()
 	{
 		/**
 		 * some defaults
