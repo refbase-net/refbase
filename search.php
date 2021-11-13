@@ -927,11 +927,11 @@
 				$fieldSpecificSearchReplaceActionsArray = array(
 				                                                array(
 				                                                      'fields'  => array("thesis", "approved", "marked", "copy", "selected"), // see also note for '$encodingExceptionsArray' below
-				                                                      'actions' => array("/(.+)/" => function ($matches) use($loc) { return $loc[$matches[0]]; }) // use localized field values (e.g., in case of german we display 'ja' instead of 'yes', etc)
+				                                                      'actions' => array("/(.+)/" => function ($matches) use ($loc) { return $loc[$matches[0]]; }) // use localized field values (e.g., in case of german we display 'ja' instead of 'yes', etc)
 				                                                     ),
 																array(
 				                                                      'fields'  => array("type"),
-				                                                      'actions' => array("/(.+)/" => function ($matches) use($loc) { return $loc['type' . $matches[0]]; }) // for the 'type' field, prefix variable with 'type' to match to localized value
+				                                                      'actions' => array("/(.+)/" => function ($matches) use ($loc) { return $loc['type' . $matches[0]]; }) // for the 'type' field, prefix variable with 'type' to match to localized value
 				                                                     )
 				                                               );
 
@@ -1310,11 +1310,11 @@
 				                                                     ),
 				                                                array(
 				                                                      'fields'  => array("thesis", "approved", "marked", "copy", "selected"), // see also note for '$encodingExceptionsArray' below
-				                                                      'actions' => array("/(.+)/" => function ($matches) use($loc) { return $loc[$matches[0]]; }) // use localized field values (e.g., in case of german we display 'ja' instead of 'yes', etc)
+				                                                      'actions' => array("/(.+)/" => function ($matches) use ($loc) { return $loc[$matches[0]]; }) // use localized field values (e.g., in case of german we display 'ja' instead of 'yes', etc)
 				                                                     ),
 																array(
 				                                                      'fields'  => array("type"),
-				                                                      'actions' => array("/(.+)/" => function ($matches) use($loc) { return $loc['type' . $matches[0]]; }) // for the 'type' field, prefix variable with 'type' to match to localized value
+				                                                      'actions' => array("/(.+)/" => function ($matches) use ($loc) { return $loc['type' . $matches[0]]; }) // for the 'type' field, prefix variable with 'type' to match to localized value
 				                                                     )
 				                                               );
 
