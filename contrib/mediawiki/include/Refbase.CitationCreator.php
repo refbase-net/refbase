@@ -54,8 +54,8 @@ class RefbaseCitationCreator {
 		if ( !empty( $citeStyle ) ) {
 			$this->citationStyle = $citeStyle[1];
 		}
-		wfDebug('refbase-decode-in:' . $citationTypeStr . "\n");
-		wfDebug('refbase-decode:' . $this->citationType . ", " . var_export($this->citationStyle,true)."\n");
+		//wfDebug('refbase-decode-in:' . $citationTypeStr . "\n");
+		//wfDebug('refbase-decode:' . $this->citationType . ", " . var_export($this->citationStyle,true)."\n");
 	}
 
 	/**
@@ -77,7 +77,7 @@ class RefbaseCitationCreator {
 			if ( !empty( $this->citationStyle ) ) {
 				$url .= "&citeStyle=" . $this->citationStyle;
 			}
-			wfDebug('refbase-getcite:' . $url . "\n");
+			//wfDebug('refbase-getcite:' . $url . "\n");
 
 			// Get citation from url (add http authentication if desired)
 			global $wgRefbaseURLAuth;
