@@ -5414,14 +5414,16 @@ EOF;
 
 	// Set HTTP status response
 
-	// From user 'Ciantic' found at <http://www.php.net/header> (24-Dec-2005 03:07)
-	// This contains all HTTP status responses defined in RFC2616 section 6.1.1
+	// From <https://en.wikipedia.org/wiki/List_of_HTTP_status_codes> (2021-11-13)
+	// This contains all HTTP status responses defined in RFC2616 and subsequent RFC (until RFC 7725)
 	// See <http://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html#sec6.1.1>
 	function setHTTPStatus($statusCode)
 	{
 		// HTTP Protocol defined status codes:
 		static $http = array(100 => "HTTP/1.1 100 Continue",
 		                     101 => "HTTP/1.1 101 Switching Protocols",
+		                     102 => "HTTP/1.1 102 Processing",
+		                     103 => "HTTP/1.1 103 Early Hints",
 		                     200 => "HTTP/1.1 200 OK",
 		                     201 => "HTTP/1.1 201 Created",
 		                     202 => "HTTP/1.1 202 Accepted",
@@ -5429,6 +5431,9 @@ EOF;
 		                     204 => "HTTP/1.1 204 No Content",
 		                     205 => "HTTP/1.1 205 Reset Content",
 		                     206 => "HTTP/1.1 206 Partial Content",
+		                     207 => "HTTP/1.1 207 Multi-Status",
+		                     208 => "HTTP/1.1 208 Already Reported",
+		                     226 => "HTTP/1.1 226 IM Used",
 		                     300 => "HTTP/1.1 300 Multiple Choices",
 		                     301 => "HTTP/1.1 301 Moved Permanently",
 		                     302 => "HTTP/1.1 302 Found",
@@ -5436,6 +5441,7 @@ EOF;
 		                     304 => "HTTP/1.1 304 Not Modified",
 		                     305 => "HTTP/1.1 305 Use Proxy",
 		                     307 => "HTTP/1.1 307 Temporary Redirect",
+		                     308 => "HTTP/1.1 308 Permanent Redirect",
 		                     400 => "HTTP/1.1 400 Bad Request",
 		                     401 => "HTTP/1.1 401 Unauthorized",
 		                     402 => "HTTP/1.1 402 Payment Required",
@@ -5454,11 +5460,28 @@ EOF;
 		                     415 => "HTTP/1.1 415 Unsupported Media Type",
 		                     416 => "HTTP/1.1 416 Requested range not satisfiable",
 		                     417 => "HTTP/1.1 417 Expectation Failed",
+		                     418 => "HTTP/1.1 418 I'm a teapot",
+		                     421 => "HTTP/1.1 421 Misdirected Request",
+		                     422 => "HTTP/1.1 422 Unprocessable Entity",
+		                     423 => "HTTP/1.1 423 Locked",
+		                     424 => "HTTP/1.1 424 Failed Dependency",
+		                     425 => "HTTP/1.1 425 Too Early",
+		                     426 => "HTTP/1.1 426 Upgrade Required",
+		                     428 => "HTTP/1.1 428 Precondition Required",
+		                     429 => "HTTP/1.1 429 Too Many Requests",
+		                     431 => "HTTP/1.1 431 Request Header Fields Too Large",
+		                     451 => "HTTP/1.1 451 Unavailable For Legal Reasons",
 		                     500 => "HTTP/1.1 500 Internal Server Error",
 		                     501 => "HTTP/1.1 501 Not Implemented",
 		                     502 => "HTTP/1.1 502 Bad Gateway",
 		                     503 => "HTTP/1.1 503 Service Unavailable",
-		                     504 => "HTTP/1.1 504 Gateway Time-out");
+		                     504 => "HTTP/1.1 504 Gateway Timeout",
+		                     505 => "HTTP/1.1 505 HTTP Version Not Supported",
+		                     506 => "HTTP/1.1 506 Variant Also Negotiates",
+		                     507 => "HTTP/1.1 507 Insufficient Storage",
+		                     508 => "HTTP/1.1 508 Loop Detected",
+		                     510 => "HTTP/1.1 510 Not Extended",
+		                     511 => "HTTP/1.1 511 Network Authentication Required");
 
 		header($http[$statusCode]);
 	}
