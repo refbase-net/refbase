@@ -42,7 +42,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 		"http://www.w3.org/TR/html4/loose.dtd">
 <html>
-<head profile="http://a9.com/-/spec/opensearch/1.1/">
+<head>
 	<title><?php echo $pageTitle; ?></title>
 	<meta name="date" content="<?php echo date('d-M-y'); ?>">
 	<meta name="robots" content="<?php echo $metaRobots; ?>">
