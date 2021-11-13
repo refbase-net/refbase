@@ -2638,7 +2638,11 @@ function addPngFromFile($file,$x,$y,$w=0,$h=0){
   if ($fp){
     $data='';
     while(!feof($fp)){
-      $data .= fread($fp,1024);
+      $chunk .= fread($fp,1024);
+	  if ($chunk === FALSE) {
+	    break;
+	  }
+      $data .= $chunk;
     }
     fclose($fp);
   } else {

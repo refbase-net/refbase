@@ -5501,7 +5501,11 @@ EOF;
 		{
 			while (!feof($handle))
 			{
-				$sourceData .= fread($handle, 4096); // read data in chunks
+			    $chunk = fread($handle, 4096); // read data in chunks
+				if ($chunk === FALSE) {
+					break;
+				}
+			    $sourceData .= $chunk;
 			}
 			fclose($handle);
 		}

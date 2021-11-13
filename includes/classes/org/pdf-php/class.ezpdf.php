@@ -1315,7 +1315,11 @@ function ezImage($image,$pad = 5,$width = 0,$resize = 'full',$just = 'center',$b
 		$fp = @fopen($image,"rb");
 		while(!feof($fp))
    		{
-      			$cont.= fread($fp,1024);
+      			$chunk.= fread($fp,1024);
+				if ($chunk === FALSE) {
+					break;
+				}
+      			$cont.= $chunk;
    		}
    		fclose($fp);
 		$image = tempnam ("/tmp", "php-pdf");

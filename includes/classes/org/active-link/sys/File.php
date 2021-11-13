@@ -95,7 +95,7 @@ class File {
 			$fileContents = "";
 			do {
 				$data = fread($this->handleID, $chunkSize);
-				if (strlen($data) == 0) {
+				if ($data === FALSE) {
 					break;
 				}
 				$fileContents .= $data;
