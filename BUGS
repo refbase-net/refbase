@@ -27,3 +27,5 @@ We are aware of the following problems, bugs and/or limitations:
   if you reload the current browser window/tab before doing anything else in
   that window/tab.
 
+- When used with PHP 8.0 or 8.1, importing arXiv IDs can issue warnings or fail
+  because the SimplePie library does not support these versions of PHP well.

@@ -18,7 +18,9 @@ Others are active:
  - SimplePie v1.5.6
    https://github.com/simplepie/simplepie
 
-   Compliant with PHP 5.6, 7.x, 8.0 is a work in progress
+   Compliant with PHP 5.6, 7.x.
+   PHP 8.0 support is a work in progress but usable
+   PHP 8.1 support is buggy
    See https://github.com/simplepie/simplepie/issues/686
 
 --
