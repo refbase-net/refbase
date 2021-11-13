@@ -5158,9 +5158,6 @@ EOF;
 	// Quote variable to make safe (and escape special characters in a string for use in a SQL statement):
 	function quote_smart($value)
 	{
-		// Remove slashes from value if 'magic_quotes_gpc = On':
-		$value = stripSlashesIfMagicQuotes($value);
-
 		// Remove any leading or trailing whitespace:
 		$value = trim($value);
 
@@ -5235,19 +5232,6 @@ EOF;
 
 	// --------------------------------------------------------------------
 
-	// Removes slashes from the input string if 'magic_quotes_gpc = On':
-	function stripSlashesIfMagicQuotes($sourceString)
-	{
-		$magicQuotes = ini_get("magic_quotes_gpc"); // check the value of the 'magic_quotes_gpc' directive in 'php.ini'
-
-		if ($magicQuotes) // magic_quotes_gpc = On
-			$sourceString = convertSlashes($sourceString);
-
-		return $sourceString;
-	}
-
-	// --------------------------------------------------------------------
-
 	// Fix escape sequences within a string (i.e., remove 'unwanted' slashes):
 	function convertSlashes($sourceString)
 	{
@@ -5261,21 +5245,21 @@ EOF;
 		// 'Mock++1997Bacteria' gets preg_quote()d in 'show.php' to 'Mock\+\+1997Bacteria'. This
 		// is necessary to escape any potential grep metacharacters inside the user's cite keys.
 		// 
-		// So, for an input of '^(Mock\+\+1997Bacteria)$', following scenario will occur with 'magic_quotes_gpc = On':
+		// So, for an input of '^(Mock\+\+1997Bacteria)$', following scenario will occur
 		// 
 		// Case 1 ('convertSlashes()' uses 'stripslashes()'):
-		//   'show.php' -> 'quote_smart()' -> 'stripSlashesIfMagicQuotes()' -> 'convertSlashes()':        ^(Mock++1997Bacteria)$   -> this step incorrectly strips the slashes!
+		//   'show.php' -> 'quote_smart()' -> 'convertSlashes()':        ^(Mock++1997Bacteria)$   -> this step incorrectly strips the slashes!
 		//   'show.php' -> 'quote_smart()' -> 'escapeSQL()':                                              ^(Mock++1997Bacteria)$
 		//   'show.php' -> 'quote_smart()':                                                              "^(Mock++1997Bacteria)$"
 		//   'search.php' receives:                                                                     \"^(Mock++1997Bacteria)$\"
-		//   'search.php' -> 'verifySQLQuery()' -> 'stripSlashesIfMagicQuotes()' -> 'convertSlashes()':  "^(Mock++1997Bacteria)$"
+		//   'search.php' -> 'verifySQLQuery()' -> 'convertSlashes()':  "^(Mock++1997Bacteria)$"
 		// 
 		// Case 2 ('convertSlashes()' uses 'str_replace'):
-		//   'show.php' -> 'quote_smart()' -> 'stripSlashesIfMagicQuotes()' -> 'convertSlashes()':        ^(Mock\+\+1997Bacteria)$
+		//   'show.php' -> 'quote_smart()' -> 'convertSlashes()':        ^(Mock\+\+1997Bacteria)$
 		//   'show.php' -> 'quote_smart()' -> 'escapeSQL()':                                              ^(Mock\\+\\+1997Bacteria)$
 		//   'show.php' -> 'quote_smart()':                                                              "^(Mock\\+\\+1997Bacteria)$"
 		//   'search.php' receives:                                                                     \"^(Mock\\\\+\\\\+1997Bacteria)$\"
-		//   'search.php' -> 'verifySQLQuery()' -> 'stripSlashesIfMagicQuotes()' -> 'convertSlashes()':  "^(Mock\\+\\+1997Bacteria)$"
+		//   'search.php' -> 'verifySQLQuery()' -> 'convertSlashes()':  "^(Mock\\+\\+1997Bacteria)$"
 		// 
 		// This means that 'stripslashes()' fails while the code below seems to work:
 
@@ -6084,10 +6068,7 @@ EOF;
 				$sqlQuery = preg_replace("/ FROM $tableRefs/i",", file, url, doi, isbn, type FROM $tableRefs",$sqlQuery); // add 'file', 'url', 'doi', 'isbn' & 'type' columns
 		}
 
-		// fix escape sequences within the SQL query:
-		$query = stripSlashesIfMagicQuotes($sqlQuery);
-
-		return $query;
+		return $sqlQuery;
 	}
 
 	// --------------------------------------------------------------------
@@ -6232,8 +6213,7 @@ EOF;
 	//  but rather sticks to what is needed in the context of refbase: I.e., right now, only the 'WHERE' clause will be translated)
 	function explainSQLQuery($sourceSQLQuery)
 	{
-		// fix escape sequences within the SQL query:
-		$translatedSQL = stripSlashesIfMagicQuotes($sourceSQLQuery);
+	    $translatedSQL = $sourceSQLQuery;
 //		$translatedSQL = str_replace('\"','"',$sourceSQLQuery); // replace any \" with "
 //		$translatedSQL = preg_replace('/(\\\\)+/','\\\\',$translatedSQL);
 

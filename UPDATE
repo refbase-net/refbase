@@ -28,6 +28,10 @@ refbase-0.8.0 first.
   'initialize/ini.inc.php'. Optionally, you may want to backup all of your
   existing refbase scripts.
 
+- If PHP INI option ’magic_quotes_gpc’ is ’On’ disables it.
+  PHP 7.4 deprecated it and PHP 8.0 removed it.
+  This feature has always been a long-to-die anti feature.
+
 - Move all refbase-0.9.7 files to your server's web directory.
 
 - Open the file 'initialize/db.inc.php' in a text editor and re-enter the

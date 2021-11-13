@@ -152,7 +152,6 @@
 		if (isset($_REQUEST['sqlQuery']))
 		{
 			$sqlQuery = $_REQUEST['sqlQuery']; // accept any previous SQL queries
-			$sqlQuery = stripSlashesIfMagicQuotes($sqlQuery); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
 		}
 
 		// extract search options:
@@ -198,7 +197,6 @@
 		if (isset($formVars['sqlQuery']))
 		{
 			$sqlQuery = $formVars['sqlQuery'];
-			$sqlQuery = stripSlashesIfMagicQuotes($sqlQuery);
 		}
 
 		// load search options:

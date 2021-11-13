@@ -48,11 +48,9 @@
 	// Check if any error occurred while processing the database UPDATE/INSERT/DELETE
 	$errorNo = $_REQUEST['errorNo'];
 	$errorMsg = $_REQUEST['errorMsg'];
-	$errorMsg = stripSlashesIfMagicQuotes($errorMsg); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
 
 	// Extract the header message that was returned by originating script:
 	$HeaderString = $_REQUEST['headerMsg'];
-	$HeaderString = stripSlashesIfMagicQuotes($HeaderString);
 
 	// Extract the view type requested by the user (either 'Mobile', 'Print', 'Web' or ''):
 	// ('' will produce the default 'Web' output style)

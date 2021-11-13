@@ -2355,9 +2355,6 @@
 		// Replace any existing ORDER BY clause with the list of columns given in '$selectedFieldsArray':
 		$query = newORDERclause("ORDER BY " . $selectedFieldsString, $query, false); // function 'newORDERclause()' is defined in 'include.inc.php'
 
-		// Fix escape sequences within the SQL query:
-		$query = stripSlashesIfMagicQuotes($query);
-
 		// RUN the query on the database through the connection:
 		$result = queryMySQLDatabase($query); // function 'queryMySQLDatabase()' is defined in 'include.inc.php'
 

@@ -239,7 +239,6 @@
 				$citeOrder = $_REQUEST['citeOrder']; // get the citation sort order chosen by the user (only occurs in 'extract.php' form and in query result lists)
 
 				$sqlQuery = $_REQUEST['sqlQuery']; // accept any previous SQL queries
-				$sqlQuery = stripSlashesIfMagicQuotes($sqlQuery); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
 			}
 			else // if there was no previous SQL query provide the default query and options:
 			{
@@ -288,7 +287,6 @@
 		$citeOrder = $formVars['citeOrder'];
 
 		$sqlQuery = $formVars['sqlQuery'];
-		$sqlQuery = stripSlashesIfMagicQuotes($sqlQuery); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
 
 		if (isset($formVars['origQueryName']))
 			$origQueryName = rawurldecode($formVars['origQueryName']); // get the original query name that was included within a hidden form tag (and since it got URL encoded, we'll need to decode it again)

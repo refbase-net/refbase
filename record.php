@@ -465,8 +465,9 @@
 			{
 
 				foreach($_REQUEST as $varname => $value)
-					// remove slashes from parameter values if 'magic_quotes_gpc = On':
-					$_REQUEST[$varname] = stripSlashesIfMagicQuotes($value); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
+				{
+					$_REQUEST[$varname] = $value;
+				}
 
 				// read field data from a GET/POST request:
 				if (isset($_REQUEST['author']))
@@ -736,8 +737,9 @@
 				if (!empty($errors)) // ...there were some errors on submit. -> Re-load the data that were submitted by the user:
 				{
 					foreach($formVars as $varname => $value)
-						// remove slashes from parameter values if 'magic_quotes_gpc = On':
-						$formVars[$varname] = stripSlashesIfMagicQuotes($value); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
+					{
+						$formVars[$varname] = $value;
+					}
 
 					if (isset($formVars['authorName']))
 						$authorName = $formVars['authorName'];

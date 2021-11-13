@@ -143,7 +143,6 @@
 	if ($formType == "sqlSearch") // the admin used a link with an embedded sql query for searching...
 	{
 		$query = preg_replace("/ FROM $tableUsers/i",", user_id FROM $tableUsers",$sqlQuery); // add 'user_id' column (which is required in order to obtain unique checkbox names as well as for use in the 'getUserID()' function)
-		$query = stripSlashesIfMagicQuotes($query);
 	}
 
 	// --- 'Search within Results' & 'Display Options' forms within 'users.php': ---------------

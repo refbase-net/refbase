@@ -138,9 +138,6 @@
 			// extract the search term:
 			$searchTerm = preg_replace('/^[^\" <>=]+(?: +(?:all|any|exact|within) +| *(?:<>|<=|>=|<|>|=) *)(.*)/', '\\1', $sruQuery);
 
-			// remove slashes from search term if 'magic_quotes_gpc = On':
-			$searchTerm = stripSlashesIfMagicQuotes($searchTerm); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
-
 			// remove any leading or trailing quotes from the search term:
 			// (note that multiple query parts connected with boolean operators aren't supported yet!)
 			$searchTerm = preg_replace('/^\"/', '', $searchTerm);

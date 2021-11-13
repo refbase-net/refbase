@@ -70,7 +70,6 @@
 	if ($customQuery == "1") // the script was called with parameters
 	{
 		$sqlQuery = $_REQUEST['sqlQuery']; // accept any previous SQL queries
-		$sqlQuery = stripSlashesIfMagicQuotes($sqlQuery); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
 
 		$showQuery = $_REQUEST['showQuery']; // extract the $showQuery parameter
 		if ("$showQuery" == "1")

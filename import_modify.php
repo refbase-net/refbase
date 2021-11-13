@@ -49,8 +49,7 @@
 	// Write the (POST or GET) form variables into an array:
 	foreach($_REQUEST as $varname => $value)
 	{
-		// remove slashes from parameter values if 'magic_quotes_gpc = On':
-		$formVars[$varname] = stripSlashesIfMagicQuotes($value); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
+		$formVars[$varname] = $value;
 	}
 
 	// --------------------------------------------------------------------

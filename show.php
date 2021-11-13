@@ -390,7 +390,7 @@
 		$browseByField = "";
 
 	if (isset($_REQUEST['where']))
-		$where = stripSlashesIfMagicQuotes($_REQUEST['where']); // remove slashes from custom WHERE clause if 'magic_quotes_gpc = On'; function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php')
+		$where = $_REQUEST['where'];
 	else
 		$where = "";
 

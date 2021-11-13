@@ -48,10 +48,6 @@
 	{
 		$formVars = $_SESSION['formVars']; // read session variable (only necessary if register globals is OFF!)
 
-		// Remove slashes from parameter values if 'magic_quotes_gpc = On':
-		foreach($formVars as $varname => $value)
-			$formVars[$varname] = stripSlashesIfMagicQuotes($value); // function 'stripSlashesIfMagicQuotes()' is defined in 'include.inc.php'
-
 		// Note: though we clear the session variable, the current form variables are still available to this script via '$formVars':
 		deleteSessionVariable("formVars"); // function 'deleteSessionVariable()' is defined in 'include.inc.php'
 	}
