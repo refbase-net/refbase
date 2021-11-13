@@ -422,6 +422,7 @@
 				showErrorMsg("The following error occurred while trying to query the database:", "");
 
 		// IMPORT the literature database structure from file:
+		$resultArray = [];
 		exec($pathToMYSQL . " -h " . $hostName . " -u " . $adminUserName . " -p" . $adminPassword . " --database=" . $databaseName . " < " . $databaseStructureFile . " 2>&1", $resultArray);
 
 		// User note from <http://de2.php.net/manual/en/ref.exec.php> regarding the use of PHP's 'exec()' command:
@@ -444,12 +445,11 @@
 		$resultLines = ""; // initialize variable
 
 		// Read out the execution result array:
-		if (!empty($resultArray)) // if there were any execution errors
-		{
-			reset($resultArray); // reset the internal array pointer to the first element
-			while (list ($key, $val) = each ($resultArray))
-				$resultLines .= "\n" . trim($val); // append each of the array elements to a string
-		}
+		// if there were any execution errors
+	    foreach ($resultArray as $key => $val)
+	    {
+	        $resultLines .= "\n" . trim($val); // append each of the array elements to a string
+	    }
 
 		// --------------------------------------------------------------------
 
