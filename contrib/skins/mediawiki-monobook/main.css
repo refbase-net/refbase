@@ -1397,7 +1397,7 @@ form[name="simpleSearch"] .searchSuggestions, form[name="simpleSearch"] .suggest
 }
 
 fieldset {
-  -moz-border-radius: 8px; border-radius: px;
+  border-radius: 8px;
   padding:0.2em;
 }
 
@@ -1541,7 +1541,7 @@ fieldset {
   width: 20.2em;
 }
 
-#refineresults form[action="search.php"] #refineField:lang(cn) {
+#refineresults form[action="search.php"] #refineField:lang(zh) {
   width: 14.1em;
 }
 
