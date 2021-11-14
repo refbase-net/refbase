@@ -39,9 +39,8 @@
 		global $defaultFeedFormat;
 		global $faviconImageURL;
 ?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-		"http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="<?php echo getUserLanguage(); ?>">
 <head>
 	<title><?php echo $pageTitle; ?></title>
 	<meta name="date" content="<?php echo date('d-M-y'); ?>">
@@ -53,9 +52,7 @@
 			echo $additionalMeta;
 ?>
 
-	<meta http-equiv="content-language" content="<?php echo getUserLanguage(); ?>">
 	<meta http-equiv="content-type" content="text/html; charset=<?php echo $contentTypeCharset; ?>">
-	<meta http-equiv="Content-Style-Type" content="text/css">
 	
 	<link rel="shortcut icon" type="image/x-icon" href="<?php echo $databaseBaseURL . $faviconImageURL; ?>">
 	
@@ -111,7 +108,7 @@
 			// ...include common refbase JavaScript functions:
 ?>
 
-	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL; ?>javascript/common.js"></script><?php
+	<script src="<?php echo $databaseBaseURL; ?>javascript/common.js"></script><?php
 		}
 
 		if ((isset($_SESSION['userAutoCompletions']) AND ($_SESSION['userAutoCompletions'] == "yes")) OR ($useVisualEffects == "yes"))
@@ -119,8 +116,8 @@
 			// ...include the Prototype & script.aculo.us JavaScript frameworks:
 ?>
 
-	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL; ?>javascript/prototype.js"></script>
-	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL; ?>javascript/scriptaculous.js?load=effects,controls"></script><?php
+	<script src="<?php echo $databaseBaseURL; ?>javascript/prototype.js"></script>
+	<script src="<?php echo $databaseBaseURL; ?>javascript/scriptaculous.js?load=effects,controls"></script><?php
 		}
 
 		if (!empty($includeJavaScriptFile))
@@ -128,7 +125,7 @@
 			// ...include additional JavaScript functions:
 ?>
 
-	<script language="JavaScript" type="text/javascript" src="<?php echo $databaseBaseURL . $includeJavaScriptFile; ?>"></script><?php
+	<script src="<?php echo $databaseBaseURL . $includeJavaScriptFile; ?>"></script><?php
 		}
 ?>
 

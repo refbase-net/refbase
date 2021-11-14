@@ -2475,10 +2475,8 @@ EOF;
 
 $prefix<span id="$suggestProgressID" class="suggestProgress" style="display:none;">...</span>
 $prefix<div id="$searchSuggestionsID" class="searchSuggestions" style="display:none;"></div>
-$prefix<script language="JavaScript" type="text/javascript" charset="$contentTypeCharset">
-$prefix// <![CDATA[
+$prefix<script>
 $prefix	new Ajax.Autocompleter('$searchFieldID','$searchSuggestionsID','$suggestURL',{tokens:$tokens,frequency:$frequency,minChars:$minChars,indicator:'$suggestProgressID',paramName:'$CQLIndex$paramName',parameters:'$parameters',callback:$callBack});
-$prefix// ]]>
 $prefix</script>
 EOF;
 
