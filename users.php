@@ -424,7 +424,7 @@
         // display default user
         echo "<tr class=\"odd\">";
         echo "<td align=\"left\" style=\"vertical-align: top;\" width=\"10\"><input DISABLED type=\"checkbox\"></td>";
-        echo "<td style=\"vertical-align: top;\"colspan=2>Account options for anyone who isn't logged in</td>";
+        echo "<td style=\"vertical-align: top;\" colspan=\"2\">Account options for anyone who isn't logged in</td>";
         echo "<td style=\"vertical-align: top;\">-</td><td style=\"vertical-align: top;\">-</td><td style=\"vertical-align: top;\">-</td><td style=\"vertical-align: top;\">-</td>";
         echo "<td><a href=\"user_options.php?userID=0". "\"><img src=\"img/options.gif\" alt=\""
         . $loc["options"] . "\" title=\"" . $loc["LinkTitle_EditOptions"] . "\" width=\"11\" height=\"17\" style=\"margin:0;\"></a></td>";
