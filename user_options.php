@@ -366,7 +366,7 @@
 
 <form method="POST" action="user_options_modify.php" name="userOptions">
 <input type="hidden" name="userID" value="<?php echo encodeHTML($userID) ?>">
-<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds a form with user options">
+<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds a form with user options">
 <tr>
 	<td align="left" width="169"><b><a id="display">Display Options:</a></b></td>
 	<td align="left" width="169">Use language:</td>

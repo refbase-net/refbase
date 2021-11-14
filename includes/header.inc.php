@@ -167,7 +167,7 @@
 		global $loc; // '$loc' is made globally available in 'core.php'
 ?>
 
-<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This holds the title logo and info">
+<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This holds the title logo and info">
 <tr>
 	<td valign="bottom" rowspan="2" align="left" width="<?php echo $logoImageWidth + 26; ?>"><a href="<?php echo $hostInstitutionURL; ?>"><img src="<?php echo $logoImageURL; ?>" border="0" alt="<?php echo encodeHTML($hostInstitutionAbbrevName); ?> Home" title="<?php echo encodeHTML($hostInstitutionName); ?>" width="<?php echo $logoImageWidth; ?>" height="<?php echo $logoImageHeight; ?>"></a></td>
 	<td>

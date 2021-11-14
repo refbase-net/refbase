@@ -179,7 +179,7 @@
 <input type="hidden" name="formType" value="install">
 <input type="hidden" name="submit" value="Install"><?php // provide a default value for the 'submit' form tag. Otherwise, some browsers may not recognize the correct output format when a user hits <enter> within a form field (instead of clicking the "Install" button) ?>
 
-<table align="center" border="0" cellpadding="0" cellspacing="12" width="95%" summary="This table holds the installation form">
+<table align="center" border="0" cellpadding="0" cellspacing="12" width="95%" title="This table holds the installation form">
 	<tr>
 		<td colspan="3"><h3>refbase Installation</h3></td>
 	</tr>
@@ -489,7 +489,7 @@
 		// Start a <table>:
 ?>
 
-<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the installation feedback info"><?php
+<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the installation feedback info"><?php
 
 		if (!empty($resultArray)) // if there were any execution errors:
 		{

@@ -69,7 +69,7 @@
 			</head>
 			<body bgcolor="#FFFFFF">
 				<!-- page header: -->
-				<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This holds the title logo and info">
+				<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This holds the title logo and info">
 					<tr>
 						<td valign="bottom" rowspan="2" align="left" width="120">
 						<a>
@@ -118,7 +118,7 @@
 				</xsl:choose>
 				<!-- page footer: -->
 				<hr class="pagefooter" align="center" width="95%" />
-				<table class="pagefooter" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the footer">
+				<table class="pagefooter" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the footer">
 					<tr>
 						<td class="small" width="105"><a href="index.php" title="go to main page">Home</a></td>
 						<td class="small" align="center">
@@ -177,7 +177,7 @@
 		<!--
 			TODO: uncomment when including previous/next navigation links
 
-		<table class="pagenav" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds browse links that link to the results pages of your query">
+		<table class="pagenav" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds browse links that link to the results pages of your query">
 		<tr>
 			<td align="center" valign="bottom">
 				<xsl:if test="string-length($previousStartRecord)&gt;0 and $previousStartRecord &gt; 0">
@@ -200,7 +200,7 @@
 		<xsl:if test="position() &gt; 2">
 			<hr class="results" align="center" width="90%" />
 		</xsl:if>
-		<table class="results" align="center" border="0" cellpadding="0" cellspacing="7" width="90%" summary="This table holds a database record">
+		<table class="results" align="center" border="0" cellpadding="0" cellspacing="7" width="90%" title="This table holds a database record">
 			<tr>
 				<td colspan="2">
 					<h4>Record number: <xsl:value-of select="srw:recordPosition"/></h4>

@@ -82,7 +82,7 @@
 	echo "\n<form action=\"search.php\" method=\"GET\">";
 	echo "\n<input type=\"hidden\" name=\"formType\" value=\"librarySearch\">"
 			. "\n<input type=\"hidden\" name=\"showQuery\" value=\"0\">";
-	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table holds the search form\">"
+	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds the search form\">"
 			. "\n<tr>"
 			. "\n\t<th align=\"left\">Show</th>\n\t<th align=\"left\">Field</th>\n\t<th align=\"left\">&nbsp;</th>\n\t<th align=\"left\">That...</th>\n\t<th align=\"left\">Search String</th>"
 			. "\n</tr>"

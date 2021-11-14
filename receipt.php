@@ -118,7 +118,7 @@
 
 
 	// Build a TABLE, containing one ROW and DATA tag:
-	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table holds links to the added/edited records as well as to the previously displayed search results page\">"
+	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds links to the added/edited records as well as to the previously displayed search results page\">"
 	   . "\n<tr>"
 	   . "\n\t<td valign=\"top\">"
 	   . "\n\t\tChoose how to proceed:&nbsp;&nbsp;";

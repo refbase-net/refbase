@@ -505,7 +505,7 @@
 <input type="hidden" name="submit" value="<?php echo $loc["ButtonTitle_ShowRecord"]; ?>">
 <input type="hidden" name="showLinks" value="1">
 <input type="hidden" name="userID" value="<?php echo $loginUserID; // '$loginUserID' is made available globally by the 'start_session()' function ?>">
-<table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds a form that offers to show a record by its serial number, call number or cite key">
+<table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds a form that offers to show a record by its serial number, call number or cite key">
 <tr>
 	<td width="120">
 		<div class="sect"><?php echo $loc["ShowRecord"]; ?>:</div>
@@ -542,7 +542,7 @@
 	</td>
 </tr>
 </table>
-<table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds some help text and example queries" style="display: none;">
+<table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds some help text and example queries" style="display: none;">
 <tr>
 	<td width="120" valign="top">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>

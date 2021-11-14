@@ -383,7 +383,7 @@
 					. "\n<input type=\"hidden\" name=\"sqlQuery\" value=\"$queryURL\">";
 
 			// And start a TABLE
-			echo "\n<table id=\"columns\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"5\" cellspacing=\"0\" width=\"95%\" summary=\"This table displays users of this database\">";
+			echo "\n<table id=\"columns\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"5\" cellspacing=\"0\" width=\"95%\" title=\"This table displays users of this database\">";
 
 			// For the column headers, start another TABLE ROW ...
 			echo "\n<tr>";
@@ -512,7 +512,7 @@
 		else
 		{
 			// Report that nothing was found:
-			echo "\n<table id=\"error\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table displays users of this database\">"
+			echo "\n<table id=\"error\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table displays users of this database\">"
 					. "\n<tr>"
 					. "\n\t<td valign=\"top\">Sorry, but your query didn't produce any results!&nbsp;&nbsp;<a href=\"javascript:history.back()\">Go Back</a></td>"
 					. "\n</tr>"
@@ -529,7 +529,7 @@
 		global $loc; // '$loc' is made globally available in 'core.php'
 
 		// Start a TABLE
-		$userResultsFooterRow = "\n<table class=\"resultsfooter\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"90%\" summary=\"This table holds the results footer which offers a form to assign selected users to a group and set their permissions\">";
+		$userResultsFooterRow = "\n<table class=\"resultsfooter\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"90%\" title=\"This table holds the results footer which offers a form to assign selected users to a group and set their permissions\">";
 
 		$userResultsFooterRow .= "\n<tr>"
 

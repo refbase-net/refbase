@@ -67,7 +67,7 @@
 		</head>
 	<body bgcolor="#FFFFFF">
 		<!-- page header: -->
-		<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This holds the title logo and info">
+		<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This holds the title logo and info">
 			<tr>
 				<td valign="bottom" rowspan="2" align="left" width="120">
 				<a>
@@ -97,7 +97,7 @@
 		<hr class="pageheader" align="center" width="95%" />
 		<!-- search forms: -->
 		<xsl:apply-templates select="srw:diagnostics" />
-		<table align="center" border="0" cellpadding="2" cellspacing="5" width="95%" summary="This table holds the search form">
+		<table align="center" border="0" cellpadding="2" cellspacing="5" width="95%" title="This table holds the search form">
 			<tr>
 				<td></td>
 				<td>
@@ -355,7 +355,7 @@
 		</table>
 		<!-- page footer: -->
 		<hr class="pagefooter" align="center" width="95%" />
-		<table class="pagefooter" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the footer">
+		<table class="pagefooter" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the footer">
 			<tr>
 				<td class="small" width="105"><a href="index.php" title="go to main page">Home</a></td>
 				<td class="small" align="center">

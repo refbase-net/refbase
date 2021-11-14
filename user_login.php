@@ -282,7 +282,7 @@
 ?>
 
 <form method="POST" action="user_login.php?referer=<?php echo rawurlencode($referer); ?>">
-<table align="center" border="0" cellpadding="2" cellspacing="5" width="95%" summary="This table holds a login form for the <?php echo encodeHTML($officialDatabaseName); ?>">
+<table align="center" border="0" cellpadding="2" cellspacing="5" width="95%" title="This table holds a login form for the <?php echo encodeHTML($officialDatabaseName); ?>">
 	<tr>
 		<td width="174" valign="bottom">
 			<b><?php echo $loc["EmailAddress"]; ?>:</b>

@@ -205,7 +205,7 @@
 		                  . "<br><br>[Back to <a href=\"index.php\">" . encodeHTML($officialDatabaseName) . " Home</a>]";
 
 		// Start a table:
-		echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table displays user submission feedback\">";
+		echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table displays user submission feedback\">";
 
 		echo "\n<tr>\n\t<td>" . $confirmationText . "</td>\n</tr>";
 
@@ -284,13 +284,13 @@
 		showPageHeader($HeaderString);
 
 		// Start main table:
-		echo "\n<table id=\"accountinfo\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table displays user account details and options\">";
+		echo "\n<table id=\"accountinfo\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table displays user account details and options\">";
 
 			echo "\n<tr>"
 			   . "\n\t<td valign=\"top\" width=\"28%\">";
 
 			// Start left sub-table:
-			echo "\n\t\t<table id=\"accountdetails\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" summary=\"User account details\">";
+			echo "\n\t\t<table id=\"accountdetails\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" title=\"User account details\">";
 
 			echo "\n\t\t<tr>\n\t\t\t<td align=\"left\"><b>Account Details:</b></td>";
 
@@ -399,7 +399,7 @@
 				echo "\n\t<td valign=\"top\">";
 
 				// Start middle sub-table:
-				echo "\n\t\t<table id=\"accountopt\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" summary=\"User account options\">";
+				echo "\n\t\t<table id=\"accountopt\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" title=\"User account options\">";
 
 				echo "\n\t\t<tr>\n\t\t\t<td align=\"left\"><b>Display Options:</b></td>"
 				   . "\n\t\t\t<td align=\"right\">";
@@ -546,7 +546,7 @@
 				echo "\n\t<td valign=\"top\">";
 
 				// Start right sub-table:
-				echo "\n\t\t<table id=\"accountperm\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" summary=\"User account permissions\">";
+				echo "\n\t\t<table id=\"accountperm\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" title=\"User account permissions\">";
 
 				if ($loginEmail == $adminLoginEmail) // if the admin is logged in
 				{

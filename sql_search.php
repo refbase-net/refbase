@@ -127,7 +127,7 @@
 <input type="hidden" name="submit" value="<?php echo $displayType; ?>">
 <input type="hidden" name="citeStyle" value="<?php echo rawurlencode($citeStyle); ?>">
 <input type="hidden" name="citeOrder" value="<?php echo $citeOrder; ?>">
-<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the search form">
+<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the search form">
 <tr>
 	<td width="58" valign="top"><b><?php echo $loc["SQLQuery"]; ?>:</b></td>
 	<td width="10">&nbsp;</td>

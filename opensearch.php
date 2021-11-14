@@ -650,7 +650,7 @@
 <input type="hidden" name="formType" value="openSearch">
 <input type="hidden" name="submit" value="<?php echo $loc["ButtonTitle_Search"]; ?>">
 <input type="hidden" name="viewType" value="<?php echo $viewType; ?>">
-<table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds a query form">
+<table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds a query form">
 <tr>
 	<td width="120" valign="top">
 		<div class="sect"><?php echo $loc["Query"]; ?>:</div>
@@ -702,7 +702,7 @@
 <input type="hidden" name="formType" value="openSearch">
 <input type="hidden" name="submit" value="<?php echo $loc["ButtonTitle_Search"]; ?>">
 <input type="hidden" name="viewType" value="<?php echo $viewType; ?>">
-<table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the query form">
+<table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the query form">
 <tr>
 	<td width="120" valign="middle">
 		<div class="sect"><?php
@@ -735,7 +735,7 @@
 	</td>
 </tr>
 </table>
-<table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds search &amp; display options" style="display: none;">
+<table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds search &amp; display options" style="display: none;">
 <tr>
 	<td width="120" valign="middle">
 		<div class="sect"><?php echo $loc["DisplayOptions"]; ?>:</div>
@@ -769,7 +769,7 @@
 	</td>
 </tr>
 </table>
-<table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds some help text and example queries" style="display: none;">
+<table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds some help text and example queries" style="display: none;">
 <tr>
 	<td width="120" valign="top">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>

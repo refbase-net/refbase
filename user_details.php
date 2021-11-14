@@ -269,7 +269,7 @@
 <form method="POST" action="user_validation.php">
 <input type="hidden" name="userID" value="<?php echo encodeHTML($userID) ?>">
 <input type="hidden" name="email" value="<?php echo encodeHTML($formVars["email"]) ?>">
-<table id="requiredFields" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds form elements with user details">
+<table id="requiredFields" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds form elements with user details">
 <tr>
 	<td align="left" width="169"><b><?php echo $loc["FirstName"]; ?>:</b></td>
 	<td><?php echo fieldError("firstName", $errors); ?>
@@ -380,7 +380,7 @@
 	</td>
 </tr>
 </table>
-<table id="optionalFields" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds form elements with user details" style="display: none;">
+<table id="optionalFields" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds form elements with user details" style="display: none;">
 <tr>
 	<td align="left" width="169"><?php echo $loc["Title"]; ?>:</td>
 	<td>

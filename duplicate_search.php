@@ -347,7 +347,7 @@
 <input type="hidden" name="submit" value="Find Duplicates">
 <input type="hidden" name="citeStyle" value="<?php echo rawurlencode($citeStyle); ?>">
 <input type="hidden" name="citeOrder" value="<?php echo $citeOrder; ?>">
-<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds a form that lets you search for duplicate records">
+<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds a form that lets you search for duplicate records">
 <tr>
 	<td width="120" valign="top">
 		<div class="sect"><?php echo $loc["MatchFields"]; ?>:</div>
@@ -371,7 +371,7 @@
 	</td>
 </tr>
 </table>
-<table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds search &amp; display options" style="display: none;">
+<table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds search &amp; display options" style="display: none;">
 <tr>
 	<td width="120" valign="top" rowspan="5">
 		<div class="sect"><?php echo $loc["SearchOptions"]; ?>:</div>
@@ -438,7 +438,7 @@
 	</td>
 </tr>
 </table>
-<table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the help text" style="display: none;">
+<table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the help text" style="display: none;">
 <tr>
 	<td width="120" valign="top">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>

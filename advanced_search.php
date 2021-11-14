@@ -185,7 +185,7 @@
 <form action="search.php" method="POST" name="queryForm">
 <input type="hidden" name="formType" value="advancedSearch">
 <input type="hidden" name="showQuery" value="0">
-<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the search form">
+<table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the search form">
 <tr>
 	<th align="left"><?php echo $loc["Show"]; ?></th>
 	<th align="left"><?php echo $loc["Field"]; ?></th>

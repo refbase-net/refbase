@@ -55,7 +55,7 @@
 ?>
 
 <hr class="pagefooter" align="center" width="95%">
-<table class="pagefooter" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" summary="This table holds the footer">
+<table class="pagefooter" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the footer">
 <tr>
 	<td class="small" width="105"><a href="index.php"<?php echo addAccessKey("attribute", "home"); ?> title="<?php echo $loc["LinkTitle_Home"] . addAccessKey("title", "home"); ?>"><?php echo $loc["Home"]; ?></a></td>
 	<td class="small" align="center"><?php

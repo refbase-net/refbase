@@ -1018,7 +1018,7 @@
 
 
 				// 5) And start a TABLE, with column headers
-				echo "\n<table id=\"columns\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"7\" cellspacing=\"0\" width=\"95%\" summary=\"This table holds the database results for your query\">";
+				echo "\n<table id=\"columns\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"7\" cellspacing=\"0\" width=\"95%\" title=\"This table holds the database results for your query\">";
 
 				//    for the column headers, start a TABLE ROW ...
 				echo "\n<tr>";
@@ -1408,7 +1408,7 @@
 
 
 				// 5) And start a TABLE, with column headers
-				echo "\n<table id=\"details\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"5\" cellspacing=\"0\" width=\"95%\" summary=\"This table holds the database results for your query\">";
+				echo "\n<table id=\"details\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"5\" cellspacing=\"0\" width=\"95%\" title=\"This table holds the database results for your query\">";
 
 				//    for the column headers, start a TABLE ROW ...
 				echo "\n<tr>";
@@ -5623,7 +5623,7 @@
 		}
 		else // return HTML
 		{
-			$nothingFoundFeedback = "\n<table id=\"error\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table holds the database results for your query\">";
+			$nothingFoundFeedback = "\n<table id=\"error\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds the database results for your query\">";
 
 			if ($nothingChecked)
 				// Inform the user that no records were selected:

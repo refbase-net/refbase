@@ -1669,7 +1669,7 @@
 		else
 		{
 			// Start a <TABLE>:
-			$BrowseLinks = "\n<table class=\"resultnav\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" summary=\"This table holds browse links that link to the results pages of your query\">";
+			$BrowseLinks = "\n<table class=\"resultnav\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds browse links that link to the results pages of your query\">";
 
 			// Start a <TABLE> row:
 			$BrowseLinks .= "\n<tr>";
