@@ -110,11 +110,18 @@ INSERT INTO `formats` VALUES (1, 'MODS XML', 'import', 'true', 'bibutils/import_
 
 INSERT INTO `languages` VALUES (NULL, 'fr', 'true', '3'),
 (NULL, 'es', 'false', '4'),
-(NULL, 'cn', 'true', '5'),
+(NULL, 'zh', 'true', '5'),
 (NULL, 'ru', 'true', '6'),
 (NULL, 'ja', 'true', '7');
 
+# Fix the language code of chinese
+DELETE FROM `languages` WHERE `language_name` = 'cn;'
+INSERT INTO `languages` VALUES (NULL, 'zh', 'true', '5');
+UPDATE `users` SET `language` = 'zh' WHERE `language` = 'cn';
+
+# Enable Deutsch language
 UPDATE `languages` SET `language_enabled` = 'true' WHERE `language_name` = 'de';
+
 
 # --------------------------------------------------------
 

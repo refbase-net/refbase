@@ -120,7 +120,7 @@
 
 
 	// The default interface language:
-	$defaultLanguage = "en"; // possible values: "en", "de", "fr", "cn", or "ru"
+	$defaultLanguage = "en"; // possible values: "en", "de", "fr", "zh", or "ru"
 
 
 	// The number of records that's returned by default:

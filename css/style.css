@@ -297,7 +297,7 @@ form[name="simpleSearch"] .searchSuggestions, form[name="simpleSearch"] .suggest
 	width: 52%;
 }
 
-#userlogin #loginUserLabel:lang(cn), #userlogin #loginPwdLabel:lang(cn) {
+#userlogin #loginUserLabel:lang(zh), #userlogin #loginPwdLabel:lang(zh) {
 	width: 27%;
 }
 
@@ -313,7 +313,7 @@ form[name="simpleSearch"] .searchSuggestions, form[name="simpleSearch"] .suggest
 	width: 41%;
 }
 
-#userlogin #loginEmail:lang(cn), #userlogin #loginPassword:lang(cn) {
+#userlogin #loginEmail:lang(zh), #userlogin #loginPassword:lang(zh) {
 	width: 66%;
 }
 
@@ -448,7 +448,7 @@ form[name="simpleSearch"] .searchSuggestions, form[name="simpleSearch"] .suggest
 	width: 20.2em;
 }
 
-#refineresults form[action="search.php"] #refineField:lang(cn) {
+#refineresults form[action="search.php"] #refineField:lang(zh) {
 	width: 14.1em;
 }
 

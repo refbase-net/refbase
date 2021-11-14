@@ -534,8 +534,8 @@
 		$values = "(NULL, 'es', 'false', '4')";
 		$resultArray["Table 'languages': inserted Spanish language option"] = insertIfNotExists(array("language_name" => "es"), $tableLanguages, $values);
 
-		$values = "(NULL, 'cn', 'true', '5')";
-		$resultArray["Table 'languages': inserted Chinese language option"] = insertIfNotExists(array("language_name" => "cn"), $tableLanguages, $values);
+		$values = "(NULL, 'zh', 'true', '5')";
+		$resultArray["Table 'languages': inserted Chinese language option"] = insertIfNotExists(array("language_name" => "zh"), $tableLanguages, $values);
 
 		$values = "(NULL, 'ru', 'true', '6')";
 		$resultArray["Table 'languages': inserted Russian language option"] = insertIfNotExists(array("language_name" => "ru"), $tableLanguages, $values);
@@ -543,6 +543,14 @@
 		$values = "(NULL, 'ja', 'true', '7')";
 		$resultArray["Table 'languages': inserted Japanese language option"] = insertIfNotExists(array("language_name" => "ja"), $tableLanguages, $values);
 
+		// Fix Chinese language code
+		$query = "DELETE " . $tableLanguages . " WHERE language_name = 'cn'";
+		$result = queryMySQLDatabase($query);
+		
+		// Fix Chinese language code
+		$query = "UPDATE " . $tableUsers . " SET language = 'zh' WHERE language = 'cn'";
+		$result = queryMySQLDatabase($query);
+		
 		// Enable disabled localizations
 		$query = "UPDATE " . $tableLanguages . " SET language_enabled = 'true' WHERE language_name = 'de'";
 		$result = queryMySQLDatabase($query);

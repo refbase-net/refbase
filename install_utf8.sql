@@ -230,7 +230,7 @@ INSERT INTO `languages` VALUES (1, 'en', 'true', '1'),
 (2, 'de', 'true', '2'), 
 (3, 'fr', 'true', '3'),
 (4, 'es', 'false', '4'),
-(5, 'cn', 'true', '5'),
+(5, 'zh', 'true', '5'),
 (6, 'ru', 'true', '6'),
 (7, 'ja', 'true', '7');
 
