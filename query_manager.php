@@ -348,7 +348,7 @@
 <input type="hidden" name="origQueryName" value="<?php echo rawurlencode($origQueryName); ?>">
 <table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds forms that enable you to manage your custom queries">
 <tr>
-	<td width="120" valign="middle">
+	<td width="120" style="vertical-align: middle;">
 		<div class="sect"><?php echo $loc["QueryName"]; ?>:</div>
 	</td>
 	<td><?php echo fieldError("queryName", $errors); ?>
@@ -375,7 +375,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('searchopt','optToggleimg','optToggletxt','<?php echo rawurlencode($loc["SearchAndDisplayOptions"]); ?>')"<?php echo addAccessKey("attribute", "search_opt"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_opt"); ?>">
 			<img id="optToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="optToggletxt" class="toggletxt"><?php echo $loc["SearchAndDisplayOptions"]; ?></span>
@@ -385,7 +385,7 @@
 </table>
 <table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds search &amp; display options" style="display: none;">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["SQLQuery"]; ?>:</div>
 	</td>
 	<td colspan="2"><?php echo fieldError("sqlQuery", $errors); ?>
@@ -396,25 +396,25 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle">
+	<td style="vertical-align: middle;">
 		<div class="sect"><?php echo $loc["DisplayOptions"]; ?>:</div>
 	</td>
-	<td width="205" valign="middle">
+	<td width="205" style="vertical-align: middle;">
 		<input type="checkbox" name="showLinks" value="1"<?php echo $checkLinks; ?>>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?>
 
 	</td>
-	<td valign="middle">
+	<td style="vertical-align: middle;">
 		<?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" name="showRows" value="<?php echo encodeHTML($showRows); ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>
 
 	</td>
 </tr>
 <tr>
 	<td>&nbsp;</td>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<input type="checkbox" name="showQuery" value="1"<?php echo $checkQuery; ?>>&nbsp;&nbsp;&nbsp;<?php echo $loc["DisplaySQLquery"]; ?>
 
 	</td>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<?php echo $loc["ViewType"]; ?>:&nbsp;&nbsp;
 		<select name="queryViewType">
 			<option value="Web"<?php echo $webViewTypeSelected; ?>><?php echo $loc["web"]; ?></option>
@@ -426,7 +426,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('helptxt','helpToggleimg','helpToggletxt','<?php echo rawurlencode($loc["Help"]); ?>')"<?php echo addAccessKey("attribute", "search_help"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_help"); ?>">
 			<img id="helpToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="helpToggletxt" class="toggletxt"><?php echo $loc["Help"]; ?></span>
@@ -436,10 +436,10 @@
 </table>
 <table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds some help text and example queries" style="display: none;">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>
 	</td>
-	<td class="helpbody" valign="top">
+	<td class="helpbody" style="vertical-align: top;">
 		<div class="even">
 			<?php echo $helpText; ?>
 

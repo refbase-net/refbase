@@ -349,10 +349,10 @@
 <input type="hidden" name="citeOrder" value="<?php echo $citeOrder; ?>">
 <table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds a form that lets you search for duplicate records">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["MatchFields"]; ?>:</div>
 	</td>
-	<td valign="top"><?php echo fieldError("matchFieldsSelector", $errors); ?>
+	<td style="vertical-align: top;"><?php echo fieldError("matchFieldsSelector", $errors); ?>
 
 		<select name="matchFieldsSelector[]" multiple><?php echo $matchFieldsOptionTags; ?>
 
@@ -363,7 +363,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('searchopt','optToggleimg','optToggletxt','<?php echo rawurlencode($loc["SearchAndDisplayOptions"]); ?>')"<?php echo addAccessKey("attribute", "search_opt"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_opt"); ?>">
 			<img id="optToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="optToggletxt" class="toggletxt"><?php echo $loc["SearchAndDisplayOptions"]; ?></span>
@@ -373,30 +373,30 @@
 </table>
 <table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds search &amp; display options" style="display: none;">
 <tr>
-	<td width="120" valign="top" rowspan="5">
+	<td width="120" style="vertical-align: top;" rowspan="5">
 		<div class="sect"><?php echo $loc["SearchOptions"]; ?>:</div>
 	</td>
-	<td valign="top" colspan="2">
+	<td style="vertical-align: top;" colspan="2">
 		<input type="checkbox" name="ignoreWhitespace" value="1"<?php echo $ignoreWhitespaceChecked; ?>>&nbsp;&nbsp;&nbsp;Ignore whitespace
 	</td>
 </tr>
 <tr>
-	<td valign="top" colspan="2">
+	<td style="vertical-align: top;" colspan="2">
 		<input type="checkbox" name="ignorePunctuation" value="1"<?php echo $ignorePunctuationChecked; ?>>&nbsp;&nbsp;&nbsp;Ignore punctuation
 	</td>
 </tr>
 <tr>
-	<td valign="top" colspan="2">
+	<td style="vertical-align: top;" colspan="2">
 		<input type="checkbox" name="ignoreCharacterCase" value="1"<?php echo $ignoreCharacterCaseChecked; ?>>&nbsp;&nbsp;&nbsp;Ignore character case
 	</td>
 </tr>
 <tr>
-	<td valign="top" colspan="2">
+	<td style="vertical-align: top;" colspan="2">
 		<input type="checkbox" name="ignoreAuthorInitials" value="1"<?php echo $ignoreAuthorInitialsChecked; ?>>&nbsp;&nbsp;&nbsp;Ignore initials in author names
 	</td>
 </tr>
 <tr>
-	<td valign="top" colspan="2">
+	<td style="vertical-align: top;" colspan="2">
 		<select name="nonASCIIChars"><?php echo $nonASCIICharsOptionTags; ?>
 
 		</select>
@@ -404,7 +404,7 @@
 	</td>
 </tr>
 <tr>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["SQLQuery"]; ?>:</div>
 	</td>
 	<td colspan="2"><?php echo fieldError("sqlQuery", $errors); ?>
@@ -415,14 +415,14 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle">
+	<td style="vertical-align: middle;">
 		<div class="sect"><?php echo $loc["DisplayOptions"]; ?>:</div>
 	</td>
-	<td width="205" valign="middle">
+	<td width="205" style="vertical-align: middle;">
 		<input type="checkbox" id="showLinks" name="showLinks" value="1"<?php echo $checkLinks; ?>>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?>
 
 	</td>
-	<td valign="middle">
+	<td style="vertical-align: middle;">
 		<?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" name="showRows" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>
 
 	</td>
@@ -430,7 +430,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('helptxt','helpToggleimg','helpToggletxt','<?php echo rawurlencode($loc["Help"]); ?>')"<?php echo addAccessKey("attribute", "search_help"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_help"); ?>">
 			<img id="helpToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="helpToggletxt" class="toggletxt"><?php echo $loc["Help"]; ?></span>
@@ -440,10 +440,10 @@
 </table>
 <table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the help text" style="display: none;">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>
 	</td>
-	<td class="helpbody" valign="top">
+	<td class="helpbody" style="vertical-align: top;">
 		<div class="even">
 			This form allows you to find duplicate records within your current query results. Modify the elements of this form as needed and click the <em>Find Duplicates</em> button. You can use the field selector to specify which fields shall be considered when matching records. The search options allow you to normalize field contents before comparison. The SQL query string defines the scope of the duplicate search and (in case of List view) specifies the columns that will be displayed in the results list.
 		</div>

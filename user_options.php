@@ -395,8 +395,8 @@
 </tr>
 <tr>
 	<td align="left"></td>
-	<td align="left" valign="top"><?php echo $selectListIdentifier; ?> reference types:</td>
-	<td valign="top"><?php echo fieldError("referenceTypeSelector", $errors); ?>
+	<td align="left" style="vertical-align: top;"><?php echo $selectListIdentifier; ?> reference types:</td>
+	<td style="vertical-align: top;"><?php echo fieldError("referenceTypeSelector", $errors); ?>
 
 		<select name="referenceTypeSelector[]" multiple><?php echo $typeOptionTags; ?>
 
@@ -405,8 +405,8 @@
 </tr>
 <tr>
 	<td align="left"></td>
-	<td align="left" valign="top"><?php echo $selectListIdentifier; ?> citation styles:</td>
-	<td valign="top"><?php echo fieldError("citationStyleSelector", $errors); ?>
+	<td align="left" style="vertical-align: top;"><?php echo $selectListIdentifier; ?> citation styles:</td>
+	<td style="vertical-align: top;"><?php echo fieldError("citationStyleSelector", $errors); ?>
 
 		<select name="citationStyleSelector[]" multiple><?php echo $styleOptionTags; ?>
 
@@ -415,8 +415,8 @@
 </tr>
 <tr>
 	<td align="left"></td>
-	<td align="left" valign="top"><?php echo $selectListIdentifier; ?> citation formats:</td>
-	<td valign="top"><?php echo fieldError("citationFormatSelector", $errors); ?>
+	<td align="left" style="vertical-align: top;"><?php echo $selectListIdentifier; ?> citation formats:</td>
+	<td style="vertical-align: top;"><?php echo fieldError("citationFormatSelector", $errors); ?>
 
 		<select name="citationFormatSelector[]" multiple><?php echo $citeFormatOptionTags; ?>
 
@@ -425,8 +425,8 @@
 </tr>
 <tr>
 	<td align="left"></td>
-	<td align="left" valign="top"><?php echo $selectListIdentifier; ?> export formats:</td>
-	<td valign="top"><?php echo fieldError("exportFormatSelector", $errors); ?>
+	<td align="left" style="vertical-align: top;"><?php echo $selectListIdentifier; ?> export formats:</td>
+	<td style="vertical-align: top;"><?php echo fieldError("exportFormatSelector", $errors); ?>
 
 		<select name="exportFormatSelector[]" multiple><?php echo $exportFormatOptionTags; ?>
 
@@ -435,8 +435,8 @@
 </tr>
 <tr>
 	<td align="left"></td>
-	<td align="left" valign="top">"Main fields" searches:</td>
-	<td valign="top"><?php echo fieldError("mainFieldsSelector", $errors); ?>
+	<td align="left" style="vertical-align: top;">"Main fields" searches:</td>
+	<td style="vertical-align: top;"><?php echo fieldError("mainFieldsSelector", $errors); ?>
 
 		<select name="mainFieldsSelector[]" multiple<?php echo $fieldDisabled; ?>><?php echo $mainFieldsOptionTags; ?>
 

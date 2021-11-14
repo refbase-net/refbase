@@ -287,7 +287,7 @@
 		echo "\n<table id=\"accountinfo\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table displays user account details and options\">";
 
 			echo "\n<tr>"
-			   . "\n\t<td valign=\"top\" width=\"28%\">";
+			   . "\n\t<td style=\"vertical-align: top;\" width=\"28%\">";
 
 			// Start left sub-table:
 			echo "\n\t\t<table id=\"accountdetails\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" title=\"User account details\">";
@@ -396,7 +396,7 @@
 				// ------------------------------------------------------------
 
 				// Start middle table cell of main table:
-				echo "\n\t<td valign=\"top\">";
+				echo "\n\t<td style=\"vertical-align: top;\">";
 
 				// Start middle sub-table:
 				echo "\n\t\t<table id=\"accountopt\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" title=\"User account options\">";
@@ -410,7 +410,7 @@
 				echo "</td>\n\t\t</tr>";
 
 				// Show the user's selected interface language:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>Use language:</td>";
 
 				if (mysqli_num_rows($result) == 1) // If there's a user associated with this user ID
@@ -424,13 +424,13 @@
 				$recordsPerPage = getDefaultNumberOfRecords($userID); // function 'getDefaultNumberOfRecords()' is defined in 'include.inc.php'
 
 				// show the user's default number of records per page:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>Show records per page:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>" . $recordsPerPage . "</li>\n\t\t\t\t</ul>\n\t\t\t</td>"
 				   . "\n\t\t</tr>";
 
 				// show the user's preference for displaying auto-completions:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>Show auto-completions:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>" . $loc[$showAutoCompletions] . "</li>\n\t\t\t\t</ul>\n\t\t\t</td>"
 				   . "\n\t\t</tr>";
@@ -470,7 +470,7 @@
 				}
 
 				// list types:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>" . $ShowEnabledDescriptor . " reference types:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>";
 
@@ -483,7 +483,7 @@
 				   . "\n\t\t</tr>";
 
 				// list styles:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>" . $ShowEnabledDescriptor . " citation styles:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>";
 
@@ -496,7 +496,7 @@
 				   . "\n\t\t</tr>";
 
 				// list cite formats:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>" . $ShowEnabledDescriptor . " citation formats:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>";
 
@@ -509,7 +509,7 @@
 				   . "\n\t\t</tr>";
 
 				// list export formats:
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>" . $ShowEnabledDescriptor . " export formats:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>";
 
@@ -522,7 +522,7 @@
 				   . "\n\t\t</tr>";
 
 				// list all fields that were selected by the current user as "main fields":
-				echo "\n\t\t<tr valign=\"top\">"
+				echo "\n\t\t<tr style=\"vertical-align: top;\">"
 				   . "\n\t\t\t<td>\"Main fields\" searches:</td>"
 				   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>";
 
@@ -543,7 +543,7 @@
 				// ------------------------------------------------------------
 
 				// Start right table cell of main table:
-				echo "\n\t<td valign=\"top\">";
+				echo "\n\t<td style=\"vertical-align: top;\">";
 
 				// Start right sub-table:
 				echo "\n\t\t<table id=\"accountperm\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" title=\"User account permissions\">";
@@ -601,12 +601,12 @@
 
 					echo "</td>\n\t\t</tr>";
 
-					echo "\n\t\t<tr valign=\"top\">"
+					echo "\n\t\t<tr style=\"vertical-align: top;\">"
 					   . "\n\t\t\t<td>Enabled features:</td>"
 					   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>" . implode("</li>\n\t\t\t\t\t<li>", $enabledUserActionsArray) . "</li>\n\t\t\t\t</ul>\n\t\t\t</td>"
 					   . "\n\t\t</tr>";
 
-					echo "\n\t\t<tr valign=\"top\">"
+					echo "\n\t\t<tr style=\"vertical-align: top;\">"
 					   . "\n\t\t\t<td>Disabled features:</td>"
 					   . "\n\t\t\t<td>\n\t\t\t\t<ul>\n\t\t\t\t\t<li>" . implode("</li>\n\t\t\t\t\t<li>", $disabledUserActionsArray) . "</li>\n\t\t\t\t</ul>\n\t\t\t</td>"
 					   . "\n\t\t</tr>";

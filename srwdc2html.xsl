@@ -72,7 +72,7 @@
 				<!-- page header: -->
 				<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This holds the title logo and info">
 					<tr>
-						<td valign="bottom" rowspan="2" align="left" width="120">
+						<td style="vertical-align: bottom;" rowspan="2" align="left" width="120">
 						<a>
 							<xsl:attribute name="href">
 								<!-- note that the logo should point to the URL given in '$hostInstitutionURL' but this information is currently not available in the SRU explain response -->
@@ -90,7 +90,7 @@
 								<a href="advanced_search.php" title="search all fields of the database">Advanced Search</a>
 							</span>
 						</td>
-						<td class="small" align="right" valign="middle"><br /></td>
+						<td class="small" align="right" style="vertical-align: middle;"><br /></td>
 					</tr>
 					<tr>
 						<xsl:choose>
@@ -103,7 +103,7 @@
 								<td><xsl:value-of select="srw:records/srw:record[1]/srw:recordPosition"/>-<xsl:value-of select="srw:records/srw:record[position()=last()]/srw:recordPosition"/> of <xsl:value-of select="$totalNumberOfRecords"/> records found:</td>
 							</xsl:otherwise>
 						</xsl:choose>
-						<td class="small" align="right" valign="middle"><a href="user_login.php" title="login to the database">Login</a></td>
+						<td class="small" align="right" style="vertical-align: middle;"><a href="user_login.php" title="login to the database">Login</a></td>
 					</tr>
 				</table>
 				<hr class="pageheader" align="center" width="95%" />
@@ -149,7 +149,7 @@
 	<xsl:template match="diag:diagnostic">
 		<table class="error" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 		<tr>
-			<td valign="top">
+			<td style="vertical-align: top;">
 				<xsl:text>Error </xsl:text>
 				<xsl:value-of select="substring(uri,23)"/>
 				<xsl:text> : </xsl:text>
@@ -180,7 +180,7 @@
 
 		<table class="pagenav" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds browse links that link to the results pages of your query">
 		<tr>
-			<td align="center" valign="bottom">
+			<td align="center" style="vertical-align: bottom;">
 				<xsl:if test="string-length($previousStartRecord)&gt;0 and $previousStartRecord &gt; 0">
 					<a class="x-escape" href="{$databaseBaseURL}sru.php?version=1.1&amp;query=&amp;startRecord={$previousStartRecord}" rel="next">Previous records</a>
 				</xsl:if>

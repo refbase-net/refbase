@@ -176,7 +176,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('helptxt','helpToggleimg','helpToggletxt','<?php echo rawurlencode($loc["HelpAndExamples"]); ?>')"<?php echo addAccessKey("attribute", "search_help"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_help"); ?>">
 			<img id="helpToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="helpToggletxt" class="toggletxt"><?php echo $loc["HelpAndExamples"]; ?></span>
@@ -186,10 +186,10 @@
 </table>
 <table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds some help text for the form on this page" style="display: none;">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>
 	</td>
-	<td class="helpbody" valign="top">
+	<td class="helpbody" style="vertical-align: top;">
 		<div class="even">
 			This form allows you to manually flag records as original or duplicate entries. If the database contains multiple entries of the same bibliographic resource, enter the serial number of the "original" record (i.e. the master record) in the upper text entry field. Then enter the serial number(s) of its duplicate record entries (delimited by any non-digit characters) in the lower text entry field and press the <em>Flag Duplicates</em> button.
 		</div>
@@ -199,10 +199,10 @@
 	</td>
 </tr>
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Examples"]; ?>:</div>
 	</td>
-	<td class="examples" valign="top">
+	<td class="examples" style="vertical-align: top;">
 		<div class="even">
 			To flag record number 123 as an original record, and mark records 456, 7890 and 13579 as duplicate entries (which get linked to their original record), use:
 			<pre><b>Original:</b>    123</pre>

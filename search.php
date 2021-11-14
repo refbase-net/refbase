@@ -1025,14 +1025,14 @@
 
 				// ... print a marker ('x') column (which will hold the checkboxes within the results part)
 				if ((!preg_match("/^(Print|Mobile)$/i", $viewType)) AND (!preg_match("/^cli/i", $client)) AND ($wrapResults != "0")) // Note: we omit the marker column in print/mobile view ('viewType=Print' or 'viewType=Mobile'), for CLI clients, and when outputting only a partial document structure ('wrapResults=0')!
-					echo "\n\t<th align=\"left\" valign=\"top\">&nbsp;</th>";
+					echo "\n\t<th align=\"left\" style=\"vertical-align: top;\">&nbsp;</th>";
 
 				// for each of the attributes in the result set...
 				for ($i=0; $i<$fieldsToDisplay; $i++)
 				{
 					// ... and print out each of the attribute names
 					// in that row as a separate TH (Table Header)...
-					$HTMLbeforeLink = "\n\t<th align=\"left\" valign=\"top\">"; // start the table header tag
+					$HTMLbeforeLink = "\n\t<th align=\"left\" style=\"vertical-align: top;\">"; // start the table header tag
 					$HTMLafterLink = "</th>"; // close the table header tag
 					// call the 'buildFieldNameLinks()' function (defined in 'include.inc.php'), which will return a properly formatted table header tag holding the current field's name
 					// as well as the URL encoded query with the appropriate ORDER clause:
@@ -1044,7 +1044,7 @@
 				{
 					$newORDER = ("ORDER BY url DESC, doi DESC"); // Build the appropriate ORDER BY clause to facilitate sorting by Links column
 
-					$HTMLbeforeLink = "\n\t<th align=\"left\" valign=\"top\">"; // start the table header tag
+					$HTMLbeforeLink = "\n\t<th align=\"left\" style=\"vertical-align: top;\">"; // start the table header tag
 					$HTMLafterLink = "</th>"; // close the table header tag
 					// call the 'buildFieldNameLinks()' function (defined in 'include.inc.php'), which will return a properly formatted table header tag holding the current field's name
 					// as well as the URL encoded query with the appropriate ORDER clause:
@@ -1053,7 +1053,7 @@
 				}
 				elseif (($showLinks == "1") AND ($displayType == "Browse"))
 				{
-					echo "\n\t<th align=\"left\" valign=\"top\">" // start the table header tag
+					echo "\n\t<th align=\"left\" style=\"vertical-align: top;\">" // start the table header tag
 						. "Show" // in Browse view we simply provide a static column header
 						. "</th>"; // close the table header tag
 				}
@@ -1079,7 +1079,7 @@
 					// ... print a column with a checkbox
 					if ((!preg_match("/^(Print|Mobile)$/i", $viewType)) AND (!preg_match("/^cli/i", $client)) AND ($wrapResults != "0")) // Note: we omit the marker column in print/mobile view ('viewType=Print' or 'viewType=Mobile'), for CLI clients, and when outputting only a partial document structure ('wrapResults=0')!
 					{
-						echo "\n\t<td align=\"center\" valign=\"top\" width=\"10\">";
+						echo "\n\t<td align=\"center\" style=\"vertical-align: top;\" width=\"10\">";
 
 						// print a checkbox form element:
 						if (!isset($displayResultsFooterDefault[$displayType]) OR (isset($displayResultsFooterDefault[$displayType]) AND ($displayResultsFooterDefault[$displayType] != "hidden")))
@@ -1122,7 +1122,7 @@
 						if (($displayType == "Browse") AND ($i == 0)) // in Browse view we save the first field name to yet another variable (since it'll be needed when generating correct queries in the Links column)
 							$browseFieldName = $orig_fieldname;
 
-						echo "\n\t<td valign=\"top\">";
+						echo "\n\t<td style=\"vertical-align: top;\">";
 
 						if (!empty($row[$i]))
 						{
@@ -1141,7 +1141,7 @@
 					// embed appropriate links (if available):
 					if (($showLinks == "1") AND ($displayType != "Browse")) // we exclude Browse view since it will need a different type of link query (see below)
 					{
-						echo "\n\t<td valign=\"top\">";
+						echo "\n\t<td style=\"vertical-align: top;\">";
 
 						// print out available links:
 						// for List view, we'll use the '$showLinkTypesInListView' array that's defined in 'ini.inc.php'
@@ -1182,7 +1182,7 @@
 
 						$browseViewShowRecordsQuery .= " ORDER BY author, year DESC, publication"; // add the default ORDER BY clause
 
-						echo "\n\t<td valign=\"top\">";
+						echo "\n\t<td style=\"vertical-align: top;\">";
 
 						echo "\n\t\t<a href=\"search.php?sqlQuery=" . rawurlencode($browseViewShowRecordsQuery)
 						   . "&amp;formType=sqlSearch"
@@ -1415,20 +1415,20 @@
 
 				// ... print a marker ('x') column (which will hold the checkboxes within the results part)
 				if ((!preg_match("/^(Print|Mobile)$/i", $viewType)) AND (!preg_match("/^cli/i", $client)) AND ($wrapResults != "0")) // Note: we omit the marker column in print/mobile view ('viewType=Print' or 'viewType=Mobile'), for CLI clients, and when outputting only a partial document structure ('wrapResults=0')!
-					echo "\n\t<th align=\"left\" valign=\"top\">&nbsp;</th>";
+					echo "\n\t<th align=\"left\" style=\"vertical-align: top;\">&nbsp;</th>";
 
 				// ... print a record header
 				if (($showMaxRow-$rowOffset) == "1") // '$showMaxRow-$rowOffset' gives the number of displayed records for a particular page) // '($rowsFound == "1" || $showRows == "1")' wouldn't trap the case of a single record on the last of multiple results pages!
 						$recordHeader = $loc["Record"]; // use singular form if there's only one record to display
 				else
 						$recordHeader = $loc["Records"]; // use plural form if there are multiple records to display
-				echo "\n\t<th align=\"left\" valign=\"top\" colspan=\"6\">$recordHeader</th>";
+				echo "\n\t<th align=\"left\" style=\"vertical-align: top;\" colspan=\"6\">$recordHeader</th>";
 
 				if ($showLinks == "1")
 					{
 						$newORDER = ("ORDER BY url DESC, doi DESC"); // Build the appropriate ORDER BY clause to facilitate sorting by Links column
 
-						$HTMLbeforeLink = "\n\t<th align=\"left\" valign=\"top\">"; // start the table header tag
+						$HTMLbeforeLink = "\n\t<th align=\"left\" style=\"vertical-align: top;\">"; // start the table header tag
 						$HTMLafterLink = "</th>"; // close the table header tag
 						// call the 'buildFieldNameLinks()' function (defined in 'include.inc.php'), which will return a properly formatted table header tag holding the current field's name
 						// as well as the URL encoded query with the appropriate ORDER clause:
@@ -1462,9 +1462,9 @@
 									if ((!preg_match("/^(Print|Mobile)$/i", $viewType)) AND (!preg_match("/^cli/i", $client)) AND ($wrapResults != "0")) // Note: we omit the marker column in print/mobile view ('viewType=Print' or 'viewType=Mobile'), for CLI clients, and when outputting only a partial document structure ('wrapResults=0')!
 									{
 										if ($i == 0) // ... print a column with a checkbox if it's the first row of attribute data:
-											$recordData .= "\n\t<td align=\"left\" valign=\"top\" width=\"10\"><input type=\"checkbox\" onclick=\"updateAllRecs();\" name=\"marked[]\" value=\"" . $row["serial"] . "\" title=\"" . $loc["selectRecord"] . "\"></td>";
+											$recordData .= "\n\t<td align=\"left\" style=\"vertical-align: top;\" width=\"10\"><input type=\"checkbox\" onclick=\"updateAllRecs();\" name=\"marked[]\" value=\"" . $row["serial"] . "\" title=\"" . $loc["selectRecord"] . "\"></td>";
 										else // ... otherwise simply print an empty TD tag:
-											$recordData .= "\n\t<td valign=\"top\" width=\"10\">&nbsp;</td>";
+											$recordData .= "\n\t<td style=\"vertical-align: top;\" width=\"10\">&nbsp;</td>";
 									}
 								}
 
@@ -1472,17 +1472,17 @@
 							// in that row as a bold link...
 							if (preg_match("/^(author|title|type|year|publication|abbrev_journal|volume|issue|pages|call_number|serial)$/", $orig_fieldname)) // print a colored background (grey, by default)
 								{
-									$HTMLbeforeLink = "\n\t<td valign=\"top\" width=\"75\" class=\"mainfieldsbg\"><b>"; // start the (bold) TD tag
+									$HTMLbeforeLink = "\n\t<td style=\"vertical-align: top;\" width=\"75\" class=\"mainfieldsbg\"><b>"; // start the (bold) TD tag
 									$HTMLafterLink = "</b></td>"; // close the (bold) TD tag
 								}
 							elseif (preg_match("/^(marked|copy|selected|user_keys|user_notes|user_file|user_groups|cite_key)$/", $orig_fieldname)) // print a colored background (light orange, by default) for all the user specific fields
 								{
-									$HTMLbeforeLink = "\n\t<td valign=\"top\" width=\"75\" class=\"userfieldsbg\"><b>"; // start the (bold) TD tag
+									$HTMLbeforeLink = "\n\t<td style=\"vertical-align: top;\" width=\"75\" class=\"userfieldsbg\"><b>"; // start the (bold) TD tag
 									$HTMLafterLink = "</b></td>"; // close the (bold) TD tag
 								}
 							else // no colored background (by default)
 								{
-									$HTMLbeforeLink = "\n\t<td valign=\"top\" width=\"75\" class=\"otherfieldsbg\"><b>"; // start the (bold) TD tag
+									$HTMLbeforeLink = "\n\t<td style=\"vertical-align: top;\" width=\"75\" class=\"otherfieldsbg\"><b>"; // start the (bold) TD tag
 									$HTMLafterLink = "</b></td>"; // close the (bold) TD tag
 								}
 							// call the 'buildFieldNameLinks()' function (defined in 'include.inc.php'), which will return a properly formatted table data tag holding the current field's name
@@ -1500,20 +1500,20 @@
 							if (preg_match("/^(author|title|corporate_author|address|keywords|abstract|notes|location|call_number|user_keys|user_notes|user_groups)$/", $orig_fieldname)) // WITH colspan attribute:
 							{
 								if (preg_match("/^(author|title|call_number)$/", $orig_fieldname)) // print a colored background (grey, by default)
-									$recordData .= "\n\t<td valign=\"top\" colspan=\"$ColspanFields\" class=\"mainfieldsbg\">"; // ...with colspan attribute & appropriate value
+									$recordData .= "\n\t<td style=\"vertical-align: top;\" colspan=\"$ColspanFields\" class=\"mainfieldsbg\">"; // ...with colspan attribute & appropriate value
 								elseif (preg_match("/^(user_keys|user_notes|user_file|user_groups)$/", $orig_fieldname)) // print a colored background (light orange, by default) for all the user specific fields
-									$recordData .= "\n\t<td valign=\"top\" colspan=\"$ColspanFields\" class=\"userfieldsbg\">"; // ...with colspan attribute & appropriate value
+									$recordData .= "\n\t<td style=\"vertical-align: top;\" colspan=\"$ColspanFields\" class=\"userfieldsbg\">"; // ...with colspan attribute & appropriate value
 								else // no colored background (by default)
-									$recordData .= "\n\t<td valign=\"top\" colspan=\"$ColspanFields\" class=\"otherfieldsbg\">"; // ...with colspan attribute & appropriate value
+									$recordData .= "\n\t<td style=\"vertical-align: top;\" colspan=\"$ColspanFields\" class=\"otherfieldsbg\">"; // ...with colspan attribute & appropriate value
 							}
 							else // for all other fields WITHOUT colspan attribute:
 							{
 								if (preg_match("/^(type|year|publication|abbrev_journal|volume|issue|pages|serial)$/", $orig_fieldname)) // print a colored background (grey, by default)
-									$recordData .= "\n\t<td valign=\"top\" class=\"mainfieldsbg\">"; // ...without colspan attribute
+									$recordData .= "\n\t<td style=\"vertical-align: top;\" class=\"mainfieldsbg\">"; // ...without colspan attribute
 								elseif (preg_match("/^(marked|copy|selected|user_file|cite_key)$/", $orig_fieldname)) // print a colored background (light orange, by default) for all the user specific fields
-									$recordData .= "\n\t<td valign=\"top\" class=\"userfieldsbg\">"; // ...without colspan attribute
+									$recordData .= "\n\t<td style=\"vertical-align: top;\" class=\"userfieldsbg\">"; // ...without colspan attribute
 								else // no colored background (by default)
-									$recordData .= "\n\t<td valign=\"top\" class=\"otherfieldsbg\">"; // ...without colspan attribute
+									$recordData .= "\n\t<td style=\"vertical-align: top;\" class=\"otherfieldsbg\">"; // ...without colspan attribute
 							}
 
 							// print the attribute data:
@@ -1549,7 +1549,7 @@
 												else
 													$baseURL = "";
 
-												$recordData .= "\n\t<td valign=\"top\" width=\"50\" rowspan=\"2\">"; // note that this table cell spans the next row!
+												$recordData .= "\n\t<td style=\"vertical-align: top;\" width=\"50\" rowspan=\"2\">"; // note that this table cell spans the next row!
 
 												$linkArray = array(); // initialize array variable that will hold all available links
 
@@ -1641,7 +1641,7 @@
 
 											// ... for the second row (which consists of the second and third field), we don't print any table column tag at all since the links (printed in the first row) span this second row!
 											elseif ($i > 3) // ... for the third row up to the last row, simply print an empty TD tag:
-												$recordData .= "\n\t<td valign=\"top\" width=\"50\">&nbsp;</td>";
+												$recordData .= "\n\t<td style=\"vertical-align: top;\" width=\"50\">&nbsp;</td>";
 										}
 
 									$recordData .= "\n</tr>"; // ...and finish the row
@@ -5627,11 +5627,11 @@
 
 			if ($nothingChecked)
 				// Inform the user that no records were selected:
-				$nothingFoundFeedback .= "\n<tr>\n\t<td valign=\"top\">No records selected! Please select one or more records by clicking the appropriate checkboxes.&nbsp;&nbsp;<a href=\"javascript:history.back()\" title=\"" . $loc["LinkTitle_GoBackToResults"] . "\">" . $loc["Go Back"] . "</a></td>\n</tr>";
+				$nothingFoundFeedback .= "\n<tr>\n\t<td style=\"vertical-align: top;\">No records selected! Please select one or more records by clicking the appropriate checkboxes.&nbsp;&nbsp;<a href=\"javascript:history.back()\" title=\"" . $loc["LinkTitle_GoBackToResults"] . "\">" . $loc["Go Back"] . "</a></td>\n</tr>";
 			else // $nothingChecked == false (i.e., the user did check some checkboxes) -OR- the query resulted from another script like 'show.php' (which has no checkboxes to mark!)
 			{
 				// Report that nothing was found:
-				$nothingFoundFeedback .= "\n<tr>\n\t<td valign=\"top\">Sorry, but your query didn't produce any results!";
+				$nothingFoundFeedback .= "\n<tr>\n\t<td style=\"vertical-align: top;\">Sorry, but your query didn't produce any results!";
 
 				if (!preg_match("/^inc/i", $client))
 					$nothingFoundFeedback .= "&nbsp;&nbsp;<a href=\"javascript:history.back()\" title=\"" . $loc["LinkTitle_GoBackToResults"] . "\">" . $loc["Go Back"] . "</a></td>\n</tr>";

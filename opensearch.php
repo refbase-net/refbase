@@ -652,7 +652,7 @@
 <input type="hidden" name="viewType" value="<?php echo $viewType; ?>">
 <table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds a query form">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Query"]; ?>:</div>
 	</td><?php
 
@@ -704,7 +704,7 @@
 <input type="hidden" name="viewType" value="<?php echo $viewType; ?>">
 <table id="queryform" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the query form">
 <tr>
-	<td width="120" valign="middle">
+	<td width="120" style="vertical-align: middle;">
 		<div class="sect"><?php
 
 		if (preg_match("/^Mobile$/i", $viewType))
@@ -727,7 +727,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('searchopt','optToggleimg','optToggletxt','<?php echo rawurlencode($loc["DisplayOptions"]); ?>')"<?php echo addAccessKey("attribute", "search_opt"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_opt"); ?>">
 			<img id="optToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="optToggletxt" class="toggletxt"><?php echo $loc["DisplayOptions"]; ?></span>
@@ -737,21 +737,21 @@
 </table>
 <table id="searchopt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds search &amp; display options" style="display: none;">
 <tr>
-	<td width="120" valign="middle">
+	<td width="120" style="vertical-align: middle;">
 		<div class="sect"><?php echo $loc["DisplayOptions"]; ?>:</div>
 	</td>
-	<td width="215" valign="top">
+	<td width="215" style="vertical-align: top;">
 		<?php echo $loc["StartAtRecord"]; ?>:&nbsp;&nbsp;
 		<input type="text" name="startRecord" value="<?php echo ($rowOffset + 1); ?>" size="4" title="<?php echo $loc["DescriptionStartAtRecord"]; ?>">
 	</td>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" id="maximumRecords" name="maximumRecords" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>
 
 	</td>
 </tr>
 <tr>
 	<td>&nbsp;</td>
-	<td valign="top" colspan="2">
+	<td style="vertical-align: top;" colspan="2">
 		<?php echo $loc["Format"]; ?>:&nbsp;&nbsp;
 		<select name="recordSchema" title="<?php echo $loc["DescriptionSelectCiteFormat"]; ?>"><?php echo $dropDownItems4; ?>
 
@@ -761,7 +761,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('helptxt','helpToggleimg','helpToggletxt','<?php echo rawurlencode($loc["HelpAndExamples"]); ?>')"<?php echo addAccessKey("attribute", "search_help"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_help"); ?>">
 			<img id="helpToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="helpToggletxt" class="toggletxt"><?php echo $loc["HelpAndExamples"]; ?></span>
@@ -771,20 +771,20 @@
 </table>
 <table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds some help text and example queries" style="display: none;">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>
 	</td>
-	<td class="helpbody" valign="top">
+	<td class="helpbody" style="vertical-align: top;">
 		<div class="even">
 			This form lets you search the literature database using a standard CQL query (<a href="http://www.loc.gov/standards/sru/specs/cql.html" target="top">Common Query Language</a>). You can simply enter a query term, in which case the <em><?php echo $indexNamesArray["cql.serverChoice"]; ?></em> field will be searched by default. You can also search any other field, some query examples are given below. An introduction to CQL is given <a href="http://zing.z3950.org/cql/intro.html" target="top">here</a>.
 		</div>
 	</td>
 </tr>
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Examples"]; ?>:</div>
 	</td>
-	<td class="examples" valign="top">
+	<td class="examples" style="vertical-align: top;">
 		<div class="even">
 			Find all records where the <em><?php echo $indexNamesArray["cql.serverChoice"]; ?></em> field contains the word "ecology":
 			<pre>ecology</pre>

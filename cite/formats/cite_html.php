@@ -152,7 +152,7 @@
 					else
 					{
 						$headingPrefix = "\n<tr>"
-						               . "\n\t<td valign=\"top\" colspan=\"$NoColumns\">";
+						               . "\n\t<td style=\"vertical-align: top;\" colspan=\"$NoColumns\">";
 
 						$headingSuffix = "</td>"
 						               . "\n</tr>";
@@ -189,7 +189,7 @@
 					// Note: we omit the results footer in print/mobile view ('viewType=Print' or 'viewType=Mobile'), for CLI clients, and when outputting only a partial document structure ('wrapResults=0')!
 					if ((!preg_match("/^Print$/i", $viewType)) AND (!preg_match("/^cli/i", $client)) AND ($wrapResults != "0") AND (!isset($displayResultsFooterDefault[$displayType]) OR (isset($displayResultsFooterDefault[$displayType]) AND ($displayResultsFooterDefault[$displayType] != "hidden"))))
 					{
-						$recordData .= "\n\t<td align=\"center\" valign=\"top\" width=\"10\">";
+						$recordData .= "\n\t<td align=\"center\" style=\"vertical-align: top;\" width=\"10\">";
 
 						// - Print a checkbox form element:
 						if (!isset($displayResultsFooterDefault[$displayType]) OR (isset($displayResultsFooterDefault[$displayType]) AND ($displayResultsFooterDefault[$displayType] != "hidden")))
@@ -213,7 +213,7 @@
 					}
 
 					// Print record data as a citation:
-					$recordData .= "\n\t<td id=\"ref" . $row["serial"] . "\" class=\"citation\" valign=\"top\">"
+					$recordData .= "\n\t<td id=\"ref" . $row["serial"] . "\" class=\"citation\" style=\"vertical-align: top;\">"
 					             . "\n\t\t" . $record;
 
 					// Display a triangle widget to show more info (keywords, abstract, etc) under each citation:
@@ -318,7 +318,7 @@
 					if (preg_match("/^Mobile$/i", $viewType))
 						$recordData .= "\n\t<div class=\"links\">";
 					else
-						$recordData .= "\n\t<td class=\"links\" valign=\"top\" width=\"42\">";
+						$recordData .= "\n\t<td class=\"links\" style=\"vertical-align: top;\" width=\"42\">";
 
 					// Print out available links:
 					// for Citation view, we'll use the '$showLinkTypesInCitationView' array that's defined in 'ini.inc.php'

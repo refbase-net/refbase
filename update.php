@@ -136,8 +136,8 @@
 		<td colspan="3"><h3>refbase Update</h3></td>
 	</tr>
 	<tr>
-		<td width="190" valign="top"><b>Important Notes:</b></td>
-		<td valign="top" colspan="2">
+		<td width="190" style="vertical-align: top;"><b>Important Notes:</b></td>
+		<td style="vertical-align: top;" colspan="2">
 			It's important that you make a <span class="warning">backup</span> copy of your original files <em>db.inc.php</em> and <em>ini.inc.php</em> (which are located within the <em>initialize</em> subdirectory of your refbase base directory). We also strongly recommend to <a href="http://backup.refbase.net/" target="top" title="Instructions how to backup your refbase MySQL database">backup</a> your existing refbase MySQL database before proceeding.
 			<br>
 			<br>
@@ -145,16 +145,16 @@
 		</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>MySQL Admin User:</b></td>
-		<td valign="top"><?php echo fieldError("adminUserName", $errors); ?>
+		<td style="vertical-align: top;"><b>MySQL Admin User:</b></td>
+		<td style="vertical-align: top;"><?php echo fieldError("adminUserName", $errors); ?>
 
 			<input type="text" name="adminUserName" value="<?php echo encodeHTML($formVars["adminUserName"]); ?>" size="30">
 		</td>
-		<td valign="top">Give the name of an administrative user that has full access to your MySQL database. Often, this is the <em>root</em> user.</td>
+		<td style="vertical-align: top;">Give the name of an administrative user that has full access to your MySQL database. Often, this is the <em>root</em> user.</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>MySQL Admin Password:</b></td>
-		<td valign="top"><?php
+		<td style="vertical-align: top;"><b>MySQL Admin Password:</b></td>
+		<td style="vertical-align: top;"><?php
 	// the form won't remember the password, so we'll ask the user to re-type it...
 	if (!empty($errors) AND !isset($errors["adminPassword"])) // ...if there were some validation errors but not with the password field
 		echo "\n\t\t\t<b>Please type your password again:</b>\n\t\t\t<br>";
@@ -164,14 +164,14 @@
 
 			<input type="password" name="adminPassword" size="30">
 		</td>
-		<td valign="top">Please enter the password for the administrative user you've specified above.</td>
+		<td style="vertical-align: top;">Please enter the password for the administrative user you've specified above.</td>
 	</tr>
 	<tr>
-		<td valign="top">&nbsp;</td>
-		<td valign="top" align="right">
+		<td style="vertical-align: top;">&nbsp;</td>
+		<td style="vertical-align: top;" align="right">
 			<input type="submit" name="submit" value="Update">
 		</td>
-		<td valign="top">&nbsp;</td>
+		<td style="vertical-align: top;">&nbsp;</td>
 	</tr>
 </table>
 </form><?php
@@ -949,7 +949,7 @@
 ?>
 
 	<tr>
-		<td valign="top"><b>Important Note:</b></td>
+		<td style="vertical-align: top;"><b>Important Note:</b></td>
 		<td>
 			The files <em>update.php</em> and <em>update.sql</em> (as well as <em>install.php</em> and <em>install.sql</em>) are only provided for update/installation purposes and are not needed anymore. Due to security considerations you should <span class="warning">remove these files</span> from your web directory NOW!!
 		</td>
@@ -960,19 +960,19 @@
 ?>
 
 	<tr>
-		<td valign="top"><b>Configure refbase:</b></td>
+		<td style="vertical-align: top;"><b>Configure refbase:</b></td>
 		<td>
 			In order to re-establish your existing settings, please open file <em>initialize/ini.inc.php</em> in a text editor and restore all values from your old <em>ini.inc.php</em> file. The new include file contains new settings which you should check out and adopt to your needs if needed. Please see the comments within the file for further information.
 		</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Log:</b></td>
+		<td style="vertical-align: top;"><b>Log:</b></td>
 		<td>
 			Following update actions were performed successfully:
 		</td>
 	</tr>
 	<tr>
-		<td valign="top">&nbsp;</td>
+		<td style="vertical-align: top;">&nbsp;</td>
 		<td>
 			<pre><?php
 

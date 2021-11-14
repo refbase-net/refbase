@@ -222,7 +222,7 @@
 	}
 
 	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds the main import form\">"
-			. "\n<tr>\n\t<td width=\"94\" valign=\"top\"><b>" . $textEntryFormLabel . ":</b></td>\n\t<td width=\"10\">&nbsp;</td>"
+			. "\n<tr>\n\t<td width=\"94\" style=\"vertical-align: top;\"><b>" . $textEntryFormLabel . ":</b></td>\n\t<td width=\"10\">&nbsp;</td>"
 			. "\n\t<td colspan=\"3\">" . fieldError("sourceText", $errors) . $skipBadRecordsInputMain . "<textarea name=\"sourceText\" rows=\"6\" cols=\"63\" title=\"paste your records here\">$sourceText</textarea></td>"
 			. "\n</tr>";
 
@@ -236,7 +236,7 @@
 		$uploadButtonLock = "";
 		$uploadTitle = $loc["DescriptionFileImport"];
 
-		echo "\n\t<td width=\"215\" valign=\"top\"" . $rowSpan . ">" . fieldError("uploadFile", $errors) . "<input type=\"file\" name=\"uploadFile\" size=\"17\"$uploadButtonLock title=\"$uploadTitle\"></td>";
+		echo "\n\t<td width=\"215\" style=\"vertical-align: top;\"" . $rowSpan . ">" . fieldError("uploadFile", $errors) . "<input type=\"file\" name=\"uploadFile\" size=\"17\"$uploadButtonLock title=\"$uploadTitle\"></td>";
 	}
 //	else
 //	{
@@ -260,11 +260,11 @@
 			$importRecordsRadioOnlyChecked = " checked"; // select the 'Only' radio button
 		}
 
-		echo "\n\t<td width=\"98\" valign=\"top\"" . $rowSpan . ">Import records:</td>"
-				. "\n\t<td valign=\"top\"><input type=\"radio\" name=\"importRecordsRadio\" value=\"all\"$importRecordsRadioAllChecked title=\"choose 'All' if you want to import all records at once\">&nbsp;All</td>"
+		echo "\n\t<td width=\"98\" style=\"vertical-align: top;\"" . $rowSpan . ">Import records:</td>"
+				. "\n\t<td style=\"vertical-align: top;\"><input type=\"radio\" name=\"importRecordsRadio\" value=\"all\"$importRecordsRadioAllChecked title=\"choose 'All' if you want to import all records at once\">&nbsp;All</td>"
 				. "\n</tr>"
 				. "\n<tr>"
-				. "\n\t<td valign=\"top\">" . fieldError("importRecords", $errors) . "<input type=\"radio\" name=\"importRecordsRadio\" value=\"only\"$importRecordsRadioOnlyChecked title=\"choose 'Only' if you just want to import particular records\">&nbsp;Only:&nbsp;&nbsp;<input type=\"text\" name=\"importRecords\" value=\"$importRecords\" size=\"5\" title=\"enter record number(s): e.g. '1-5 7' imports the first five and the seventh\"></td>";
+				. "\n\t<td style=\"vertical-align: top;\">" . fieldError("importRecords", $errors) . "<input type=\"radio\" name=\"importRecordsRadio\" value=\"only\"$importRecordsRadioOnlyChecked title=\"choose 'Only' if you just want to import particular records\">&nbsp;Only:&nbsp;&nbsp;<input type=\"text\" name=\"importRecords\" value=\"$importRecords\" size=\"5\" title=\"enter record number(s): e.g. '1-5 7' imports the first five and the seventh\"></td>";
 	}
 //	else
 //	{
@@ -302,7 +302,7 @@
 			. "\n<input type=\"hidden\" name=\"showSource\" value=\"1\">"; // in case of the MEDLINE format, original source data will be displayed alongside the parsed data for easier comparison
 
 	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds a form to import records via their ID\">"
-			. "\n<tr>\n\t<td width=\"94\" valign=\"top\"><b>Import IDs:</b></td>\n\t<td width=\"10\">&nbsp;</td>"
+			. "\n<tr>\n\t<td width=\"94\" style=\"vertical-align: top;\"><b>Import IDs:</b></td>\n\t<td width=\"10\">&nbsp;</td>"
 			. "\n\t<td colspan=\"3\">" . fieldError("sourceIDs", $errors) . $skipBadRecordsInputID . "<input type=\"text\" name=\"sourceIDs\" value=\"$sourceIDs\" size=\"66\" title=\"enter PubMed IDs, arXiv IDs, DOIs or OpenURLs, multiple IDs must be delimited by whitespace\"></td>"
 			. "\n</tr>"
 			. "\n<tr>\n\t<td>&nbsp;</td>\n\t<td>&nbsp;</td>"
@@ -312,8 +312,8 @@
 			. "\n</tr>";
 
 	// (2d) Display a table row with some help text:
-	echo "\n<tr>\n\t<td valign=\"top\"><b>Help:</b></td>\n\t<td>&nbsp;</td>"
-			. "\n\t<td valign=\"top\" colspan=\"3\">The upper form enables you to import records from "
+	echo "\n<tr>\n\t<td style=\"vertical-align: top;\"><b>Help:</b></td>\n\t<td>&nbsp;</td>"
+			. "\n\t<td style=\"vertical-align: top;\" colspan=\"3\">The upper form enables you to import records from "
 			. "<a href=\"http://www.endnote.com/\" target=\"top\">Endnote</a> (tagged text or XML), "
 			. "<a href=\"http://www.refman.com/\" target=\"top\">Reference Manager</a> (RIS), "
 			. "<a href=\"http://www.refworks.com/\" target=\"top\">RefWorks</a>, "

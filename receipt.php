@@ -120,7 +120,7 @@
 	// Build a TABLE, containing one ROW and DATA tag:
 	echo "\n<table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table holds links to the added/edited records as well as to the previously displayed search results page\">"
 	   . "\n<tr>"
-	   . "\n\t<td valign=\"top\">"
+	   . "\n\t<td style=\"vertical-align: top;\">"
 	   . "\n\t\tChoose how to proceed:&nbsp;&nbsp;";
 
 	if (isset($_SESSION['user_permissions']) AND preg_match("/allow_details_view/", $_SESSION['user_permissions'])) // if the 'user_permissions' session variable does contain 'allow_details_view'...

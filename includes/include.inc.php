@@ -1678,24 +1678,24 @@
 		if (preg_match("/^Mobile$/i", $viewType))
 			$BrowseLinks .= "\n\t<div class=\"mainnav\"><a href=\"" . $baseURL . "index.php\"" . addAccessKey("attribute", "home") . " title=\"" . $loc["LinkTitle_Home"] . addAccessKey("title", "home") . "\">" . $loc["Home"] . "</a></div>";
 		elseif (preg_match("/^Print$/i", $viewType) OR preg_match("/^cli/i", $client))
-			$BrowseLinks .= "\n\t<td class=\"mainnav\" align=\"left\" valign=\"bottom\" width=\"225\"><a href=\"" . $baseURL . "index.php\"" . addAccessKey("attribute", "home") . " title=\"" . $loc["LinkTitle_Home"] . addAccessKey("title", "home") . "\">" . $loc["Home"] . "</a></td>";
+			$BrowseLinks .= "\n\t<td class=\"mainnav\" align=\"left\" style=\"vertical-align: bottom;\" width=\"225\"><a href=\"" . $baseURL . "index.php\"" . addAccessKey("attribute", "home") . " title=\"" . $loc["LinkTitle_Home"] . addAccessKey("title", "home") . "\">" . $loc["Home"] . "</a></td>";
 		elseif (($href == "users.php") OR !isset($displayResultsFooterDefault[$displayType]) OR (isset($displayResultsFooterDefault[$displayType]) AND ($displayResultsFooterDefault[$displayType] != "hidden")))
 		{
-			$BrowseLinks .= "\n\t<td class=\"small\" align=\"left\" valign=\"bottom\" width=\"225\">"
+			$BrowseLinks .= "\n\t<td class=\"small\" align=\"left\" style=\"vertical-align: bottom;\" width=\"225\">"
 			              . "\n\t\t<a href=\"JavaScript:checkall(true,'marked%5B%5D')\" title=\"" . $loc["LinkTitle_SelectAll"] . "\">" . $loc["SelectAll"] . "</a>&nbsp;&nbsp;&nbsp;"
 			              . "\n\t\t<a href=\"JavaScript:checkall(false,'marked%5B%5D')\" title=\"" . $loc["LinkTitle_DeselectAll"] . "\">" . $loc["DeselectAll"] . "</a>"
 			              . "\n\t</td>";
 		}
 		else // don't show the select/deselect links when the results footer is hidden
 		{
-			$BrowseLinks .= "\n\t<td class=\"small\" align=\"left\" valign=\"bottom\" width=\"225\">&nbsp;</td>";
+			$BrowseLinks .= "\n\t<td class=\"small\" align=\"left\" style=\"vertical-align: bottom;\" width=\"225\">&nbsp;</td>";
 		}
 
 
 		if (preg_match("/^Mobile$/i", $viewType))
 			$BrowseLinks .= "\n\t<div class=\"pagenav\">";
 		else
-			$BrowseLinks .= "\n\t<td class=\"pagenav\" align=\"center\" valign=\"bottom\">";
+			$BrowseLinks .= "\n\t<td class=\"pagenav\" align=\"center\" style=\"vertical-align: bottom;\">";
 
 		// a) If there's a page range below the one currently shown,
 		// create a "[xx-xx]" link (linking directly to the previous range of pages):
@@ -1831,7 +1831,7 @@
 		if (preg_match("/^Mobile$/i", $viewType))
 			$BrowseLinks .= "\n\t<div class=\"viewnav\">";
 		else
-			$BrowseLinks .= "\n\t<td class=\"viewnav\" align=\"right\" valign=\"bottom\" width=\"225\">";
+			$BrowseLinks .= "\n\t<td class=\"viewnav\" align=\"right\" style=\"vertical-align: bottom;\" width=\"225\">";
 
 		// Add view links:
 		$viewLinksArray = array();

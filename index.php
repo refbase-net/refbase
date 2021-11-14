@@ -123,7 +123,7 @@
 <table align="center" border="0" cellpadding="2" cellspacing="5" width="90%" title="This table explains features, goals and usage of the <?php echo encodeHTML($officialDatabaseName); ?>">
 	<tr>
 		<td colspan="2"><h3><?php echo $loc["RecentChanges"]; ?></h3></td>
-		<td width="<?php echo $rightColumnWidth; ?>" valign="bottom" rowspan="2">
+		<td width="<?php echo $rightColumnWidth; ?>" style="vertical-align: bottom;" rowspan="2">
 <?php
 if (!isset($_SESSION['loginEmail']))
 	{
@@ -272,7 +272,7 @@ if (isset($_SESSION['user_permissions']) AND preg_match("/allow_browse_view/", $
 		<td>
 			<?php echo $loc["browse all"]; ?>:
 		</td>
-		<td width="<?php echo $rightColumnWidth; ?>" valign="top">
+		<td width="<?php echo $rightColumnWidth; ?>" style="vertical-align: top;">
 <?php
 if (isset($_SESSION['loginEmail']) AND (isset($_SESSION['user_permissions']) AND preg_match("/allow_browse_view/", $_SESSION['user_permissions'])))
 	{
@@ -296,7 +296,7 @@ else
 				<li><a href="show.php?submit=Browse&amp;by=location"><?php echo $loc["location"]; ?></a> | <a href="show.php?submit=Browse&amp;by=area"><?php echo $loc["area"]; ?></a> | <a href="show.php?submit=Browse&amp;by=language"><?php echo $loc["language"]; ?></a> | <a href="show.php?submit=Browse&amp;by=type"><?php echo $loc["type"]; ?></a></li>
 			</ul>
 		</td>
-		<td width="<?php echo $rightColumnWidth; ?>" valign="top">
+		<td width="<?php echo $rightColumnWidth; ?>" style="vertical-align: top;">
 <?php
 if (isset($_SESSION['loginEmail']) AND (isset($_SESSION['user_permissions']) AND preg_match("/allow_browse_view/", $_SESSION['user_permissions']))) // if a user is logged in AND the 'user_permissions' session variable contains 'allow_browse_view', show the 'Browse My Refs' form:
 	{
@@ -335,7 +335,7 @@ else
 		<td>
 			<?php echo $loc["MostRecentPublications"]; ?>:
 		</td>
-		<td width="<?php echo $rightColumnWidth; ?>" valign="top" rowspan="2">
+		<td width="<?php echo $rightColumnWidth; ?>" style="vertical-align: top;" rowspan="2">
 <?php
 if (isset($_SESSION['loginEmail']) AND (isset($_SESSION['user_permissions']) AND preg_match("/allow_user_queries/", $_SESSION['user_permissions']))) // if a user is logged in AND the 'user_permissions' session variable contains 'allow_user_queries', show the 'Recall My Query' form:
 	{
@@ -445,7 +445,7 @@ else
 	<tr>
 		<td width="15">&nbsp;</td>
 		<td><?php echo $loc["ThisDatabaseIsMaintained"]; ?> <a href="<?php echo $hostInstitutionURL; ?>"><?php echo encodeHTML($hostInstitutionName); ?></a> (<?php echo encodeHTML($hostInstitutionAbbrevName); ?>). <?php echo $loc["You are welcome to send"]; ?> <a href="mailto:<?php echo $feedbackEmail; ?>"><?php echo $loc["feedback address"]; ?></a>. <?php echo $loc["refbaseDesc"]; ?></td>
-		<td width="<?php echo $rightColumnWidth; ?>" valign="top" align="center"><a href="http://www.refbase.net/"><img src="img/refbase_credit.gif" alt="powered by refbase" width="142" height="51" style="margin:0;"></a></td>
+		<td width="<?php echo $rightColumnWidth; ?>" style="vertical-align: top;" align="center"><a href="http://www.refbase.net/"><img src="img/refbase_credit.gif" alt="powered by refbase" width="142" height="51" style="margin:0;"></a></td>
 	</tr>
 </table><?php
 

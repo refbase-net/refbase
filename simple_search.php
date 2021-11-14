@@ -140,7 +140,7 @@
 	<th align="left"><?php echo $loc["Searchstring"]; ?></th>
 </tr>
 <tr>
-	<td width="20" valign="middle"><input type="checkbox" id="showAuthor" name="showAuthor" value="1" checked></td>
+	<td width="20" style="vertical-align: middle;"><input type="checkbox" id="showAuthor" name="showAuthor" value="1" checked></td>
 	<td width="40"><b><?php echo $loc["Author"]; ?>:</b></td>
 	<td width="125">
 		<select id="authorSelector" name="authorSelector"><?php echo $dropDownItems1; ?>
@@ -153,7 +153,7 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" id="showTitle" name="showTitle" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" id="showTitle" name="showTitle" value="1" checked></td>
 	<td><b><?php echo $loc["Title"]; ?>:</b></td>
 	<td>
 		<select id="titleSelector" name="titleSelector"><?php echo $dropDownItems1; ?>
@@ -166,7 +166,7 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" id="showYear" name="showYear" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" id="showYear" name="showYear" value="1" checked></td>
 	<td><b><?php echo $loc["Year"]; ?>:</b></td>
 	<td>
 		<select id="yearSelector" name="yearSelector"><?php echo $dropDownItems1 . $dropDownItems2; ?>
@@ -179,7 +179,7 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" id="showPublication" name="showPublication" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" id="showPublication" name="showPublication" value="1" checked></td>
 	<td><b><?php echo $loc["Publication"]; ?>:</b></td>
 	<td>
 		<input type="hidden" id="publicationRadioB" name="publicationRadio" value="0">
@@ -193,7 +193,7 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" id="showVolume" name="showVolume" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" id="showVolume" name="showVolume" value="1" checked></td>
 	<td><b><?php echo $loc["Volume"]; ?>:</b></td>
 	<td>
 		<select id="volumeSelector" name="volumeSelector"><?php echo $dropDownItems1 . $dropDownItems2; ?>
@@ -206,7 +206,7 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" id="showPages" name="showPages" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" id="showPages" name="showPages" value="1" checked></td>
 	<td><b><?php echo $loc["Pages"]; ?>:</b></td>
 	<td>
 		<select id="pagesSelector" name="pagesSelector"><?php echo $dropDownItems1; ?>
@@ -226,9 +226,9 @@
 </tr>
 <tr>
 	<td>&nbsp;</td>
-	<td valign="top"><b><?php echo $loc["DisplayOptions"]; ?>:</b></td>
-	<td valign="middle"><input type="checkbox" id="showLinks" name="showLinks" value="1" checked>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?></td>
-	<td valign="middle"><?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" id="showRows" name="showRows" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" value="<?php echo $loc["ButtonTitle_Search"]; ?>"></td>
+	<td style="vertical-align: top;"><b><?php echo $loc["DisplayOptions"]; ?>:</b></td>
+	<td style="vertical-align: middle;"><input type="checkbox" id="showLinks" name="showLinks" value="1" checked>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?></td>
+	<td style="vertical-align: middle;"><?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" id="showRows" name="showRows" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" value="<?php echo $loc["ButtonTitle_Search"]; ?>"></td>
 </tr>
 <tr>
 	<td>&nbsp;</td>

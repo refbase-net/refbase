@@ -390,14 +390,14 @@
 
 			// ... print a marker ('x') column (which will hold the checkboxes within the results part)
 			if (!preg_match("/^(Print|Mobile)$/i", $viewType)) // Note: we omit the marker column in print/mobile view! ('viewType=Print' or 'viewType=Mobile')
-				echo "\n\t<th align=\"left\" valign=\"top\">&nbsp;</th>";
+				echo "\n\t<th align=\"left\" style=\"vertical-align: top;\">&nbsp;</th>";
 
 			// for each of the attributes in the result set...
 			for ($i=0; $i<$fieldsToDisplay; $i++)
 			{
 				// ...print out each of the attribute names
 				// in that row as a separate TH (Table Header)...
-				$HTMLbeforeLink = "\n\t<th align=\"left\" valign=\"top\">"; // start the table header tag
+				$HTMLbeforeLink = "\n\t<th align=\"left\" style=\"vertical-align: top;\">"; // start the table header tag
 				$HTMLafterLink = "</th>"; // close the table header tag
 				// call the 'buildFieldNameLinks()' function (defined in 'include.inc.php'), which will return a properly formatted table header tag holding the current field's name
 				// as well as the URL encoded query with the appropriate ORDER clause:
@@ -409,7 +409,7 @@
 				{
 					$newORDER = ("ORDER BY user_id"); // Build the appropriate ORDER BY clause to facilitate sorting by Links column
 
-					$HTMLbeforeLink = "\n\t<th align=\"left\" valign=\"top\">"; // start the table header tag
+					$HTMLbeforeLink = "\n\t<th align=\"left\" style=\"vertical-align: top;\">"; // start the table header tag
 					$HTMLafterLink = "</th>"; // close the table header tag
 					// call the 'buildFieldNameLinks()' function (defined in 'include.inc.php'), which will return a properly formatted table header tag holding the current field's name
 					// as well as the URL encoded query with the appropriate ORDER clause:
@@ -423,9 +423,9 @@
 
         // display default user
         echo "<tr class=\"odd\">";
-        echo "<td align=\"left\" valign=\"top\" width=\"10\"><input DISABLED type=\"checkbox\"></td>";
-        echo "<td valign=\"top\"colspan=2>Account options for anyone who isn't logged in</td>";
-        echo "<td valign=\"top\">-</td><td valign=\"top\">-</td><td valign=\"top\">-</td><td valign=\"top\">-</td>";
+        echo "<td align=\"left\" style=\"vertical-align: top;\" width=\"10\"><input DISABLED type=\"checkbox\"></td>";
+        echo "<td style=\"vertical-align: top;\"colspan=2>Account options for anyone who isn't logged in</td>";
+        echo "<td style=\"vertical-align: top;\">-</td><td style=\"vertical-align: top;\">-</td><td style=\"vertical-align: top;\">-</td><td style=\"vertical-align: top;\">-</td>";
         echo "<td><a href=\"user_options.php?userID=0". "\"><img src=\"img/options.gif\" alt=\""
         . $loc["options"] . "\" title=\"" . $loc["LinkTitle_EditOptions"] . "\" width=\"11\" height=\"17\" style=\"margin:0;\"></a></td>";
         echo "</tr>";
@@ -443,7 +443,7 @@
 
 				// ... print a column with a checkbox
 				if (!preg_match("/^(Print|Mobile)$/i", $viewType)) // Note: we omit the marker column in print/mobile view! ('viewType=Print' or 'viewType=Mobile')
-					echo "\n\t<td align=\"left\" valign=\"top\" width=\"10\"><input type=\"checkbox\" name=\"marked[]\" value=\"" . $row["user_id"] . "\"></td>";
+					echo "\n\t<td align=\"left\" style=\"vertical-align: top;\" width=\"10\"><input type=\"checkbox\" name=\"marked[]\" value=\"" . $row["user_id"] . "\"></td>";
 
 				// ... and print out each of the attributes
 				// in that row as a separate TD (Table Data)
@@ -453,17 +453,17 @@
 					$orig_fieldname = getMySQLFieldInfo($result, $i, "name"); // function 'getMySQLFieldInfo()' is defined in 'include.inc.php'
 
 					if (preg_match("/^email$/", $orig_fieldname))
-						echo "\n\t<td valign=\"top\"><a href=\"mailto:" . $row["email"] . "\">" . $row["email"] . "</a></td>";
+						echo "\n\t<td style=\"vertical-align: top;\"><a href=\"mailto:" . $row["email"] . "\">" . $row["email"] . "</a></td>";
 					elseif (preg_match("/^url$/", $orig_fieldname) AND !empty($row["url"]))
-						echo "\n\t<td valign=\"top\"><a href=\"" . $row["url"] . "\">" . $row["url"] . "</a></td>";
+						echo "\n\t<td style=\"vertical-align: top;\"><a href=\"" . $row["url"] . "\">" . $row["url"] . "</a></td>";
 					else
-						echo "\n\t<td valign=\"top\">" . encodeHTML($row[$i]) . "</td>";
+						echo "\n\t<td style=\"vertical-align: top;\">" . encodeHTML($row[$i]) . "</td>";
 				}
 
 				// embed appropriate links (if available):
 				if ($showLinks == "1")
 				{
-					echo "\n\t<td valign=\"top\">";
+					echo "\n\t<td style=\"vertical-align: top;\">";
 
 					echo "\n\t\t<a href=\"user_receipt.php?userID=" . $row["user_id"]
 						. "\"><img src=\"img/details.gif\" alt=\"" . $loc["details"] . "\" title=\"" . $loc["LinkTitle_ShowDetailsAndOptions"] . "\" width=\"9\" height=\"17\" style=\"margin:0;\"></a>&nbsp;&nbsp;";
@@ -514,7 +514,7 @@
 			// Report that nothing was found:
 			echo "\n<table id=\"error\" class=\"results\" align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"10\" width=\"95%\" title=\"This table displays users of this database\">"
 					. "\n<tr>"
-					. "\n\t<td valign=\"top\">Sorry, but your query didn't produce any results!&nbsp;&nbsp;<a href=\"javascript:history.back()\">Go Back</a></td>"
+					. "\n\t<td style=\"vertical-align: top;\">Sorry, but your query didn't produce any results!&nbsp;&nbsp;<a href=\"javascript:history.back()\">Go Back</a></td>"
 					. "\n</tr>"
 					. "\n</table>";
 		}// end if $rowsFound body
@@ -533,7 +533,7 @@
 
 		$userResultsFooterRow .= "\n<tr>"
 
-								. "\n\t<td align=\"left\" valign=\"top\">"
+								. "\n\t<td align=\"left\" style=\"vertical-align: top;\">"
 								. "Selected Users:"
 								. "</td>";
 
@@ -555,7 +555,7 @@
 			$groupSearchTextInputTitle = "to setup a new group with the selected users, click the radio button to the left &amp; specify the name of the group here, then click the 'Add' button";
 		}
 
-		$userResultsFooterRow .= "\n\t<td align=\"left\" valign=\"top\" colspan=\"" . ($NoColumns - 1) . "\">"
+		$userResultsFooterRow .= "\n\t<td align=\"left\" style=\"vertical-align: top;\" colspan=\"" . ($NoColumns - 1) . "\">"
 								. "\n\t\t<input type=\"submit\" name=\"submit\" value=\"Add\" title=\"add all selected users to the specified group\">&nbsp;"
 								. "\n\t\t<input type=\"submit\" name=\"submit\" value=\"Remove\" title=\"remove all selected users from the specified group\"$groupSearchDisabled>&nbsp;&nbsp;&nbsp;group:&nbsp;&nbsp;"
 								. "\n\t\t<input type=\"radio\" name=\"userGroupActionRadio\" value=\"1\" title=\"click here if you want to add (remove) the selected users to (from) an existing group; then, choose the group name from the popup menu to the right\"$groupSearchDisabled$groupSearchPopupMenuChecked>"
@@ -581,9 +581,9 @@
 		// Set user permissions functionality:
 		$userResultsFooterRow .= "\n<tr>"
 
-								. "\n\t<td align=\"left\" valign=\"top\">&nbsp;</td>"
+								. "\n\t<td align=\"left\" style=\"vertical-align: top;\">&nbsp;</td>"
 
-								. "\n\t<td align=\"left\" valign=\"top\" colspan=\"" . ($NoColumns - 1) . "\">"
+								. "\n\t<td align=\"left\" style=\"vertical-align: top;\" colspan=\"" . ($NoColumns - 1) . "\">"
 								. "\n\t\t<input type=\"submit\" name=\"submit\" value=\"Allow\" title=\"allow all selected users to use the specified feature\">&nbsp;"
 								. "\n\t\t<input type=\"submit\" name=\"submit\" value=\"Disallow\" title=\"do not allow the selected users to use the specified feature\">&nbsp;&nbsp;&nbsp;feature:&nbsp;&nbsp;"
 								. "\n\t\t<select name=\"userPermissionSelector\" title=\"select the permission setting you'd like to change for the selected users\">";

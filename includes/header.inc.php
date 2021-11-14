@@ -169,7 +169,7 @@
 
 <table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This holds the title logo and info">
 <tr>
-	<td valign="bottom" rowspan="2" align="left" width="<?php echo $logoImageWidth + 26; ?>"><a href="<?php echo $hostInstitutionURL; ?>"><img src="<?php echo $logoImageURL; ?>" style="border:none;" alt="<?php echo encodeHTML($hostInstitutionAbbrevName); ?> Home" title="<?php echo encodeHTML($hostInstitutionName); ?>" width="<?php echo $logoImageWidth; ?>" height="<?php echo $logoImageHeight; ?>"></a></td>
+	<td style="vertical-align: bottom;" rowspan="2" align="left" width="<?php echo $logoImageWidth + 26; ?>"><a href="<?php echo $hostInstitutionURL; ?>"><img src="<?php echo $logoImageURL; ?>" style="border:none;" alt="<?php echo encodeHTML($hostInstitutionAbbrevName); ?> Home" title="<?php echo encodeHTML($hostInstitutionName); ?>" width="<?php echo $logoImageWidth; ?>" height="<?php echo $logoImageHeight; ?>"></a></td>
 	<td>
 		<h2><?php echo encodeHTML($officialDatabaseName); ?></h2>
 		<span class="smallup">
@@ -201,7 +201,7 @@
 
 		</span>
 	</td>
-	<td class="small" valign="bottom" rowspan="2" align="right">
+	<td class="small" style="vertical-align: bottom;" rowspan="2" align="right">
 		<div id="loginInfo">
 			<div id="loginStatus"><?php echo $loginStatus; ?></div>
 			<div id="loginName"><?php echo $loginWelcomeMsg; ?></div>

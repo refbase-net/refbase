@@ -129,20 +129,20 @@
 <input type="hidden" name="citeOrder" value="<?php echo $citeOrder; ?>">
 <table align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds the search form">
 <tr>
-	<td width="58" valign="top"><b><?php echo $loc["SQLQuery"]; ?>:</b></td>
+	<td width="58" style="vertical-align: top;"><b><?php echo $loc["SQLQuery"]; ?>:</b></td>
 	<td width="10">&nbsp;</td>
 	<td colspan="2">
 		<textarea name="sqlQuery" rows="6" cols="60"><?php echo $sqlQuery; ?></textarea>
 	</td>
 </tr>
 <tr>
-	<td valign="top"><b><?php echo $loc["DisplayOptions"]; ?>:</b></td>
+	<td style="vertical-align: top;"><b><?php echo $loc["DisplayOptions"]; ?>:</b></td>
 	<td>&nbsp;</td>
-	<td width="205" valign="top">
+	<td width="205" style="vertical-align: top;">
 		<input type="checkbox" name="showLinks" value="1"<?php echo $checkLinks; ?>>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?>
 
 	</td>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" name="showRows" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>
 
 	</td>
@@ -150,11 +150,11 @@
 <tr>
 	<td>&nbsp;</td>
 	<td>&nbsp;</td>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<input type="checkbox" name="showQuery" value="1"<?php echo $checkQuery; ?>>&nbsp;&nbsp;&nbsp;<?php echo $loc["DisplaySQLquery"]; ?>
 
 	</td>
-	<td valign="top">
+	<td style="vertical-align: top;">
 		<?php echo $loc["ViewType"]; ?>:&nbsp;&nbsp;
 		<select name="viewType">
 			<option value="Web"><?php echo $loc["web"]; ?></option>
@@ -189,21 +189,21 @@
 	<td align="center" colspan="4">&nbsp;</td>
 </tr>
 <tr>
-	<td valign="top"><b><?php echo $loc["Examples"]; ?>:</b></td>
+	<td style="vertical-align: top;"><b><?php echo $loc["Examples"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td colspan="2">
 		<code>SELECT author, title, year, publication FROM <?php echo $tableRefs; ?> WHERE publication = "Polar Biology" AND author RLIKE "Legendre|Ambrose" ORDER BY year DESC, author</code>
 	</td>
 </tr>
 <tr>
-	<td valign="top">&nbsp;</td>
+	<td style="vertical-align: top;">&nbsp;</td>
 	<td>&nbsp;</td>
 	<td colspan="2">
 		<code>SELECT serial, author, title, year, publication, volume FROM <?php echo $tableRefs; ?> ORDER BY serial DESC LIMIT 10</code>
 	</td>
 </tr>
 <tr>
-	<td valign="top"><b><?php echo $loc["Help"]; ?>:</b></td>
+	<td style="vertical-align: top;"><b><?php echo $loc["Help"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td colspan="2">
 		<?php echo $loc["MySQL-Info"]; ?>

@@ -284,26 +284,26 @@
 <form method="POST" action="user_login.php?referer=<?php echo rawurlencode($referer); ?>">
 <table align="center" border="0" cellpadding="2" cellspacing="5" width="95%" title="This table holds a login form for the <?php echo encodeHTML($officialDatabaseName); ?>">
 	<tr>
-		<td width="174" valign="bottom">
+		<td width="174" style="vertical-align: bottom;">
 			<b><?php echo $loc["EmailAddress"]; ?>:</b>
 		</td>
-		<td valign="bottom">
+		<td style="vertical-align: bottom;">
 			<input type="text" name="loginEmail" size="30">
 		</td>
 	</tr>
 	<tr>
-		<td valign="bottom">
+		<td style="vertical-align: bottom;">
 			<b><?php echo $loc["EmailAdressPassword"]; ?>:</b>
 		</td>
-		<td valign="bottom">
+		<td style="vertical-align: bottom;">
 			<input type="password" name="loginPassword" size="30">
 		</td>
 	</tr>
 	<tr>
-		<td valign="bottom">
+		<td style="vertical-align: bottom;">
 			&nbsp;
 		</td>
-		<td valign="bottom">
+		<td style="vertical-align: bottom;">
 			<input type="submit" value="Login">
 		</td>
 	</tr>

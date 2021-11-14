@@ -194,7 +194,7 @@
 	<th align="left"><?php echo $loc["Searchstring"]; ?></th>
 </tr>
 <tr>
-	<td width="20" valign="middle"><input type="checkbox" name="showAuthor" value="1" checked></td>
+	<td width="20" style="vertical-align: middle;"><input type="checkbox" name="showAuthor" value="1" checked></td>
 	<td width="40"><b><?php echo $loc["Author"]; ?>:</b></td>
 	<td width="10">&nbsp;</td>
 	<td width="125">
@@ -205,7 +205,7 @@
 	<td><input type="text" name="authorName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showAddress" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showAddress" value="1"></td>
 	<td><b><?php echo $loc["Address"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -216,7 +216,7 @@
 	<td><input type="text" name="addressName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCorporateAuthor" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCorporateAuthor" value="1"></td>
 	<td><b><?php echo $loc["CorporateAuthor"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -227,7 +227,7 @@
 	<td><input type="text" name="corporateAuthorName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showThesis" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showThesis" value="1"></td>
 	<td><b><?php echo $loc["Thesis"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="thesisRadio" value="1" checked></td>
 	<td>
@@ -296,7 +296,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showTitle" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showTitle" value="1" checked></td>
 	<td><b><?php echo $loc["Title"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -307,7 +307,7 @@
 	<td><input type="text" name="titleName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showOrigTitle" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showOrigTitle" value="1"></td>
 	<td><b><?php echo $loc["TitleOriginal"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -325,7 +325,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showYear" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showYear" value="1" checked></td>
 	<td><b><?php echo $loc["Year"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -336,7 +336,7 @@
 	<td><input type="text" name="yearNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showPublication" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showPublication" value="1" checked></td>
 	<td><b><?php echo $loc["Publication"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="publicationRadio" value="1" checked></td>
 	<td>
@@ -398,7 +398,7 @@
 	<td><input type="text" name="publicationName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showAbbrevJournal" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showAbbrevJournal" value="1"></td>
 	<td><b><?php echo $loc["JournalAbbr"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="abbrevJournalRadio" value="1" checked></td>
 	<td>
@@ -460,7 +460,7 @@
 	<td><input type="text" name="abbrevJournalName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showEditor" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showEditor" value="1"></td>
 	<td><b><?php echo $loc["Editor"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -478,7 +478,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showVolume" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showVolume" value="1" checked></td>
 	<td><b><?php echo $loc["Volume"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -489,7 +489,7 @@
 	<td><input type="text" name="volumeNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showIssue" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showIssue" value="1"></td>
 	<td><b><?php echo $loc["Issue"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -500,7 +500,7 @@
 	<td><input type="text" name="issueNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showPages" value="1" checked></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showPages" value="1" checked></td>
 	<td><b><?php echo $loc["Pages"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -518,7 +518,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSeriesTitle" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSeriesTitle" value="1"></td>
 	<td><b><?php echo $loc["TitleSeries"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="seriesTitleRadio" value="1" checked></td>
 	<td>
@@ -580,7 +580,7 @@
 	<td><input type="text" name="seriesTitleName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showAbbrevSeriesTitle" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showAbbrevSeriesTitle" value="1"></td>
 	<td><b><?php echo $loc["TitleSeriesAbbr"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="abbrevSeriesTitleRadio" value="1" checked></td>
 	<td>
@@ -642,7 +642,7 @@
 	<td><input type="text" name="abbrevSeriesTitleName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSeriesEditor" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSeriesEditor" value="1"></td>
 	<td><b><?php echo $loc["SeriesEditor"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -653,7 +653,7 @@
 	<td><input type="text" name="seriesEditorName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSeriesVolume" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSeriesVolume" value="1"></td>
 	<td><b><?php echo $loc["SeriesVolume"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -664,7 +664,7 @@
 	<td><input type="text" name="seriesVolumeNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSeriesIssue" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSeriesIssue" value="1"></td>
 	<td><b><?php echo $loc["SeriesIssue"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -682,7 +682,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showPublisher" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showPublisher" value="1"></td>
 	<td><b><?php echo $loc["Publisher"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="publisherRadio" value="1" checked></td>
 	<td>
@@ -744,7 +744,7 @@
 	<td><input type="text" name="publisherName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showPlace" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showPlace" value="1"></td>
 	<td><b><?php echo $loc["PublisherPlace"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="placeRadio" value="1" checked></td>
 	<td>
@@ -813,7 +813,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showEdition" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showEdition" value="1"></td>
 	<td><b><?php echo $loc["Edition"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -824,7 +824,7 @@
 	<td><input type="text" name="editionNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showMedium" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showMedium" value="1"></td>
 	<td><b><?php echo $loc["Medium"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -835,7 +835,7 @@
 	<td><input type="text" name="mediumName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showISSN" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showISSN" value="1"></td>
 	<td><b><?php echo $loc["ISSN"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -846,7 +846,7 @@
 	<td><input type="text" name="issnName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showISBN" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showISBN" value="1"></td>
 	<td><b><?php echo $loc["ISBN"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -864,7 +864,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showLanguage" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showLanguage" value="1"></td>
 	<td><b><?php echo $loc["Language"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="languageRadio" value="1" checked></td>
 	<td>
@@ -926,7 +926,7 @@
 	<td><input type="text" name="languageName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSummaryLanguage" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSummaryLanguage" value="1"></td>
 	<td><b><?php echo $loc["LanguageSummary"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="summaryLanguageRadio" value="1" checked></td>
 	<td>
@@ -995,7 +995,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showKeywords" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showKeywords" value="1"></td>
 	<td><b><?php echo $loc["Keywords"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1006,7 +1006,7 @@
 	<td><input type="text" name="keywordsName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showAbstract" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showAbstract" value="1"></td>
 	<td><b><?php echo $loc["Abstract"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1024,7 +1024,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showArea" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showArea" value="1"></td>
 	<td><b><?php echo $loc["Area"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="areaRadio" value="1" checked></td>
 	<td>
@@ -1086,7 +1086,7 @@
 	<td><input type="text" name="areaName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showExpedition" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showExpedition" value="1"></td>
 	<td><b><?php echo $loc["Expedition"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1097,7 +1097,7 @@
 	<td><input type="text" name="expeditionName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showConference" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showConference" value="1"></td>
 	<td><b><?php echo $loc["Conference"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1115,7 +1115,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showDOI" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showDOI" value="1"></td>
 	<td><b><?php echo $loc["DOI"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1126,7 +1126,7 @@
 	<td><input type="text" name="doiName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showURL" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showURL" value="1"></td>
 	<td><b><?php echo $loc["URL"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1146,7 +1146,7 @@
 ?>
 
 <tr>
-	<td valign="middle"><input type="checkbox" name="showFile" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showFile" value="1"></td>
 	<td><b><?php echo $loc["File"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1167,7 +1167,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showNotes" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showNotes" value="1"></td>
 	<td><b><?php echo $loc["Notes"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1184,7 +1184,7 @@
 ?>
 
 <tr>
-	<td valign="middle"><input type="checkbox" name="showLocation" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showLocation" value="1"></td>
 	<td><b><?php echo $loc["Location"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="locationRadio" value="1" checked></td>
 	<td>
@@ -1249,7 +1249,7 @@
 ?>
 
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCallNumber" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCallNumber" value="1"></td>
 	<td><b><?php echo $loc["CallNumber"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1267,7 +1267,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSerial" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSerial" value="1"></td>
 	<td><b><?php echo $loc["Serial"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1278,7 +1278,7 @@
 	<td><input type="text" name="serialNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showType" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showType" value="1"></td>
 	<td><b><?php echo $loc["Type"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="typeRadio" value="1" checked></td>
 	<td>
@@ -1340,7 +1340,7 @@
 	<td><input type="text" name="typeName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showApproved" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showApproved" value="1"></td>
 	<td><b><?php echo $loc["Approved"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td><input type="radio" name="approvedRadio" value="1">&nbsp;&nbsp;<?php echo $loc["Yes"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" name="approvedRadio" value="0">&nbsp;&nbsp;<?php echo $loc["No"]; ?></td>
@@ -1354,7 +1354,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCreatedDate" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCreatedDate" value="1"></td>
 	<td><b><?php echo $loc["CreationDate"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1365,7 +1365,7 @@
 	<td><input type="text" name="createdDateNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCreatedTime" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCreatedTime" value="1"></td>
 	<td><b><?php echo $loc["CreationTime"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1382,7 +1382,7 @@
 ?>
 
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCreatedBy" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCreatedBy" value="1"></td>
 	<td><b><?php echo $loc["Creator"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="createdByRadio" value="1" checked></td>
 	<td>
@@ -1454,7 +1454,7 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showModifiedDate" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showModifiedDate" value="1"></td>
 	<td><b><?php echo $loc["ModifiedDate"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1465,7 +1465,7 @@
 	<td><input type="text" name="modifiedDateNo" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showModifiedTime" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showModifiedTime" value="1"></td>
 	<td><b><?php echo $loc["ModifiedTime"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1482,7 +1482,7 @@
 ?>
 
 <tr>
-	<td valign="middle"><input type="checkbox" name="showModifiedBy" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showModifiedBy" value="1"></td>
 	<td><b><?php echo $loc["Modifier"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="modifiedByRadio" value="1" checked></td>
 	<td>
@@ -1559,14 +1559,14 @@
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showMarked" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showMarked" value="1"></td>
 	<td><b><?php echo $loc["Marked"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td><input type="radio" name="markedRadio" value="1">&nbsp;&nbsp;<?php echo $loc["Yes"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" name="markedRadio" value="0">&nbsp;&nbsp;<?php echo $loc["No"]; ?></td>
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCopy" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCopy" value="1"></td>
 	<td><b><?php echo $loc["Copy"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1586,14 +1586,14 @@
 	</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showSelected" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showSelected" value="1"></td>
 	<td><b><?php echo $loc["Selected"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td><input type="radio" name="selectedRadio" value="1">&nbsp;&nbsp;<?php echo $loc["Yes"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" name="selectedRadio" value="0">&nbsp;&nbsp;<?php echo $loc["No"]; ?></td>
 	<td>&nbsp;</td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showUserKeys" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showUserKeys" value="1"></td>
 	<td><b><?php echo $loc["UserKeys"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="userKeysRadio" value="1" checked></td>
 	<td>
@@ -1655,7 +1655,7 @@
 	<td><input type="text" name="userKeysName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showUserNotes" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showUserNotes" value="1"></td>
 	<td><b><?php echo $loc["UserNotes"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1666,7 +1666,7 @@
 	<td><input type="text" name="userNotesName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showUserFile" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showUserFile" value="1"></td>
 	<td><b><?php echo $loc["UserFile"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1677,7 +1677,7 @@
 	<td><input type="text" name="userFileName" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showUserGroups" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showUserGroups" value="1"></td>
 	<td><b><?php echo $loc["UserGroups"]; ?>:</b></td>
 	<td align="center"><input type="radio" name="userGroupsRadio" value="1" checked></td>
 	<td>
@@ -1739,7 +1739,7 @@
 	<td><input type="text" name="userGroupsName2" size="42"></td>
 </tr>
 <tr>
-	<td valign="middle"><input type="checkbox" name="showCiteKey" value="1"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showCiteKey" value="1"></td>
 	<td><b><?php echo $loc["CiteKey"]; ?>:</b></td>
 	<td>&nbsp;</td>
 	<td>
@@ -1765,10 +1765,10 @@
 </tr>
 <tr>
 	<td>&nbsp;</td>
-	<td valign="top"><b><?php echo $loc["DisplayOptions"]; ?>:</b></td>
+	<td style="vertical-align: top;"><b><?php echo $loc["DisplayOptions"]; ?>:</b></td>
 	<td>&nbsp;</td>
-	<td valign="middle"><input type="checkbox" name="showLinks" value="1" checked>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?></td>
-	<td valign="middle"><?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" name="showRows" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" value="<?php echo $loc["ButtonTitle_Search"]; ?>"></td>
+	<td style="vertical-align: middle;"><input type="checkbox" name="showLinks" value="1" checked>&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowLinks"]; ?></td>
+	<td style="vertical-align: middle;"><?php echo $loc["ShowRecordsPerPage_Prefix"]; ?>&nbsp;&nbsp;&nbsp;<input type="text" name="showRows" value="<?php echo $showRows; ?>" size="4" title="<?php echo $loc["DescriptionShowRecordsPerPage"]; ?>">&nbsp;&nbsp;&nbsp;<?php echo $loc["ShowRecordsPerPage_Suffix"]; ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="submit" value="<?php echo $loc["ButtonTitle_Search"]; ?>"></td>
 </tr>
 <tr>
 	<td>&nbsp;</td>

@@ -184,22 +184,22 @@
 		<td colspan="3"><h3>refbase Installation</h3></td>
 	</tr>
 	<tr>
-		<td width="190" valign="top"><b>Important note:</b></td>
-		<td valign="top" colspan="2">
+		<td width="190" style="vertical-align: top;"><b>Important note:</b></td>
+		<td style="vertical-align: top;" colspan="2">
 			Before executing this script, it is highly recommended to <span class="warning">open the include file <em>initialize/db.inc.php</em></span> in a text editor and edit the values of the variables <em>$databaseName</em>, <em>$username</em> and <em>$password</em> to suit your setup! Then, proceed with this form:
 		</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>MySQL admin user:</b></td>
-		<td valign="top"><?php echo fieldError("adminUserName", $errors); ?>
+		<td style="vertical-align: top;"><b>MySQL admin user:</b></td>
+		<td style="vertical-align: top;"><?php echo fieldError("adminUserName", $errors); ?>
 
 			<input type="text" name="adminUserName" value="<?php echo $formVars["adminUserName"]; ?>" size="30">
 		</td>
-		<td valign="top">Give the name of an administrative user that has full access to the MySQL admin database. Often, this is the <em>root</em> user.</td>
+		<td style="vertical-align: top;">Give the name of an administrative user that has full access to the MySQL admin database. Often, this is the <em>root</em> user.</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>MySQL admin password:</b></td>
-		<td valign="top"><?php
+		<td style="vertical-align: top;"><b>MySQL admin password:</b></td>
+		<td style="vertical-align: top;"><?php
 	// the form won't remember the password, so we'll ask the user to re-type it...
 	if (!empty($errors) AND !isset($errors["adminPassword"])) // ...if there were some validation errors but not with the password field
 		echo "\n\t\t\t<b>Please type your password again:</b>\n\t\t\t<br>";
@@ -209,49 +209,49 @@
 
 			<input type="password" name="adminPassword" size="30">
 		</td>
-		<td valign="top">Please enter the password for the administrative user you've specified above.</td>
+		<td style="vertical-align: top;">Please enter the password for the administrative user you've specified above.</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Path to the MySQL application:</b></td>
-		<td valign="top"><?php echo fieldError("pathToMYSQL", $errors); ?>
+		<td style="vertical-align: top;"><b>Path to the MySQL application:</b></td>
+		<td style="vertical-align: top;"><?php echo fieldError("pathToMYSQL", $errors); ?>
 
 			<input type="text" name="pathToMYSQL" value="<?php echo $formVars["pathToMYSQL"]; ?>" size="30">
 		</td>
-		<td valign="top">Specify the full path to the <em>mysql</em> command line interpreter. The install script attempts to locate the <em>mysql</em> program for you. If the field is empty, please enter the full path manually.</td>
+		<td style="vertical-align: top;">Specify the full path to the <em>mysql</em> command line interpreter. The install script attempts to locate the <em>mysql</em> program for you. If the field is empty, please enter the full path manually.</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Path to the database structure file:</b></td>
-		<td valign="top"><?php echo fieldError("databaseStructureFile", $errors); ?>
+		<td style="vertical-align: top;"><b>Path to the database structure file:</b></td>
+		<td style="vertical-align: top;"><?php echo fieldError("databaseStructureFile", $errors); ?>
 
 			<input type="text" name="databaseStructureFile" value="<?php echo $formVars["databaseStructureFile"]; ?>" size="30">
 		</td>
-		<td valign="top">Enter the full path to the SQL dump file containing the database structure &amp; data. Keep the default value, if you're installing refbase for the first time.</td>
+		<td style="vertical-align: top;">Enter the full path to the SQL dump file containing the database structure &amp; data. Keep the default value, if you're installing refbase for the first time.</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Path to the Bibutils directory [optional]:</b></td>
-		<td valign="top"><?php echo fieldError("pathToBibutils", $errors); ?>
+		<td style="vertical-align: top;"><b>Path to the Bibutils directory [optional]:</b></td>
+		<td style="vertical-align: top;"><?php echo fieldError("pathToBibutils", $errors); ?>
 
 			<input type="text" name="pathToBibutils" value="<?php echo $formVars["pathToBibutils"]; ?>" size="30">
 		</td>
-		<td valign="top"><a href="http://bibutils.refbase.net/" target="top" title="more info about the refbase integration with Bibutils"><em>Bibutils</em></a> provides additional import and export funtionality to refbase (e.g. support for Endnote &amp; BibTeX). It is optional, but highly recommended. The install script attempts to locate <em>Bibutils</em> for you. If you can't access <em>Bibutils</em> from your path, please fill this value in manually (and, if you think other people might have <em>Bibutils</em> installed to the same path, <a href="http://support.refbase.net/" target="top" title="refbase forums &amp; mailinglists">report</a> it to the refbase developers). The path must end with a slash!</td>
+		<td style="vertical-align: top;"><a href="http://bibutils.refbase.net/" target="top" title="more info about the refbase integration with Bibutils"><em>Bibutils</em></a> provides additional import and export funtionality to refbase (e.g. support for Endnote &amp; BibTeX). It is optional, but highly recommended. The install script attempts to locate <em>Bibutils</em> for you. If you can't access <em>Bibutils</em> from your path, please fill this value in manually (and, if you think other people might have <em>Bibutils</em> installed to the same path, <a href="http://support.refbase.net/" target="top" title="refbase forums &amp; mailinglists">report</a> it to the refbase developers). The path must end with a slash!</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Default character set:</b></td>
-		<td valign="top"><?php echo fieldError("defaultCharacterSet", $errors); ?>
+		<td style="vertical-align: top;"><b>Default character set:</b></td>
+		<td style="vertical-align: top;"><?php echo fieldError("defaultCharacterSet", $errors); ?>
 
 			<select name="defaultCharacterSet">
 				<option<?php echo $latin1CharacterSetSelected; ?>>latin1</option>
 				<option<?php echo $unicodeCharacterSetSelected; ?>>utf8</option>
 			</select>
 		</td>
-		<td valign="top">Specify the default character set for the MySQL database used by refbase. Note that <em>utf8</em> (Unicode) requires MySQL 4.1.x or greater, otherwise <em>latin1</em> (i.e., ISO-8859-1 West European) will be used by default.</td>
+		<td style="vertical-align: top;">Specify the default character set for the MySQL database used by refbase. Note that <em>utf8</em> (Unicode) requires MySQL 4.1.x or greater, otherwise <em>latin1</em> (i.e., ISO-8859-1 West European) will be used by default.</td>
 	</tr>
 	<tr>
-		<td valign="top">&nbsp;</td>
-		<td valign="top" align="right">
+		<td style="vertical-align: top;">&nbsp;</td>
+		<td style="vertical-align: top;" align="right">
 			<input type="submit" name="submit" value="Install">
 		</td>
-		<td valign="top"><span class="warning">CAUTION:</span> Note that, if there's already an existing refbase database with the name specified in <em>$databaseName</em>, clicking the <em>Install</em> button will overwrite ALL data in that database! If you'd like to install the refbase tables into another existing database, you must ensure that there are no table name conflicts (<a href="http://install.refbase.net/" target="top" title="howto install refbase over an existing database">more info</a>).</td>
+		<td style="vertical-align: top;"><span class="warning">CAUTION:</span> Note that, if there's already an existing refbase database with the name specified in <em>$databaseName</em>, clicking the <em>Install</em> button will overwrite ALL data in that database! If you'd like to install the refbase tables into another existing database, you must ensure that there are no table name conflicts (<a href="http://install.refbase.net/" target="top" title="howto install refbase over an existing database">more info</a>).</td>
 	</tr>
 </table>
 </form><?php
@@ -496,17 +496,17 @@
 ?>
 
 	<tr>
-		<td valign="top"><b>Error:</b></td>
+		<td style="vertical-align: top;"><b>Error:</b></td>
 		<td><?php echo encodeHTML($resultLines); ?></td>
 	</tr>
 	<tr>
-		<td valign="top">&nbsp;</td>
+		<td style="vertical-align: top;">&nbsp;</td>
 		<td>
 			<b>Please make sure that you've specified the correct path to the MySQL database structure file!</b>
 		</td>
 	</tr>
 	<tr>
-		<td valign="top">&nbsp;</td>
+		<td style="vertical-align: top;">&nbsp;</td>
 		<td>
 			<a href="install.php">Go Back</a>
 		</td>
@@ -521,13 +521,13 @@
 		<td colspan="2"><h3>Welcome to refbase!</h3></td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Important Note:</b></td>
+		<td style="vertical-align: top;"><b>Important Note:</b></td>
 		<td>
 			The <em>install.php</em> script is only provided for installation purposes and is not needed anymore. Due to security considerations you should <span class="warning">remove this script</span> from your web directory NOW!!
 		</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Setup users:</b></td>
+		<td style="vertical-align: top;"><b>Setup users:</b></td>
 		<td>
 			Here's how to setup the admin user account for your newly created literature database:
 			<ul type="circle">
@@ -541,7 +541,7 @@
 		</td>
 	</tr>
 	<tr>
-		<td valign="top"><b>Configure refbase:</b></td>
+		<td style="vertical-align: top;"><b>Configure refbase:</b></td>
 		<td>
 			In order to customize your literature database, please open again <em>ini.inc.php</em> in a text editor. This include file contains variables that are common to all scripts and whose values can/must be adopted to your needs. Please see the comments within the file for further information.
 		</td>

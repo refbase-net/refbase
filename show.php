@@ -534,7 +534,7 @@
 </table>
 <table class="showhide" align="center" border="0" cellpadding="0" cellspacing="10" width="95%">
 <tr>
-	<td class="small" width="120" valign="top">
+	<td class="small" width="120" style="vertical-align: top;">
 		<a href="javascript:toggleVisibility('helptxt','helpToggleimg','helpToggletxt','<?php echo rawurlencode($loc["HelpAndExamples"]); ?>')"<?php echo addAccessKey("attribute", "search_help"); ?> title="<?php echo $loc["LinkTitle_ToggleVisibility"] . addAccessKey("title", "search_help"); ?>">
 			<img id="helpToggleimg" class="toggleimg" src="img/closed.gif" alt="<?php echo $loc["LinkTitle_ToggleVisibility"]; ?>" width="9" height="9" style="margin:0;">
 			<span id="helpToggletxt" class="toggletxt"><?php echo $loc["HelpAndExamples"]; ?></span>
@@ -544,20 +544,20 @@
 </table>
 <table id="helptxt" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This table holds some help text and example queries" style="display: none;">
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Help"]; ?>:</div>
 	</td>
-	<td class="helpbody" valign="top">
+	<td class="helpbody" style="vertical-align: top;">
 		<div class="even">
 			If you know the record identifier (i.e. the database serial number<?php if (isset($_SESSION['loginEmail'])) { echo ", call number or cite key"; } ?>) for a specific record, you can enter it here, then press the <em>Show Record</em> button to jump directly to that record. While the <em>is equal to</em> option requires exact matches, the <em>contains</em> option allows for partial matches. You can use the <em>is within list</em> option to enter multiple record IDs (delimited by whitespace).
 		</div>
 	</td>
 </tr>
 <tr>
-	<td width="120" valign="top">
+	<td width="120" style="vertical-align: top;">
 		<div class="sect"><?php echo $loc["Examples"]; ?>:</div>
 	</td>
-	<td class="examples" valign="top">
+	<td class="examples" style="vertical-align: top;">
 		<div class="even">
 			Jump to record number 12 and display its record details in Details view:
 			<pre>[ serial ]   [ is equal to ]   12</pre>

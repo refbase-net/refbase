@@ -69,7 +69,7 @@
 		<!-- page header: -->
 		<table class="pageheader" align="center" border="0" cellpadding="0" cellspacing="10" width="95%" title="This holds the title logo and info">
 			<tr>
-				<td valign="bottom" rowspan="2" align="left" width="120">
+				<td style="vertical-align: bottom;" rowspan="2" align="left" width="120">
 				<a>
 					<xsl:attribute name="href">
 						<!-- note that the logo should point to the URL given in '$hostInstitutionURL' but this information is currently not available in the SRU explain response -->
@@ -87,11 +87,11 @@
 						<a href="advanced_search.php" title="search all fields of the database">Advanced Search</a>
 					</span>
 				</td>
-				<td class="small" align="right" valign="middle"><br /></td>
+				<td class="small" align="right" style="vertical-align: middle;"><br /></td>
 			</tr>
 			<tr>
 				<td>Search the SRU web service:</td>
-				<td class="small" align="right" valign="middle"><a href="user_login.php" title="login to the database">Login</a></td>
+				<td class="small" align="right" style="vertical-align: middle;"><a href="user_login.php" title="login to the database">Login</a></td>
 			</tr>
 		</table>
 		<hr class="pageheader" align="center" width="95%" />
@@ -267,7 +267,7 @@
 					</form>
 				</td>
 <!-- 
-				<td valign="top">
+				<td style="vertical-align: top;">
 					<h3>Browse</h3>
 <!~~ Some browsers won't display when forms inside tables :( ~~>
 					<form name="ScanIndexes" onsubmit="return mungeScanForm();">
@@ -342,10 +342,10 @@
  -->
 			</tr>
 			<tr>
-				<td valign="top">
+				<td style="vertical-align: top;">
 					<b>Help:</b>
 				</td>
-				<td valign="top">
+				<td style="vertical-align: top;">
 					<xsl:text>This form gets dynamically created from the </xsl:text><a href="http://www.loc.gov/standards/sru/" target="top">SRU</a><xsl:text> explain response, it exposes indexes and capabilities offered by the refbase SRU server.</xsl:text>
 					<xsl:text> Queries must be specified as </xsl:text><a href="http://www.loc.gov/standards/sru/specs/cql.html" target="top">CQL (Common Query Language)</a><xsl:text>, an introduction to CQL is given </xsl:text><a href="http://zing.z3950.org/cql/intro.html" target="top">here</a><xsl:text>.</xsl:text>
 					<xsl:text> Please see the </xsl:text><a href="http://sru.refbase.net/" target="top">refbase online documentation</a>
