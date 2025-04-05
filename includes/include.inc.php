@@ -5475,6 +5475,8 @@ EOF;
 	{
 		global $errors;
 
+		// Warning: fopen() fails when the certificate is self-signed.
+		// To fix, configure the website certificate path with the php.ini 'openssl.cafile' option or the 'openssl.capath' option.
 		$handle = fopen($sourceURL, "r"); // fetch data from URL in read mode
 
 		$sourceData = "";

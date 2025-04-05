@@ -1,5 +1,8 @@
 We are aware of the following problems, bugs and/or limitations:
 
+- If you are using a self-signed certificate you must declare it in php.ini
+  with one of the options 'openssl.cafile' or 'openssl.capath'.
+
 - The clickable search links do not maintain the current sort order,
   and they do not maintain the currently chosen fields in List view.
 
