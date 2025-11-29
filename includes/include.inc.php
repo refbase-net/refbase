@@ -5475,35 +5475,50 @@ EOF;
 	{
 		global $errors;
 
-		// Warning: fopen() fails when the certificate is self-signed.
-		// To fix, configure the website certificate path with the php.ini 'openssl.cafile' option or the 'openssl.capath' option.
-		$handle = fopen($sourceURL, "r"); // fetch data from URL in read mode
+        $ch = curl_init();
+        $headers = [];
 
-		$sourceData = "";
+        curl_setopt($ch, CURLOPT_URL, $sourceURL);
 
-		if ($handle)
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, TRUE);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
+        curl_setopt($ch, CURLOPT_VERBOSE, FALSE);
+        curl_setopt($ch, CURLOPT_MAXREDIRS, 32);
+
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
+    	curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, FALSE);
+
+        $sourceData = curl_exec($ch);
+
+		if ($sourceData === FALSE)
 		{
-			while (!feof($handle))
-			{
-			    $chunk = fread($handle, 4096); // read data in chunks
-				if ($chunk === FALSE) {
-					break;
-				}
-			    $sourceData .= $chunk;
-			}
-			fclose($handle);
-		}
-		else
-		{
-			$errorMessage = "Error occurred: Failed to open " . $sourceURL; // network error
+			$errorMessage = "Error occurred: Failed to fetch URL " . $sourceURL; // network error
+			$errorMessage .= ".\n CURL error " . curl_errno($ch) . " : " . curl_error($ch);
 
 			if (!isset($errors["sourceText"]))
 				$errors["sourceText"] = $errorMessage;
 			else
 				$errors["sourceText"] = $errors["sourceText"] . "<br>" . $errorMessage;
-		}
 
-		return $sourceData;
+			return "";
+		}
+		else
+		{
+			$http_error_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+			if ($http_error_code < 200 || $http_error_code >= 300)
+			{
+				$errorMessage = "Error occurred: Failed to fetch URL " . $sourceURL; // network error
+				$errorMessage .= ".\n HTTP error " . $http_error_code;
+
+				if (!isset($errors["sourceText"]))
+					$errors["sourceText"] = $errorMessage;
+				else
+					$errors["sourceText"] = $errors["sourceText"] . "<br>" . $errorMessage;
+			}
+
+			return $sourceData;
+		}
 	}
 
 	// --------------------------------------------------------------------
